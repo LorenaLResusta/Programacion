@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 6: Programación Orientada a Objetos (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior de presentación -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./06_poo.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 6</span>
+        </a>
+        <a href="./06_poo_space_invaders.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-controller" aria-hidden="true"></i>ConsoleInvaders
+        </a>
+        <a href="./06_poo_proyecto_libro.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-book" aria-hidden="true"></i>Proyecto Libro
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T6</span>Programación Orientada a Objetos (C#)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 28</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista de diapositivas (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="28" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 6: POO">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 2ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">C# / .NET</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 6: Programación Orientada a Objetos</h1>
+        <p class="fs-4 hero-subtitle mb-4">Clases, herencia, polimorfismo, propiedades, asociación, clases abstractas e interfaces</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">6.1–6.5 · Clases y Herencia</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">6.6–6.10 · Constructores y static</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">6.11–6.17 · Polimorfismo y UML</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">6.18–6.18 · Abstractas, Interfaces y Proyectos</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 6: POO en C#</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 6.1 PARADIGMA -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.1 · ¿Por qué los objetos?">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.1 · Fundamentos</span>
+        <span class="small text-body-secondary font-monospace">02 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Por qué programar orientado a objetos?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100">
+              <h3 class="h5 fw-bold text-secondary mb-2"><i class="bi bi-list-ol me-2" aria-hidden="true"></i>Programación Estructurada</h3>
+              <ul class="mb-0">
+                <li>Se centra en los <strong>verbos</strong> (funciones y flujo paso a paso).</li>
+                <li>Datos y funciones viven separados.</li>
+                <li>En proyectos grandes cuesta repartir el trabajo y mantener el código.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-3 h-100">
+              <h3 class="h5 fw-bold text-primary-emphasis mb-2"><i class="bi bi-boxes me-2" aria-hidden="true"></i>Orientación a Objetos (POO)</h3>
+              <ul class="mb-0">
+                <li>Se centra en los <strong>sustantivos</strong> (objetos que colaboran).</li>
+                <li>Cada objeto une sus <strong>atributos</strong> (datos) y sus <strong>métodos</strong> (acciones).</li>
+                <li>Aporta <strong>encapsulación</strong>, <strong>herencia</strong> y <strong>polimorfismo</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="border-start border-4 border-success bg-success-subtle rounded-3 p-3">
+              <strong>Alta cohesión:</strong> cada clase tiene una responsabilidad clara y bien definida.
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>Bajo acoplamiento:</strong> una clase no depende de los detalles internos de las demás.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 6.1 SPACE INVADERS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.1 · Descubrir objetos (Space Invaders)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.1 · Análisis</span>
+        <span class="small text-body-secondary font-monospace">03 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Cómo descubrir objetos: caso Space Invaders</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <p class="small mb-2">Subrayamos <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">nombres</strong> (candidatos a clases/objetos) y <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">verbos</strong> (candidatos a métodos):</p>
+            <div class="bg-body-tertiary border rounded-3 p-3 small mb-2">
+              Manejamos una «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">nave</strong>» que se puede <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">mover</strong> y <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">disparar</strong>. Nos atacan «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">enemigos</strong>» que se <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">mueven</strong> como un «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">bloque</strong>». Hay «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">torres defensivas</strong>», un «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">OVNI</strong>» que <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">desaparece</strong> al impactar un <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">disparo</strong>, un «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">marcador</strong>» que <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">muestra</strong> e <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">incrementa</strong> puntos, «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">bienvenida</strong>» y «<strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">partida</strong>».
+            </div>
+            <p class="small text-body-secondary mb-0"><strong>Clase</strong> = molde común (<code>Coche</code>, <code>Enemigo</code>) &middot; <strong>Objeto</strong> = instancia concreta (<code>Honda Civic 0001-AAA</code>).</p>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2 align-items-center">
+            <img src="./06_poo_img/01_space_invaders_bienvenida.png" alt="Bienvenida Space Invaders" class="img-fluid rounded border shadow-sm deck-img">
+            <img src="./06_poo_img/02_space_invaders_partida.png" alt="Partida Space Invaders" class="img-fluid rounded border shadow-sm deck-img">
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo_space_invaders.html#slide-2" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>Taller ConsoleInvaders (6.1)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-2" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Taller Proyecto Libro</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 6.1 UML -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.1 · Diagrama de clases UML">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.1 · Modelado UML</span>
+        <span class="small text-body-secondary font-monospace">04 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Diagrama de clases UML</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./06_poo_img/03_diagrama_clases_space_invaders.png" alt="Diagrama de clases UML de Space Invaders" class="img-fluid rounded deck-img-lg">
+            </div>
+          </div>
+          <div class="col-md-5">
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item bg-transparent"><strong>Caja de clase:</strong> nombre, <em>atributos</em> (variables) y <em>métodos</em> (funciones).</li>
+              <li class="list-group-item bg-transparent"><strong>Flecha hueca (&triangle;):</strong> herencia (<em>es un</em>) &mdash; <code>Nave</code>, <code>Enemigo</code> y <code>Ovni</code> heredan de <code>Sprite</code>.</li>
+              <li class="list-group-item bg-transparent"><strong>Rombo (&loz;):</strong> agregación / composición (<em>contiene</em>) &mdash; <code>Juego</code> contiene <code>Bienvenida</code> y <code>Partida</code>.</li>
+              <li class="list-group-item bg-transparent"><strong>Herramientas actuales:</strong> diagrams.net (draw.io), Mermaid, PlantUML o Visual Studio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 6.2 QUÉ ES UNA CLASE Y QUÉ ES UN OBJETO -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.2 · ¿Qué es una Clase y qué es un Objeto?">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.2 · Objetos y clases</span>
+        <span class="small text-body-secondary font-monospace">05 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Clase vs. Objeto: el molde y sus ejemplares</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h5 fw-bold text-primary mb-2"><i class="bi bi-file-earmark-ruled me-2" aria-hidden="true"></i>Clase (el plano o molde)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Define el <strong>tipo de dato</strong>: qué <strong>atributos</strong> (variables) tiene y qué <strong>métodos</strong> (acciones) puede ejecutar.</li>
+                  <li class="mb-1">Evoluciona la idea de <code>struct</code>: une datos y funciones en una misma unidad (<strong>encapsulación</strong>).</li>
+                  <li>Una clase es solo la definición; todavía no representa ningún objeto concreto en memoria.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h5 fw-bold text-success mb-2"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Objeto / Instancia (el ejemplar real)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Se crea a partir de una clase usando <code>new</code> (<strong>instanciar</strong>).</li>
+                  <li class="mb-1">Cada objeto tiene su propio <strong>estado</strong> (valores de atributos), su <strong>comportamiento</strong> (métodos) y su <strong>identidad</strong> en memoria.</li>
+                  <li>De una sola clase <code>Puerta</code> podemos crear tantos objetos independientes como queramos.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-body-tertiary border rounded-3 p-3 small">
+          <div class="row g-2 align-items-center text-center">
+            <div class="col-md-4">
+              <span class="badge text-bg-primary mb-1">Clase</span><br>
+              <strong><code>class Puerta</code></strong><br>
+              <span class="text-body-secondary">ancho, alto, abierta &middot; Abrir(), Cerrar()</span>
+            </div>
+            <div class="col-md-1 fs-5 fw-bold text-primary">&rarr;</div>
+            <div class="col-md-3">
+              <div class="bg-body border border-success-subtle rounded-3 p-2">
+                <span class="badge text-bg-success mb-1">Objeto p1</span><br>
+                <code>ancho = 80, abierta = true</code>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="bg-body border border-success-subtle rounded-3 p-2">
+                <span class="badge text-bg-success mb-1">Objeto p2</span><br>
+                <code>ancho = 120, abierta = false</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 6.2 SINTAXIS CLASES Y OBJETOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.2 · Objetos y clases en C#">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.2 · Sintaxis básica</span>
+        <span class="small text-body-secondary font-monospace">06 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Definir clases e instanciar objetos con <code>new</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Puerta.cs</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Puerta</span>
+{
+    <span class="kw">int</span> ancho, alto, color; <span class="cm">// Atributos (private por defecto)</span>
+    <span class="kw">bool</span> abierta;
+
+    <span class="kw">public</span> <span class="kw">void</span> Abrir()  { abierta = <span class="kw">true</span>; }
+    <span class="kw">public</span> <span class="kw">void</span> Cerrar() { abierta = <span class="kw">false</span>; }
+
+    <span class="kw">public</span> <span class="kw">void</span> MostrarEstado()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ancho: {0}, Abierta: {1}&quot;</span>, ancho, abierta);
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Uso en Main</div>
+<pre class="mb-0 p-3"><code><span class="ty">Puerta</span> p = <span class="kw">new</span> <span class="ty">Puerta</span>();
+p.Abrir();
+p.MostrarEstado();</code></pre>
+            </div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 small">
+              <strong>Valores por defecto en atributos:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Números: <code>0</code> &middot; <code>bool</code>: <code>false</code></li>
+                <li><code>string</code> y objetos: <strong><code>null</code></strong> (no <code>""</code>; ojo con <code>NullReferenceException</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 6.2 ENCAPSULACIÓN -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.2 · Ocultación de datos (Get y Set)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.2 · Encapsulación</span>
+        <span class="small text-body-secondary font-monospace">07 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Ocultación de datos: <code>Get</code> y <code>Set</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-2">No modificamos <code>p.ancho</code> directamente desde fuera:</p>
+            <ul>
+              <li>Protegemos el estado interno (podemos validar valores antes de guardar).</li>
+              <li>Podemos cambiar la representación interna sin romper el código que usa la clase.</li>
+              <li>Por ahora, <strong>solo <code>Main</code> es <code>static</code></strong>; los métodos de un objeto no llevan <code>static</code>.</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Métodos Get / Set</div>
+<pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">int</span> GetAncho()
+{
+    <span class="cf">return</span> ancho;
+}
+
+<span class="kw">public</span> <span class="kw">void</span> SetAncho(<span class="kw">int</span> nuevoValor)
+{
+    <span class="cf">if</span> (nuevoValor &gt; <span class="nu">0</span>)
+        ancho = nuevoValor;
+}
+
+<span class="cm">// Llamada desde Main:</span>
+p.SetAncho(<span class="nu">80</span>);
+<span class="ty">Console</span>.WriteLine(p.GetAncho());</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-2" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.2.1–6.2.3 (Apuntes)</a>
+        <a href="./06_poo_space_invaders.html#slide-4" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.2.2)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-3" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.2.3)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 6.3 VARIOS FUENTES -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.3 · Proyectos con varios ficheros">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.3 · Organización</span>
+        <span class="small text-body-secondary font-monospace">08 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Proyectos a partir de varios ficheros fuente</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            <ul class="mb-3">
+              <li><strong>Buena práctica:</strong> una clase por archivo con su mismo nombre (<code>Puerta.cs</code>, <code>Program.cs</code>).</li>
+              <li>En <strong>.NET CLI</strong>, <code>dotnet run</code> compila automáticamente todos los <code>.cs</code> del proyecto.</li>
+              <li>En <strong>Visual Studio:</strong> <em>Proyecto &rarr; Agregar clase...</em></li>
+              <li>En Linux/LliureX: <strong>VS Code</strong> + <em>C# Dev Kit</em>.</li>
+            </ul>
+            <div class="sample-output rounded-3 p-2 small">dotnet new console -n EjemploPuerta
+cd EjemploPuerta
+dotnet run</div>
+          </div>
+          <div class="col-md-7">
+            <div class="row g-2">
+              <div class="col-6 text-center">
+                <img src="./06_poo_img/04_vs_agregar_clase_menu.png" alt="Proyecto -> Agregar clase" class="img-fluid rounded border shadow-sm deck-img">
+              </div>
+              <div class="col-6 text-center">
+                <img src="./06_poo_img/05_vs_agregar_clase_dialogo.png" alt="Diálogo nueva clase" class="img-fluid rounded border shadow-sm deck-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-3" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.3.1–6.3.5 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-4" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.3.2)</a>
+        <a href="./06_poo_space_invaders.html#slide-5" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.3.3–6.3.5)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 6.4 HERENCIA -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.4 · La herencia">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.4 · Herencia</span>
+        <span class="small text-body-secondary font-monospace">09 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">La herencia: relación «es un»</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Porton.cs</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Porton</span> : <span class="ty">Puerta</span>
+{
+    <span class="kw">bool</span> bloqueada;
+
+    <span class="kw">public</span> <span class="kw">void</span> Bloquear()    { bloqueada = <span class="kw">true</span>; }
+    <span class="kw">public</span> <span class="kw">void</span> Desbloquear() { bloqueada = <span class="kw">false</span>; }
+
+    <span class="kw">public</span> <span class="kw">new</span> <span class="kw">void</span> MostrarEstado()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Portón. Bloqueada: {0}&quot;</span>,
+            bloqueada);
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 d-flex flex-column gap-2">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Nomenclatura equivalente:</strong>
+              <ul class="mb-0 mt-1 small">
+                <li><code>Puerta</code>: superclase / clase base / clase padre</li>
+                <li><code>Porton</code>: subclase / clase derivada / clase hija</li>
+              </ul>
+            </div>
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 small">
+              <strong>Atención:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Una subclase <strong>no puede</strong> ser <code>public</code> si su clase base no lo es.</li>
+                <li><code>new</code> oculta el método heredado (en <code>6.12</code> veremos la forma polimórfica real con <code>virtual</code> / <code>override</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-4" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.4.1–6.4.3 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-5" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.4.2)</a>
+        <a href="./06_poo_space_invaders.html#slide-7" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.4.3)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 6.5 VISIBILIDAD -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.5 · Modificadores de visibilidad">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.5 · Visibilidad</span>
+        <span class="small text-body-secondary font-monospace">10 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Especificadores de acceso en C#</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Modificador</th>
+                <th>Accesible desde</th>
+                <th>Nota práctica en C#</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>private</code></td>
+                <td>Solo la propia clase</td>
+                <td>Valor por defecto de <strong>atributos y métodos</strong> (conviene escribirlo explícito).</td>
+              </tr>
+              <tr>
+                <td><code>protected</code></td>
+                <td>La propia clase y sus <strong>clases derivadas</strong></td>
+                <td>Permite que <code>Porton</code> lea <code>ancho</code> o <code>abierta</code> sin exponerlos al exterior.</td>
+              </tr>
+              <tr>
+                <td><code>internal</code></td>
+                <td>Cualquier clase del mismo proyecto</td>
+                <td>Valor por defecto de una <strong>clase</strong> si se omite <code>public</code>.</td>
+              </tr>
+              <tr>
+                <td><code>public</code></td>
+                <td>Cualquier clase, dentro o fuera del proyecto</td>
+                <td>Interfaz pública: constructores, propiedades y métodos accesibles.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-2 px-3 small">
+          <strong>Regla de diseño:</strong> atributos <code>private</code> o <code>protected</code>; nunca <code>public</code> salvo constantes.
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-5" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.5.1–6.5.3 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-5" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.5.2)</a>
+        <a href="./06_poo_space_invaders.html#slide-7" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.5.3)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 6.6 CONSTRUCTORES -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.6 · Constructores y destructores">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.6 · Ciclo de vida</span>
+        <span class="small text-body-secondary font-monospace">11 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Constructores y liberación de recursos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Constructores en Puerta</div>
+<pre class="mb-0 p-3"><code><span class="kw">public</span> Puerta()
+{
+    ancho = <span class="nu">100</span>;
+    alto = <span class="nu">200</span>;
+    abierta = <span class="kw">false</span>;
+}
+
+<span class="kw">public</span> Puerta(<span class="kw">int</span> an, <span class="kw">int</span> al)
+{
+    ancho = an;
+    alto = al;
+    abierta = <span class="kw">false</span>;
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 d-flex flex-column gap-2">
+            <div class="bg-body-tertiary border rounded-3 p-3 small">
+              <strong>Reglas de un constructor:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Mismo nombre que la clase y <strong>sin tipo de retorno</strong> (ni siquiera <code>void</code>).</li>
+                <li>Se ejecuta automáticamente al hacer <code>new</code>.</li>
+                <li>Pueden existir varios con distintos parámetros (<strong>sobrecarga</strong>).</li>
+              </ul>
+            </div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 small">
+              <strong>¿Y los destructores <code>~Puerta()</code>?</strong> En .NET el <em>Garbage Collector</em> libera la memoria automáticamente. Para ficheros o conexiones BD <strong>no se usan finalizadores</strong>, sino <code>IDisposable</code> + bloques <code>using</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-6" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.6.1–6.6.3 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-6" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.6.2)</a>
+        <a href="./06_poo_space_invaders.html#slide-8" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.6.3)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 6.7 POLIMORFISMO Y SOBRECARGA -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.7 · Polimorfismo y sobrecarga">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.7 · Polimorfismo</span>
+        <span class="small text-body-secondary font-monospace">12 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Polimorfismo: sobrecarga vs. polimorfismo puro</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <p class="mb-1"><strong>Polimorfismo</strong> significa que un mismo nombre de método puede adoptar <em>múltiples formas</em>:</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100">
+              <h3 class="h5 fw-bold text-primary mb-2">1. Sobrecarga (ad-hoc)</h3>
+              <p class="small mb-2">Mismo nombre en la <strong>misma clase</strong>, distinta lista de parámetros (tipo o cantidad).</p>
+              <div class="code-block rounded-3 overflow-hidden border">
+<pre class="mb-0 p-2"><code><span class="kw">public</span> <span class="kw">void</span> Saludar() { ... }
+<span class="kw">public</span> <span class="kw">void</span> Saludar(<span class="kw">string</span> msg) { ... }</code></pre>
+              </div>
+              <p class="small text-body-secondary mt-2 mb-0">El compilador decide a cuál llamar en <strong>tiempo de compilación</strong>.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-3 h-100">
+              <h3 class="h5 fw-bold text-primary-emphasis mb-2">2. Polimorfismo puro (herencia)</h3>
+              <p class="small mb-2">Mismo método redefinido en <strong>distintas clases de una jerarquía</strong> (<code>virtual</code> / <code>override</code>).</p>
+              <div class="code-block rounded-3 overflow-hidden border">
+<pre class="mb-0 p-2"><code><span class="ty">Animal</span> a = <span class="kw">new</span> <span class="ty">Perro</span>();
+a.Hablar(); <span class="cm">// Ejecuta Perro.Hablar()</span></code></pre>
+              </div>
+              <p class="small text-body-secondary mt-2 mb-0">Se resuelve dinámicamente en <strong>tiempo de ejecución</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-7" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.7.1–6.7.3 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-7" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.7.2)</a>
+        <a href="./06_poo_space_invaders.html#slide-8" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.7.3)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 6.8 ORDEN DE CONSTRUCTORES -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.8 · Orden de llamada de constructores">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.8 · Herencia y constructores</span>
+        <span class="small text-body-secondary font-monospace">13 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Orden de llamada de los constructores</h2>
+      <div class="deck-slide-body">
+        <p class="mb-2">Al crear un objeto derivado, se ejecutan los constructores <strong>de la clase más general a la más específica</strong>:</p>
+        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap my-2">
+          <span class="badge text-bg-secondary fs-6 px-3 py-2">1. Animal()</span>
+          <i class="bi bi-arrow-right fs-5 text-primary" aria-hidden="true"></i>
+          <span class="badge text-bg-primary fs-6 px-3 py-2">2. Gato()</span>
+          <i class="bi bi-arrow-right fs-5 text-primary" aria-hidden="true"></i>
+          <span class="badge text-bg-info fs-6 px-3 py-2">3. GatoSiames()</span>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Ejemplo_06_08a.cs</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Animal</span>     { <span class="kw">public</span> Animal()     =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Animal&quot;</span>); }
+<span class="kw">class</span> <span class="ty">Gato</span> : <span class="ty">Animal</span> { <span class="kw">public</span> Gato()       =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Gato&quot;</span>); }
+<span class="kw">class</span> <span class="ty">GatoSiames</span> : <span class="ty">Gato</span> { <span class="kw">public</span> GatoSiames() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Siamés&quot;</span>); }
+
+<span class="ty">GatoSiames</span> a2 = <span class="kw">new</span> <span class="ty">GatoSiames</span>();</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="sample-output rounded-3 p-3 h-100">Animal
+Gato
+Siamés</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-8" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.8.1–6.8.2 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-8" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.8.2)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 6.9 PROPIEDADES -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.9 · Propiedades">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.9 · C# idiomático</span>
+        <span class="small text-body-secondary font-monospace">14 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Propiedades: el estándar en C# moderno</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Propiedad completa (con validación)</div>
+<pre class="mb-0 p-3"><code><span class="kw">private</span> <span class="kw">int</span> anchura;
+
+<span class="kw">public</span> <span class="kw">int</span> Anchura
+{
+    <span class="kw">get</span> { <span class="cf">return</span> anchura; }
+    <span class="kw">set</span>
+    {
+        <span class="cf">if</span> (<span class="kw">value</span> &gt;= <span class="nu">0</span>) anchura = <span class="kw">value</span>;
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 d-flex flex-column gap-2">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Propiedades autoimplementadas (estándar)</div>
+<pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">int</span> Anchura { <span class="kw">get</span>; <span class="kw">set</span>; }
+<span class="kw">public</span> <span class="kw">int</span> Altura  { <span class="kw">get</span>; <span class="kw">private set</span>; }
+
+<span class="cm">// Uso limpio:</span>
+ejemplo.Anchura = <span class="nu">6</span>;
+<span class="ty">Console</span>.WriteLine(ejemplo.Anchura);</code></pre>
+            </div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-2 px-3 small">
+              Se usan siempre en C# frente a <code>GetX()</code>/<code>SetX()</code> y las exigen librerías como <code>System.Text.Json</code> o Entity Framework.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-9" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.9.1 (Propiedades)</a>
+        <a href="./06_poo.html#ej-6-9b" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.9.2–6.9.3 (Auto-propiedades)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 6.10 STATIC -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.10 · La palabra static">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.10 · Miembros de clase</span>
+        <span class="small text-body-secondary font-monospace">15 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">La palabra clave <code>static</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <ul class="mb-3">
+              <li><strong>Atributo <code>static</code>:</strong> compartido por <em>todos</em> los objetos de la clase (variable de clase).</li>
+              <li><strong>Método <code>static</code>:</strong> se invoca sin crear ningún objeto, mediante <code>Clase.Metodo()</code> (como <code>Console.WriteLine</code> o <code>Math.Sqrt</code>).</li>
+            </ul>
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 small">
+              <strong>Regla fundamental:</strong> desde un método <code>static</code> (como <code>Main</code>) <strong>no puedes</strong> llamar directamente a un método no estático; primero debes instanciar un objeto con <code>new</code>.
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Estático vs. Instancia</div>
+<pre class="mb-0 p-3"><code><span class="cm">// Método estático (no necesita new):</span>
+<span class="kw">class</span> <span class="ty">Hardware</span>
+{
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> BorrarPantalla() { ... }
+}
+<span class="ty">Hardware</span>.BorrarPantalla();
+
+<span class="cm">// Método de instancia (requiere objeto):</span>
+<span class="ty">Hardware</span> h = <span class="kw">new</span> <span class="ty">Hardware</span>();
+h.BorrarPantalla();</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-10" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.10.1–6.10.3 (Apuntes)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 6.11 ARRAYS DE OBJETOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.11 · Arrays de objetos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.11 · Colecciones de objetos</span>
+        <span class="small text-body-secondary font-monospace">16 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Arrays de objetos y arrays polimórficos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">1. Doble <code>new</code> obligatorio</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm mb-2">
+<pre class="mb-0 p-3"><code><span class="cm">// 1º Reserva el array (posiciones valen null)</span>
+<span class="ty">Perro</span>[] misPerros = <span class="kw">new</span> <span class="ty">Perro</span>[<span class="nu">5</span>];
+
+<span class="cm">// 2º Crea cada objeto individualmente</span>
+<span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; misPerros.Length; i++)
+    misPerros[i] = <span class="kw">new</span> <span class="ty">Perro</span>();</code></pre>
+            </div>
+            <p class="small text-body-secondary mb-0">Sin el segundo <code>new</code>, cada casilla es <code>null</code> &rarr; <code>NullReferenceException</code>.</p>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">2. Array de clase base (polimórfico)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm mb-2">
+<pre class="mb-0 p-3"><code><span class="ty">Animal</span>[] zoo = <span class="kw">new</span> <span class="ty">Animal</span>[<span class="nu">3</span>];
+
+zoo[<span class="nu">0</span>] = <span class="kw">new</span> <span class="ty">Perro</span>();
+zoo[<span class="nu">1</span>] = <span class="kw">new</span> <span class="ty">Gato</span>();
+zoo[<span class="nu">2</span>] = <span class="kw">new</span> <span class="ty">GatoSiames</span>();</code></pre>
+            </div>
+            <p class="small text-body-secondary mb-0">Un array de <code>Animal</code> puede alojar cualquier subclase suya.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-11" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.11.1–6.11.3</a>
+        <a href="./06_poo.html#ej-6-11b" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.11.4–6.11.6</a>
+        <a href="./06_poo_proyecto_libro.html#slide-9" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.11.2 / 6.11.5)</a>
+        <a href="./06_poo_space_invaders.html#slide-9" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.11.3 / 6.11.6)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 6.12 PROBLEMA SIN VIRTUAL -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.12 · El problema con new (sin virtual)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.12 · Polimorfismo en ejecución</span>
+        <span class="small text-body-secondary font-monospace">17 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué falla al redefinir con <code>new</code> en un array polimórfico?</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Ejemplo_06_12a.cs (SIN virtual)</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Animal</span> { <span class="kw">public</span> <span class="kw">void</span> Hablar()     =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Comunicándome...&quot;</span>); }
+<span class="kw">class</span> <span class="ty">Perro</span> : <span class="ty">Animal</span> { <span class="kw">public</span> <span class="kw">new</span> <span class="kw">void</span> Hablar() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Guau!&quot;</span>); }
+<span class="kw">class</span> <span class="ty">Gato</span>  : <span class="ty">Animal</span> { <span class="kw">public</span> <span class="kw">new</span> <span class="kw">void</span> Hablar() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Miauuu&quot;</span>); }
+
+<span class="ty">Animal</span>[] misAnimales = { <span class="kw">new</span> <span class="ty">Perro</span>(), <span class="kw">new</span> <span class="ty">Gato</span>(), <span class="kw">new</span> <span class="ty">Animal</span>() };
+<span class="cf">foreach</span> (<span class="ty">Animal</span> a <span class="cf">in</span> misAnimales) a.Hablar();</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2">
+            <div class="sample-output rounded-3 p-3">Comunicándome...
+Comunicándome...
+Comunicándome...</div>
+            <div class="border-start border-4 border-danger bg-danger-subtle rounded-3 p-3 small">
+              <strong>Motivo:</strong> con <code>new</code> el compilador mira el <em>tipo declarado</em> de la variable (<code>Animal</code>), no el objeto real guardado dentro.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: 6.12 SOLUCIÓN VIRTUAL / OVERRIDE -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.12 · Solución: virtual y override">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.12 · Polimorfismo en ejecución</span>
+        <span class="small text-body-secondary font-monospace">18 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">La solución: <code>virtual</code> y <code>override</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Ejemplo_06_12b.cs (CON virtual / override)</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Animal</span>
+{
+    <span class="kw">public</span> <span class="kw">virtual</span> <span class="kw">void</span> Hablar() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Comunicándome...&quot;</span>);
+}
+<span class="kw">class</span> <span class="ty">Perro</span> : <span class="ty">Animal</span>
+{
+    <span class="kw">public</span> <span class="kw">override</span> <span class="kw">void</span> Hablar() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Guau!&quot;</span>);
+}
+<span class="kw">class</span> <span class="ty">Gato</span> : <span class="ty">Animal</span>
+{
+    <span class="kw">public</span> <span class="kw">override</span> <span class="kw">void</span> Hablar() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Miauuu&quot;</span>);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2">
+            <div class="sample-output rounded-3 p-3">Guau!
+Miauuu
+Comunicándome...</div>
+            <div class="border-start border-4 border-success bg-success-subtle rounded-3 p-3 small">
+              <strong>Regla de oro:</strong> declara <code>virtual</code> en la clase base y <code>override</code> en las derivadas. Cada objeto responde según su <strong>tipo real en ejecución</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-12" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.12.1–6.12.3 (Apuntes)</a>
+        <a href="./06_poo_space_invaders.html#slide-10" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.12.3)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: 6.13 TOSTRING -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.13 · El método ToString()">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.13 · System.Object</span>
+        <span class="small text-body-secondary font-monospace">19 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">El método <code>ToString()</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Sobrescribir ToString()</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Libro</span>
+{
+    <span class="kw">public</span> <span class="kw">string</span> Autor { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public</span> <span class="kw">string</span> Titulo { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="kw">public</span> <span class="kw">override</span> <span class="kw">string</span> ToString()
+    {
+        <span class="cf">return</span> Autor + <span class="st">&quot; - &quot;</span> + Titulo;
+    }
+}
+
+<span class="ty">Libro</span> l = <span class="kw">new</span> <span class="ty">Libro</span> { Autor = <span class="st">&quot;Cervantes&quot;</span>, Titulo = <span class="st">&quot;El Quijote&quot;</span> };
+<span class="ty">Console</span>.WriteLine(l); <span class="cm">// Llama automáticamente a l.ToString()</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2">
+            <div class="sample-output rounded-3 p-3">Cervantes - El Quijote</div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 small">
+              Todas las clases en C# heredan de <code>System.Object</code>, donde <code>ToString()</code> <strong>ya es <code>virtual</code></strong>. Por eso siempre se redefine con <code>override</code> (nunca <code>virtual override</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-13" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.13.1–6.13.2 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-11" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.13.2)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: 6.14 OPERADOR IS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.14 · El operador is y pattern matching">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.14 · Comprobación de tipos</span>
+        <span class="small text-body-secondary font-monospace">20 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">El operador <code>is</code> y <em>pattern matching</em> (C# 7+)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-secondary">Forma clásica</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="cf">foreach</span> (<span class="ty">Animal</span> a <span class="cf">in</span> misAnimales)
+{
+    <span class="cf">if</span> (a <span class="kw">is</span> <span class="ty">Gato</span>)
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Soy un gato... &quot;</span>);
+    a.Hablar();
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">Pattern matching (C# 7+)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="cf">if</span> (a <span class="kw">is</span> <span class="ty">Perro</span> p)
+{
+    <span class="cm">// 'p' ya es de tipo Perro (sin casting manual)</span>
+    p.Hablar();
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 mt-3 small">
+          <strong>Buena práctica POO:</strong> no abuses de <code>if (x is ...)</code>. Siempre que sea posible, resuelve las diferencias con métodos <code>virtual</code> / <code>override</code>; reserva <code>is</code> para acceder a miembros exclusivos de una subclase concreta.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: 6.15 BASE -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.15 · La palabra clave base">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.15 · Reutilizar la clase padre</span>
+        <span class="small text-body-secondary font-monospace">21 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Llamar a la clase padre con <code>base</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">1. Ampliar un método heredado</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">GatoSiames</span> : <span class="ty">Gato</span>
+{
+    <span class="kw">public</span> <span class="kw">override</span> <span class="kw">void</span> Hablar()
+    {
+        <span class="kw">base</span>.Hablar(); <span class="cm">// Llama a Gato.Hablar()</span>
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Pfff&quot;</span>);
+    }
+}</code></pre>
+            </div>
+            <p class="small text-body-secondary mt-2 mb-0">Muy útil en <code>override ToString()</code>: <code>return base.ToString() + " - " + edad;</code></p>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">2. Invocar constructor de la clase base</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">RectanguloRelleno</span> : <span class="ty">Rectangulo</span>
+{
+    <span class="kw">public</span> RectanguloRelleno(<span class="kw">int</span> x, <span class="kw">int</span> y)
+        : <span class="kw">base</span>(x, y)
+    {
+        <span class="cm">// Pasos adicionales propios</span>
+    }
+}</code></pre>
+            </div>
+            <p class="small text-body-secondary mt-2 mb-0">Si se omite <code>: base(...)</code>, C# llama automáticamente al constructor sin parámetros del padre.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-15" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.15.1–6.15.5 (Apuntes)</a>
+        <a href="./06_poo_proyecto_libro.html#slide-12" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro (6.15.4)</a>
+        <a href="./06_poo_space_invaders.html#slide-11" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.15.5)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: 6.16 THIS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.16 · La palabra clave this">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.16 · El objeto actual</span>
+        <span class="small text-body-secondary font-monospace">22 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Los 3 usos de <code>this</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100">
+              <h3 class="h6 fw-bold text-primary">1. Desambiguar atributos</h3>
+              <div class="code-block rounded-3 overflow-hidden border mt-2">
+<pre class="mb-0 p-2"><code><span class="kw">public</span> Titulo(<span class="kw">int</span> x, <span class="kw">int</span> y)
+{
+    <span class="kw">this</span>.x = x;
+    <span class="kw">this</span>.y = y;
+}</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100">
+              <h3 class="h6 fw-bold text-primary">2. Encadenar constructores</h3>
+              <div class="code-block rounded-3 overflow-hidden border mt-2">
+<pre class="mb-0 p-2"><code><span class="kw">public</span> Rectangulo(<span class="kw">int</span> x, <span class="kw">int</span> y)
+{ ... }
+
+<span class="kw">public</span> Rectangulo(<span class="kw">int</span> x)
+    : <span class="kw">this</span>(x, <span class="nu">10</span>) { }</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100">
+              <h3 class="h6 fw-bold text-primary">3. Pasarse a otro objeto</h3>
+              <div class="code-block rounded-3 overflow-hidden border mt-2">
+<pre class="mb-0 p-2"><code><span class="kw">public</span> Jugador(<span class="ty">Jugador</span> rival)
+{
+    adversario = rival;
+    rival.SetAdversario(<span class="kw">this</span>);
+}</code></pre>
+              </div>
+              <p class="small text-body-secondary mt-2 mb-0">Evita crear objetos en bucle (<code>StackOverflowException</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-16" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.16.1–6.16.4 (Apuntes)</a>
+        <a href="./06_poo_space_invaders.html#slide-11" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders (6.16.4)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: 6.17 ASOCIACIÓN -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.17 · Asociación de objetos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.17 · Relaciones entre clases</span>
+        <span class="small text-body-secondary font-monospace">23 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Asociación de objetos: relación «tiene un»</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-5">
+            <div class="bg-body-tertiary border rounded-3 p-3 mb-2 small">
+              <p class="mb-2"><strong>Herencia («es un»):</strong> <code>Porton</code> es una <code>Puerta</code>.</p>
+              <p class="mb-0"><strong>Asociación («tiene un»):</strong> un <code>Autor</code> tiene varios <code>Libro</code> (cardinalidad <strong>1 : N</strong>), y cada <code>Libro</code> referencia a su <code>Autor</code>.</p>
+            </div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 small">
+              Se implementa guardando referencias a otros objetos (o arrays / listas de ellos) como atributos de la clase contenedora.
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Autor 1 &mdash; N Libro</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Autor</span>
+{
+    <span class="kw">private</span> <span class="kw">string</span> nombre;
+    <span class="kw">private</span> <span class="ty">Libro</span>[] libros = <span class="kw">new</span> <span class="ty">Libro</span>[<span class="nu">100</span>];
+    <span class="kw">private</span> <span class="kw">int</span> cantidad = <span class="nu">0</span>;
+
+    <span class="kw">public</span> <span class="kw">void</span> AnyadirLibro(<span class="ty">Libro</span> l) { libros[cantidad++] = l; }
+}
+
+<span class="kw">class</span> <span class="ty">Libro</span>
+{
+    <span class="kw">private</span> <span class="kw">string</span> titulo;
+    <span class="kw">private</span> <span class="ty">Autor</span> autor; <span class="cm">// Referencia al autor</span>
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-17" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.17.1 (Apuntes)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 24: 6.18.1 CLASES ABSTRACTAS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.18.1 · Clases abstractas">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.18.1 · Abstracción</span>
+        <span class="small text-body-secondary font-monospace">24 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Clases abstractas (<code>abstract</code>)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-5">
+            <ul class="small">
+              <li>Representan conceptos genéricos incompletos: <strong>no se pueden instanciar con <code>new</code></strong>.</li>
+              <li>Sí pueden tener atributos, constructores (para sus subclases) y métodos implementados.</li>
+              <li>Los métodos <code>abstract</code> <strong>no llevan cuerpo</strong> y obligan a las subclases concretas a implementarlos con <code>override</code>.</li>
+              <li>Una clase <code>abstract</code> puede heredar de otra (<code>Animal &rarr; Ave &rarr; Pato</code>).</li>
+            </ul>
+          </div>
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Animal (abstract) &rarr; Perro (concreta)</div>
+<pre class="mb-0 p-3"><code><span class="kw">abstract</span> <span class="kw">class</span> <span class="ty">Animal</span>
+{
+    <span class="kw">protected</span> <span class="kw">string</span> nombre;
+    <span class="kw">public</span> Animal(<span class="kw">string</span> nombre) { <span class="kw">this</span>.nombre = nombre; }
+    <span class="kw">public</span> <span class="kw">abstract</span> <span class="kw">void</span> Hablar(); <span class="cm">// Obligatorio en hijas</span>
+}
+
+<span class="kw">class</span> <span class="ty">Perro</span> : <span class="ty">Animal</span>
+{
+    <span class="kw">public</span> Perro(<span class="kw">string</span> nombre) : <span class="kw">base</span>(nombre) { }
+    <span class="kw">public</span> <span class="kw">override</span> <span class="kw">void</span> Hablar() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Guau!&quot;</span>);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 25: 6.18.2 INTERFACES -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.18.2 · Interfaces e IComparable<T>">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.18.2 · Contratos</span>
+        <span class="small text-body-secondary font-monospace">25 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Interfaces (<code>interface</code>) e <code>IComparable&lt;T&gt;</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">Contrato múltiple (empiezan por <code>I</code>)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">interface</span> <span class="ty">IFiguraGeometrica</span>
+{
+    <span class="kw">double</span> CalcularArea();
+    <span class="kw">double</span> CalcularPerimetro();
+}
+
+<span class="kw">class</span> <span class="ty">Cuadrado</span> : <span class="ty">IFiguraGeometrica</span>, <span class="ty">IDibujable</span>
+{
+    <span class="kw">public</span> <span class="kw">double</span> CalcularArea() =&gt; lado * lado;
+    <span class="kw">public</span> <span class="kw">double</span> CalcularPerimetro() =&gt; <span class="nu">4</span> * lado;
+    <span class="kw">public</span> <span class="kw">void</span> Dibujar() { ... }
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">Interfaz estándar: <code>IComparable&lt;T&gt;</code></h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Libro</span> : <span class="ty">IComparable</span>&lt;<span class="ty">Libro</span>&gt;
+{
+    <span class="kw">public</span> <span class="kw">string</span> Titulo { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="kw">public</span> <span class="kw">int</span> CompareTo(<span class="ty">Libro</span> otro)
+    {
+        <span class="cf">return</span> Titulo.CompareTo(otro.Titulo);
+    }
+}
+
+<span class="ty">Array</span>.Sort(datos); <span class="cm">// Ordena automáticamente</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 26: 6.18.3 Y 6.18.4 POLIMORFISMO Y SEALED -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.18.3–4 · Polimorfismo avanzado y sealed">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">6.18.3–6.18.4 · Avanzado</span>
+        <span class="small text-body-secondary font-monospace">26 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Polimorfismo con interfaces y clases <code>sealed</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-7">
+            <h3 class="h6 fw-bold text-primary">Polimorfismo por interfaz</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="ty">IFiguraGeometrica</span>[] figuras = <span class="kw">new</span> <span class="ty">IFiguraGeometrica</span>[<span class="nu">2</span>];
+figuras[<span class="nu">0</span>] = <span class="kw">new</span> <span class="ty">Cuadrado</span>(<span class="nu">3</span>);
+figuras[<span class="nu">1</span>] = <span class="kw">new</span> <span class="ty">Circulo</span>(<span class="nu">2.5</span>);
+
+<span class="cf">foreach</span> (<span class="ty">IFiguraGeometrica</span> f <span class="cf">in</span> figuras)
+    <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Área: {f.CalcularArea():F2}&quot;</span>);</code></pre>
+            </div>
+            <p class="small text-body-secondary mt-2 mb-0">El tipo de la referencia (<code>IFiguraGeometrica</code> o <code>Animal</code>) limita qué métodos puedes invocar.</p>
+          </div>
+          <div class="col-md-5">
+            <h3 class="h6 fw-bold text-primary">Clases selladas (<code>sealed</code>)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm mb-2">
+<pre class="mb-0 p-3"><code><span class="kw">sealed</span> <span class="kw">class</span> <span class="ty">Prueba</span>
+{
+    <span class="cm">// Nadie puede heredar de aquí</span>
+}</code></pre>
+            </div>
+            <ul class="small mb-0">
+              <li>Impide la herencia (equivale a <code>final</code> en Java).</li>
+              <li>Ejemplo real en .NET: <code>System.String</code>.</li>
+              <li>Aporta seguridad de diseño y optimización en ejecución.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./06_poo.html#ej-6-18" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.18.1–6.18.3 (Apuntes)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 27: 6.19 PROYECTOS COMPLETOS PROPUESTOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="6.19 · Proyectos completos propuestos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">6.19 · Proyectos de ampliación</span>
+        <span class="small text-body-secondary font-monospace">27 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Proyectos completos del Tema 6</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-4">
+            <div class="card border-secondary h-100 shadow-sm">
+              <div class="card-body d-flex flex-column justify-content-between small">
+                <div>
+                  <h3 class="h6 fw-bold text-body-emphasis mb-2"><i class="bi bi-people-fill me-1 text-primary" aria-hidden="true"></i>Personas y Trabajadores</h3>
+                  <p class="mb-2 text-body-secondary"><strong>Ejercicio 6.19.1:</strong> jerarquía de empleados con herencia, polimorfismo y arrays de objetos.</p>
+                </div>
+                <a href="./06_poo.html#ej-6-19" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill w-100">
+                  <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Ver 6.19.1 en apuntes
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body d-flex flex-column justify-content-between small">
+                <div>
+                  <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-book me-1" aria-hidden="true"></i>Proyecto Libro</h3>
+                  <p class="mb-2 text-body-secondary"><strong>Ejercicios 6.2.3 &rarr; 6.19.4:</strong> <code>Documento</code>, <code>Libro</code>, <code>Articulo</code>, <code>Contiene()</code>, <code>IComparable</code> y <code>ListaDeDocumentos</code>.</p>
+                </div>
+                <div class="d-flex flex-column gap-1">
+                  <a href="./06_poo_proyecto_libro.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm rounded-pill w-100">
+                    <i class="bi bi-easel2 me-1" aria-hidden="true"></i>Abrir taller (16 diap.)
+                  </a>
+                  <a href="./06_poo.html#ej-6-19" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill w-100">
+                    <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.19.2–6.19.4 en apuntes
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body d-flex flex-column justify-content-between small">
+                <div>
+                  <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-controller me-1" aria-hidden="true"></i>ConsoleInvaders</h3>
+                  <p class="mb-2 text-body-secondary"><strong>Ejercicios 6.2.2 &rarr; 6.19.15:</strong> <code>Sprite</code>, <code>BloqueDeEnemigos</code>, bucle <code>KeyAvailable</code>, borrado selectivo, disparos, colisiones y torres.</p>
+                </div>
+                <div class="d-flex flex-column gap-1">
+                  <a href="./06_poo_space_invaders.html" target="_blank" rel="noopener" class="btn btn-info btn-sm rounded-pill w-100 fw-semibold">
+                    <i class="bi bi-easel2 me-1" aria-hidden="true"></i>Abrir taller (20 diap.)
+                  </a>
+                  <a href="./06_poo.html#ej-6-19" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill w-100">
+                    <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>6.19.5–6.19.15 en apuntes
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 28: RESUMEN COMPARATIVO -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Clase vs. Abstracta vs. Interfaz">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 6</span>
+        <span class="small text-body-secondary font-monospace">28 / 28</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Clase normal vs. Clase abstracta vs. Interfaz</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Característica</th>
+                <th><code>class</code> normal</th>
+                <th><code>abstract class</code></th>
+                <th><code>interface</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>¿Se puede instanciar con <code>new</code>?</td>
+                <td>Sí</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>¿Atributos y constructores?</td>
+                <td>Sí</td>
+                <td>Sí</td>
+                <td>No (solo firmas / propiedades)</td>
+              </tr>
+              <tr>
+                <td>¿Código implementado?</td>
+                <td>Sí (todos)</td>
+                <td>Sí (mezcla concretos y <code>abstract</code>)</td>
+                <td>Contrato (por defecto solo firmas)</td>
+              </tr>
+              <tr>
+                <td>Herencia múltiple</td>
+                <td>No (1 base)</td>
+                <td>No (1 base)</td>
+                <td><strong>Sí</strong> (varias interfaces)</td>
+              </tr>
+              <tr>
+                <td>Cuándo usarla</td>
+                <td>Entidades completas</td>
+                <td>Código común en una familia (<em>es un</em>)</td>
+                <td>Capacidad común (<em>puede hacer</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica en el tema:</strong> 67 ejercicios (<em>Persona</em>, <em>Libro</em>, <em>Trabajador</em> y <em>ConsoleInvaders</em>).</span>
+          <div class="d-flex flex-wrap gap-2 deck-chrome">
+            <a href="./06_poo_proyecto_libro.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+              <i class="bi bi-book me-1" aria-hidden="true"></i>Taller Libro
+            </a>
+            <a href="./06_poo_space_invaders.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+              <i class="bi bi-controller me-1" aria-hidden="true"></i>Taller ConsoleInvaders
+            </a>
+            <a href="./06_poo.html" class="btn btn-primary btn-sm rounded-pill px-3">
+              <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes y ejercicios
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior de navegación -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 6: POO</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 6)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      // Soporte táctil (swipe)
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      // Leer hash inicial (#slide-N)
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

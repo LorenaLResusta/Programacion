@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación en C# — Acceso a Bases de Datos (MySQL)</title>
+  <!-- site-nav-assets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- /site-nav-assets -->
+</head>
+<body data-page-id="tema-11" data-site-root="..">
+
+<div class="container">
+  <!-- PORTADA -->
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">1º DAM &middot; Programación &middot; Tema 11</div>
+    <h1>Programación en C#</h1>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Acceso a Bases de Datos (MySQL)</div>
+    <div class="hero-meta d-flex flex-column gap-1 small mt-2">
+      <span>Ejemplo completo de aplicación gráfica</span>
+      <span>Programación Orientada a Objetos realizada con tres capas</span>
+      <span>Ejemplo de análisis, diseño e implementación</span>
+    </div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./11_bases_de_datos_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
+  </header>
+
+  <!-- ÍNDICE -->
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
+    <h2>Índice</h2>
+    <ul>
+      <li>
+        <a href="#sec-1"><span class="sec-num">1</span> Introducción (instalación y despliegue de las herramientas)</a>
+        <ul>
+          <li><a href="#sec-1-1"><span class="sec-num">1.1</span> Instalación del SGBD</a></li>
+          <li><a href="#sec-1-2"><span class="sec-num">1.2</span> Descarga del conector o driver</a></li>
+          <li><a href="#sec-1-3"><span class="sec-num">1.3</span> Importar la BD para empezar a trabajar</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-2"><span class="sec-num">2</span> Proyecto completo Academia</a>
+        <ul>
+          <li>
+            <a href="#sec-2-1"><span class="sec-num">2.1</span> Análisis de la aplicación</a>
+            <ul>
+              <li><a href="#sec-2-1-1"><span class="sec-num">2.1.1</span> Análisis de Requerimientos</a></li>
+              <li>
+                <a href="#sec-2-1-2"><span class="sec-num">2.1.2</span> Diseño de la BD academia</a>
+                <ul>
+                  <li><a href="#sec-2-1-2-1"><span class="sec-num">2.1.2.1</span> Modelo E/R</a></li>
+                  <li><a href="#sec-2-1-2-2"><span class="sec-num">2.1.2.2</span> Modelo Relacional</a></li>
+                </ul>
+              </li>
+              <li><a href="#sec-2-1-3"><span class="sec-num">2.1.3</span> Diagrama de Casos de Uso</a></li>
+              <li><a href="#sec-2-1-4"><span class="sec-num">2.1.4</span> Diagrama de clases</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sec-2-2"><span class="sec-num">2.2</span> Capas de la programación</a>
+            <ul>
+              <li><a href="#sec-2-2-1"><span class="sec-num">2.2.1</span> Clases de la capa de presentación (formularios)</a></li>
+              <li><a href="#sec-2-2-2"><span class="sec-num">2.2.2</span> Clases de la capa de negocio</a></li>
+              <li><a href="#sec-2-2-3"><span class="sec-num">2.2.3</span> Clases de la capa de datos (acceso a la base de datos)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sec-2-3"><span class="sec-num">2.3</span> Implementación</a>
+            <ul>
+              <li>
+                <a href="#sec-2-3-1"><span class="sec-num">2.3.1</span> Capa de datos</a>
+                <ul>
+                  <li><a href="#sec-2-3-1-1"><span class="sec-num">2.3.1.1</span> La clase BaseDatos</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#sec-2-3-2"><span class="sec-num">2.3.2</span> Capa de negocio</a>
+                <ul>
+                  <li><a href="#sec-2-3-2-1"><span class="sec-num">2.3.2.1</span> La clase Alumno</a></li>
+                  <li><a href="#sec-2-3-2-2"><span class="sec-num">2.3.2.2</span> La clase GestionAlumnos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="#sec-2-4"><span class="sec-num">2.4</span> Capa de presentación</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#sec-3"><span class="sec-num">3</span> Ejercicio propuesto</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- SECCIÓN 1 -->
+  <section id="sec-1" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h1 h2 fw-bold"><span class="sec-num">1</span> Introducción (instalación y despliegue de las herramientas)</h2>
+    <p>
+      Este material tiene como finalidad servir de ejemplo para el diseño y la implementación de una aplicación de gestión con acceso a bases de datos utilizando para ello un entorno gráfico como Windows Forms.
+    </p>
+
+    <h3 id="sec-1-1" class="section-h2 h3 fw-bold">
+      <span><span class="sec-num">1.1</span> Instalación del SGBD</span>
+      <img class="inline-icon" src="11_bases_de_datos_img/01_xampp_icono.png" alt="Icono de XAMPP">
+    </h3>
+    <p>
+      Para trabajar en este tema vamos a utilizar la herramienta XAMPP que se puede descargar del siguiente enlace:
+      <a href="https://www.apachefriends.org/es/index.html" target="_blank" rel="noopener noreferrer">https://www.apachefriends.org/es/index.html</a>,
+      que nos permitirá trabajar más cómodamente.
+    </p>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/02_xampp_panel.jpg" alt="Panel de control de XAMPP con Apache y MySQL iniciados, señalando el botón Admin de MySQL">
+      <figcaption class="figure-caption mt-2 small">Panel de control de XAMPP: servicios Apache y MySQL iniciados y acceso a phpMyAdmin mediante el botón <strong>Admin</strong>.</figcaption>
+    </figure>
+
+    <h3 id="sec-1-2" class="section-h2 h3 fw-bold"><span><span class="sec-num">1.2</span> Descarga del conector o driver</span></h3>
+    <p>Para instalar el conector o driver lo podemos hacer de dos formas (la opción recomendada en .NET moderno es <strong>NuGet</strong>, ya que no requiere registro ni instalaciones manuales):</p>
+    <ol>
+      <li>
+        Desde el gestor de paquetes <strong>NuGet</strong> que lleva el propio Visual Studio (paquete oficial <code>MySql.Data</code>, o su alternativa libre de alto rendimiento <code>MySqlConnector</code>):
+        <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+          <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/03_nuget_connector.png" alt="Instalación del paquete MySQL.Data desde el gestor de paquetes NuGet en Visual Studio">
+          <figcaption class="figure-caption mt-2 small">Búsqueda e instalación del paquete <code>MySql.Data</code> desde NuGet en Visual Studio.</figcaption>
+        </figure>
+      </li>
+      <li>
+        Desde la página web de MySQL
+        <a href="https://dev.mysql.com/downloads/" target="_blank" rel="noopener noreferrer">https://dev.mysql.com/downloads/</a>
+        y descargamos el que necesitemos, en este caso, el <strong>Connector/NET</strong>. Para hacerlo seguramente nos pedirá que nos registremos en Oracle.
+        <figure class="doc-figure compact figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+          <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/04_mysql_connector_web.png" alt="Listado de conectores en la web de MySQL mostrando Connector/NET">
+          <figcaption class="figure-caption mt-2 small">Sección de conectores en la página oficial de descargas de MySQL.</figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <h3 id="sec-1-3" class="section-h2 h3 fw-bold"><span><span class="sec-num">1.3</span> Importar la BD para empezar a trabajar</span></h3>
+    <p>
+      Para empezar importaremos una base de datos sencilla con tres tablas descargando el script SQL
+      <a href="./academia.sql" download="academia.sql"><code>academia.sql</code> haciendo clic aquí</a>.
+      Para importar la base de datos debemos entrar primero en phpMyAdmin; para ello pulsamos en <strong>Admin</strong> de MySQL y luego creamos una base de datos nueva que se llamará
+      <strong><em>academia</em></strong>, <strong><em>nos posicionamos en ella y luego pulsamos en</em></strong> <strong>Importar</strong>.
+    </p>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/05_xampp_phpmyadmin.jpg" alt="Interfaz de phpMyAdmin señalando la pestaña Importar">
+      <figcaption class="figure-caption mt-2 small">Interfaz de phpMyAdmin mostrando la pestaña <strong>Importar</strong> para cargar el script SQL de la base de datos <code>academia</code>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECCIÓN 2 -->
+  <section id="sec-2" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h1 h2 fw-bold"><span class="sec-num">2</span> Proyecto completo Academia</h2>
+
+    <h3 id="sec-2-1" class="section-h2 h3 fw-bold"><span><span class="sec-num">2.1</span> Análisis de la aplicación</span></h3>
+
+    <h4 id="sec-2-1-1" class="section-h3 h4 fw-bold"><span class="sec-num">2.1.1</span> Análisis de Requerimientos</h4>
+    <p>
+      Se trata de una aplicación para control y gestión de una academia: tenemos <strong>alumnos</strong>, de los cuales guardaremos: <code>dni</code>, <code>apellidos</code>, <code>nombre</code>, <code>población</code> y <code>teléfono</code>, y tenemos <strong>cursos</strong> a los cuales se pueden matricular los alumnos. Un alumno se puede matricular en más de un curso; de los cursos almacenamos: <code>código</code>, <code>título</code>, <code>lugar de realización</code>, <code>número de plazas</code> y <code>precio</code>.
+    </p>
+    <p>
+      El cliente nos ha pedido una aplicación con ventanas, no de consola, por lo tanto habrá que realizarla con <strong>Windows Forms</strong>.
+    </p>
+
+    <h4 id="sec-2-1-2" class="section-h3 h4 fw-bold"><span class="sec-num">2.1.2</span> Diseño de la BD academia</h4>
+
+    <h5 id="sec-2-1-2-1" class="section-h4 h5 fw-bold"><span class="sec-num">2.1.2.1</span> Modelo E/R</h5>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/06_modelo_er.png" alt="Diagrama Entidad/Relación de la base de datos academia">
+      <figcaption class="figure-caption mt-2 small">Modelo Entidad/Relación de la base de datos <code>academia</code>.</figcaption>
+    </figure>
+
+    <h5 id="sec-2-1-2-2" class="section-h4 h5 fw-bold"><span class="sec-num">2.1.2.2</span> Modelo Relacional</h5>
+    <p>
+      A partir del modelo E/R definimos el siguiente modelo relacional (con los nombres exactos de columnas de <code>academia.sql</code>), indicando las <span class="text-decoration-underline fw-semibold">claves principales con subrayado</span> y las <span class="bg-primary-subtle text-primary-emphasis px-1 rounded-1 text-decoration-underline fw-semibold">claves ajenas resaltadas</span>:
+    </p>
+    <div class="relational-box bg-body-tertiary border border-start border-4 border-primary rounded-3 p-3 my-3 lh-lg">
+      <div><strong>alumnos</strong>(<span class="pk">dni</span>, nombre, apellidos, telefono, poblacion)</div>
+      <div><strong>matriculas</strong>(<span class="fk">dni</span>, <span class="fk">codigo</span>)</div>
+      <div><strong>cursos</strong>(<span class="pk">codigo</span>, titulo, n_plazas, precio, lugar_realizacion)</div>
+    </div>
+
+    <h4 id="sec-2-1-3" class="section-h3 h4 fw-bold"><span class="sec-num">2.1.3</span> Diagrama de Casos de Uso</h4>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/07_casos_de_uso.png" alt="Diagrama de Casos de Uso de la aplicación Academia">
+      <figcaption class="figure-caption mt-2 small">Diagrama de casos de uso de la aplicación Academia.</figcaption>
+    </figure>
+
+    <h4 id="sec-2-1-4" class="section-h3 h4 fw-bold"><span class="sec-num">2.1.4</span> Diagrama de clases</h4>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/08_diagrama_clases.png" alt="Diagrama de clases completo de la aplicación Academia">
+      <figcaption class="figure-caption mt-2 small">Diagrama de clases completo del proyecto Academia (haz clic sobre la imagen para ampliarla).</figcaption>
+    </figure>
+
+    <!-- 2.2 Capas de la programación -->
+    <h3 id="sec-2-2" class="section-h2 h3 fw-bold"><span><span class="sec-num">2.2</span> Capas de la programación</span></h3>
+
+    <h4 id="sec-2-2-1" class="section-h3 h4 fw-bold"><span class="sec-num">2.2.1</span> Clases de la capa de presentación (formularios)</h4>
+    <div class="table-wrap table-responsive my-3">
+      <table class="forms-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Formulario</th>
+            <th>Diseño de la interfaz</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="form-label">
+              <div class="form-title fw-bold mb-1">Pantalla principal</div>
+              <div class="form-class fst-italic fw-bold text-primary font-monospace small">frmAcademia</div>
+            </td>
+            <td>
+              <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/09_frm_academia.png" alt="Formulario pantalla principal frmAcademia">
+            </td>
+          </tr>
+          <tr>
+            <td class="form-label">
+              <div class="form-title fw-bold mb-1">Mantenimiento de alumnos</div>
+              <div class="form-class fst-italic fw-bold text-primary font-monospace small">frmAlumnos</div>
+            </td>
+            <td>
+              <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/10_frm_alumnos.png" alt="Formulario mantenimiento de alumnos frmAlumnos">
+            </td>
+          </tr>
+          <tr>
+            <td class="form-label">
+              <div class="form-title fw-bold mb-1">Mantenimiento de cursos</div>
+              <div class="form-class fst-italic fw-bold text-primary font-monospace small">frmCursos</div>
+            </td>
+            <td>
+              <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/11_frm_cursos.png" alt="Formulario mantenimiento de cursos frmCursos">
+            </td>
+          </tr>
+          <tr>
+            <td class="form-label">
+              <div class="form-title fw-bold mb-1">Gestión de matrículas</div>
+              <div class="form-class fst-italic fw-bold text-primary font-monospace small">frmMatriculas</div>
+            </td>
+            <td>
+              <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/12_frm_matriculas.png" alt="Formulario gestión de matrículas frmMatriculas">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 id="sec-2-2-2" class="section-h3 h4 fw-bold"><span class="sec-num">2.2.2</span> Clases de la capa de negocio</h4>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/13_capa_negocio.png" alt="Diagrama de clases de la capa de negocio">
+      <figcaption class="figure-caption mt-2 small">Clases pertenecientes a la capa de negocio.</figcaption>
+    </figure>
+
+    <h4 id="sec-2-2-3" class="section-h3 h4 fw-bold"><span class="sec-num">2.2.3</span> Clases de la capa de datos (acceso a la base de datos)</h4>
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/14_capa_datos.png" alt="Diagrama de la clase BaseDatos de la capa de datos">
+      <figcaption class="figure-caption mt-2 small">Clase de la capa de acceso a datos (<code>BaseDatos</code>).</figcaption>
+    </figure>
+
+    <!-- 2.3 Implementación -->
+    <h3 id="sec-2-3" class="section-h2 h3 fw-bold"><span><span class="sec-num">2.3</span> Implementación</span></h3>
+    <div class="split-layout">
+      <div>
+        <p>
+          Para empezar la implementación lo haremos en sentido inverso a las flechas, que son las que indican que una clase está acoplada con otra (usa, tiene o hereda).
+        </p>
+        <p><strong>En este orden:</strong></p>
+        <ol>
+          <li><code>BaseDatos</code></li>
+          <li><code>Alumno</code></li>
+          <li><code>GestionAlumnos</code></li>
+          <li><code>FrmAlumnos</code></li>
+        </ol>
+      </div>
+      <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+        <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/15_orden_implementacion.png" alt="Relaciones de acoplamiento entre FormAlumnos, GestionAlumnos, Alumno y BaseDatos">
+        <figcaption class="figure-caption mt-2 small">Orden de implementación inverso a las dependencias.</figcaption>
+      </figure>
+    </div>
+
+    <!-- 2.3.1 Capa de datos -->
+    <h4 id="sec-2-3-1" class="section-h3 h4 fw-bold"><span class="sec-num">2.3.1</span> Capa de datos</h4>
+    <p>
+      Empezaremos a programar el sistema por la clase menos acoplada del sistema (menos acoplada significa que no llama ni utiliza ninguna otra clase del sistema, ver diagrama de clases) que se encuentra en la capa de datos: la clase <code>BaseDatos</code>, que tiene un método privado para conectar con la base de datos y dos métodos públicos estáticos:
+    </p>
+    <ul>
+      <li><code>Consulta()</code>: que devuelve un objeto <code>DataTable</code> o <code>null</code> dependiendo de que la consulta devuelva o no datos.</li>
+      <li><code>Modificacion()</code>: que devuelve el número de registros afectados en un <code>INSERT</code>, <code>DELETE</code> o <code>UPDATE</code>.</li>
+    </ul>
+
+    <h5 id="sec-2-3-1-1" class="section-h4 h5 fw-bold"><span class="sec-num">2.3.1.1</span> La clase <strong>BaseDatos</strong></h5>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>BaseDatos.cs (C#)</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System;
+<span class="kw">using</span> System.Data;
+<span class="kw">using</span> MySql.Data.MySqlClient;
+
+<span class="kw">namespace</span> academia_03data
+{
+    <span class="kw">static class</span> <span class="ty">BaseDatos</span>
+    {
+        <span class="cm">// Propiedades para rastrear el estado de la última operación</span>
+        <span class="kw">public static string</span> Error { <span class="kw">get</span>; <span class="kw">private set</span>; }
+        <span class="kw">public static int</span> NumRegModif { <span class="kw">get</span>; <span class="kw">private set</span>; }
+
+        <span class="cm">/// Crea y devuelve una conexión a la base de datos.</span>
+        <span class="kw">private static</span> <span class="ty">MySqlConnection</span> <span class="mt">Conectar</span>()
+        {
+            <span class="cf">try</span>
+            {
+                <span class="cm">// Tip: En el futuro, mueve esta cadena al App.config o appsettings.json</span>
+                <span class="kw">string</span> cad = <span class="st">"datasource=127.0.0.1; port=3306; username=root; password=; database=academia;"</span>;
+                <span class="cf">return</span> <span class="kw">new</span> <span class="ty">MySqlConnection</span>(cad);
+            }
+            <span class="cf">catch</span> (<span class="ty">Exception</span> ex)
+            {
+                Error = <span class="st">"Error de conexión: "</span> + ex.Message;
+                <span class="cf">return</span> <span class="kw">null</span>;
+            }
+        }
+
+        <span class="cm">/// Ejecuta sentencias INSERT, UPDATE o DELETE.</span>
+        <span class="cm">/// Devuelve el número de registros afectados o -1 si hay error.</span>
+        <span class="kw">public static int</span> <span class="mt">Modificacion</span>(<span class="kw">string</span> sql, <span class="kw">params</span> <span class="ty">MySqlParameter</span>[] parametros)
+        {
+            <span class="cf">try</span>
+            {
+                <span class="kw">using</span> (<span class="ty">MySqlConnection</span> conexionBD = <span class="mt">Conectar</span>())
+                {
+                    <span class="cf">if</span> (conexionBD == <span class="kw">null</span>) <span class="cf">return</span> -<span class="nu">1</span>;
+
+                    <span class="kw">using</span> (<span class="ty">MySqlCommand</span> comando = <span class="kw">new</span> <span class="ty">MySqlCommand</span>(sql, conexionBD))
+                    {
+                        <span class="cf">if</span> (parametros != <span class="kw">null</span>) comando.Parameters.<span class="mt">AddRange</span>(parametros);
+
+                        conexionBD.<span class="mt">Open</span>();
+                        NumRegModif = comando.<span class="mt">ExecuteNonQuery</span>();
+                        Error = <span class="st">""</span>;
+                        <span class="cf">return</span> NumRegModif;
+                    }
+                }
+            }
+            <span class="cf">catch</span> (<span class="ty">MySqlException</span> ex)
+            {
+                Error = <span class="st">"Error SQL: "</span> + ex.Message;
+                NumRegModif = -<span class="nu">1</span>;
+                <span class="cf">return</span> -<span class="nu">1</span>;
+            }
+            <span class="cf">catch</span> (<span class="ty">Exception</span> ex)
+            {
+                Error = <span class="st">"Error en modificación: "</span> + ex.Message;
+                NumRegModif = -<span class="nu">1</span>;
+                <span class="cf">return</span> -<span class="nu">1</span>;
+            }
+        }
+
+        <span class="cm">/// Ejecuta sentencias SELECT y devuelve un DataTable con los resultados.</span>
+        <span class="kw">public static</span> <span class="ty">DataTable</span> <span class="mt">Consulta</span>(<span class="kw">string</span> sql, <span class="kw">params</span> <span class="ty">MySqlParameter</span>[] parametros)
+        {
+            <span class="cf">try</span>
+            {
+                <span class="kw">using</span> (<span class="ty">MySqlConnection</span> conexionBD = <span class="mt">Conectar</span>())
+                {
+                    <span class="cf">if</span> (conexionBD == <span class="kw">null</span>) <span class="cf">return</span> <span class="kw">null</span>;
+
+                    <span class="kw">using</span> (<span class="ty">MySqlCommand</span> comando = <span class="kw">new</span> <span class="ty">MySqlCommand</span>(sql, conexionBD))
+                    {
+                        <span class="cf">if</span> (parametros != <span class="kw">null</span>) comando.Parameters.<span class="mt">AddRange</span>(parametros);
+
+                        <span class="kw">using</span> (<span class="ty">MySqlDataAdapter</span> adapter = <span class="kw">new</span> <span class="ty">MySqlDataAdapter</span>(comando))
+                        {
+                            <span class="ty">DataTable</span> dt = <span class="kw">new</span> <span class="ty">DataTable</span>();
+                            adapter.<span class="mt">Fill</span>(dt);
+
+                            <span class="cm">// Guardamos cuántos registros trajo la consulta</span>
+                            NumRegModif = dt.Rows.Count;
+                            Error = <span class="st">""</span>;
+                            <span class="cf">return</span> dt;
+                        }
+                    }
+                }
+            }
+            <span class="cf">catch</span> (<span class="ty">Exception</span> ex)
+            {
+                Error = <span class="st">"Error en consulta: "</span> + ex.Message;
+                NumRegModif = -<span class="nu">1</span>;
+                <span class="cf">return</span> <span class="kw">null</span>;
+            }
+        }
+
+        <span class="cm">/// Método abreviado para crear parámetros rápidamente.</span>
+        <span class="kw">public static</span> <span class="ty">MySqlParameter</span> <span class="mt">P</span>(<span class="kw">string</span> nombre, <span class="kw">object</span> valor) =&gt;
+            <span class="kw">new</span> <span class="ty">MySqlParameter</span>(nombre, valor ?? <span class="ty">DBNull</span>.Value);
+    }
+}</code></pre>
+    </div>
+
+    <div class="callout border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>Como podemos observar, en caso de error:</strong></p>
+      <ul>
+        <li>Almacena <code>-1</code> en la propiedad <code>NumRegModif</code>.</li>
+        <li>Almacena el texto del error en la propiedad <code>Error</code>.</li>
+        <li>Devuelve <code>null</code> (o <code>-1</code> en modificaciones).</li>
+      </ul>
+      <p>
+        Esto se hace para manejar el error desde las capas de arriba. Si mostráramos el error en esta capa por consola o con un formulario con <code>MessageBox.Show("texto")</code> o algo parecido, estaríamos acoplando esta capa con la de presentación, lo que no es nada conveniente.
+      </p>
+    </div>
+
+    <!-- 2.3.2 Capa de negocio -->
+    <h4 id="sec-2-3-2" class="section-h3 h4 fw-bold"><span class="sec-num">2.3.2</span> Capa de negocio</h4>
+
+    <h5 id="sec-2-3-2-1" class="section-h4 h5 fw-bold"><span class="sec-num">2.3.2.1</span> La clase Alumno</h5>
+    <p>
+      Una clase que contiene todas las propiedades de un alumno, junto con sus <em>getters</em> y <em>setters</em> y los constructores: uno sin parámetros y otro completo con todas las propiedades (en el mismo orden que las columnas de la tabla <code>alumnos</code>). Esta clase representa los datos que vemos en el formulario de un alumno:
+    </p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Alumno.cs (C#)</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+<pre class="mb-0 p-3"><code><span class="kw">public class</span> <span class="ty">Alumno</span>
+{
+    <span class="kw">public string</span> Dni { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public string</span> Nombre { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public string</span> Apellidos { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public string</span> Telefono { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public string</span> Poblacion { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="kw">public</span> <span class="mt">Alumno</span>() { }
+
+    <span class="kw">public</span> <span class="mt">Alumno</span>(<span class="kw">string</span> dni, <span class="kw">string</span> nombre, <span class="kw">string</span> apellidos, <span class="kw">string</span> telefono, <span class="kw">string</span> poblacion)
+    {
+        Dni = dni;
+        Nombre = nombre;
+        Apellidos = apellidos;
+        Telefono = telefono;
+        Poblacion = poblacion;
+    }
+}</code></pre>
+    </div>
+
+    <h5 id="sec-2-3-2-2" class="section-h4 h5 fw-bold"><span class="sec-num">2.3.2.2</span> La clase GestionAlumnos</h5>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>GestionAlumnos.cs (C#)</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">GestionAlumnos</span>
+{
+    <span class="kw">public</span> <span class="ty">Alumno</span> Alumno { <span class="kw">set</span>; <span class="kw">get</span>; }  <span class="cm">// El alumno con el que trabajaremos</span>
+
+    <span class="kw">public</span> <span class="mt">GestionAlumnos</span>()
+    {
+        Alumno = <span class="kw">new</span> <span class="ty">Alumno</span>();
+    }
+
+    <span class="kw">public string</span> <span class="mt">Error</span>()
+    {
+        <span class="cm">// Devuelve el error si lo hay de la clase BaseDatos</span>
+    }
+
+    <span class="kw">public void</span> <span class="mt">Primero</span>()
+    {
+        <span class="cm">// Busca el primer alumno y si lo encuentra lo asigna a la propiedad Alumno</span>
+    }
+
+    <span class="kw">public void</span> <span class="mt">Ultimo</span>()
+    {
+        <span class="cm">// Busca el último alumno y si lo encuentra lo asigna a la propiedad Alumno</span>
+    }
+
+    <span class="kw">public void</span> <span class="mt">Siguiente</span>()
+    {
+        <span class="cm">// Busca el siguiente alumno al actual (this.Alumno.Dni) usando GetOne con parámetro @dni y si lo encuentra lo asigna a Alumno</span>
+    }
+
+    <span class="kw">public void</span> <span class="mt">Anterior</span>()
+    {
+        <span class="cm">// Busca el anterior alumno al actual (this.Alumno.Dni) usando GetOne con parámetro @dni y si lo encuentra lo asigna a Alumno</span>
+    }
+
+    <span class="cm">// Este método actualiza los datos de alumno cargado, hace un select con la clave principal Alumno.Dni</span>
+    <span class="cm">// y si existe en la base de datos hace un update; en caso de no existir devuelve -1 para que la capa de encima pueda sacar un mensaje</span>
+    <span class="kw">public int</span> <span class="mt">Edit</span>()
+    {
+        <span class="cf">if</span> (<span class="kw">string</span>.<span class="mt">IsNullOrWhiteSpace</span>(<span class="kw">this</span>.Alumno.Dni) || <span class="kw">this</span>.<span class="mt">GetById</span>(<span class="kw">this</span>.Alumno.Dni) == <span class="kw">null</span>)
+            <span class="cf">return</span> -<span class="nu">1</span>;
+
+        <span class="cf">return</span> <span class="ty">BaseDatos</span>.<span class="mt">Modificacion</span>(
+            <span class="st">@"UPDATE alumnos
+            SET nombre = @nombre,
+                apellidos = @apellidos,
+                telefono = @telefono,
+                poblacion = @poblacion
+            WHERE dni = @dni"</span>,
+
+            <span class="ty">BaseDatos</span>.<span class="mt">P</span>(<span class="st">"@nombre"</span>, <span class="kw">this</span>.Alumno.Nombre),
+            <span class="ty">BaseDatos</span>.<span class="mt">P</span>(<span class="st">"@apellidos"</span>, <span class="kw">this</span>.Alumno.Apellidos),
+            <span class="ty">BaseDatos</span>.<span class="mt">P</span>(<span class="st">"@telefono"</span>, <span class="kw">this</span>.Alumno.Telefono),
+            <span class="ty">BaseDatos</span>.<span class="mt">P</span>(<span class="st">"@poblacion"</span>, <span class="kw">this</span>.Alumno.Poblacion),
+            <span class="ty">BaseDatos</span>.<span class="mt">P</span>(<span class="st">"@dni"</span>, <span class="kw">this</span>.Alumno.Dni)
+        );
+    }
+
+    <span class="cm">// Este método inserta un nuevo alumno cuyos datos tenemos cargados en la propiedad Alumno,</span>
+    <span class="cm">// para ello primero mira que el alumno no exista en la base de datos; en caso de que ya exista devuelve -1</span>
+    <span class="kw">public int</span> <span class="mt">Insert</span>()
+    {
+        <span class="cm">// Este método intenta insertar el alumno que tenemos en la propiedad GestionAlumnos.Alumno:</span>
+        <span class="cm">//   - Si no existe su DNI en la base de datos lo inserta y devuelve 1</span>
+        <span class="cm">//   - Si existe su DNI o hay algún error devuelve -1</span>
+    }
+
+    <span class="kw">public int</span> <span class="mt">Remove</span>()
+    {
+        <span class="cm">// Este método borra de la base de datos el alumno con la clave principal: Alumno.Dni.</span>
+        <span class="cm">// La ventana de confirmación (MessageBox) se pedirá desde la capa de presentación (FrmAlumnos) antes de llamar aquí.</span>
+    }
+
+    <span class="cm">// Este método obtiene el alumno cuyo dni se pasa como parámetro</span>
+    <span class="kw">public</span> <span class="ty">Alumno</span> <span class="mt">GetById</span>(<span class="kw">string</span> dni)
+    {
+        <span class="ty">DataTable</span> dt = <span class="ty">BaseDatos</span>.<span class="mt">Consulta</span>(<span class="st">@"select * from alumnos where dni = @dni"</span>, <span class="ty">BaseDatos</span>.<span class="mt">P</span>(<span class="st">"@dni"</span>, dni));
+        <span class="cf">if</span> (dt != <span class="kw">null</span> &amp;&amp; dt.Rows.Count &gt; <span class="nu">0</span>)
+        {
+            <span class="ty">Alumno</span> a = <span class="kw">new</span> <span class="ty">Alumno</span>(
+                dt.Rows[<span class="nu">0</span>][<span class="st">"dni"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"nombre"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"apellidos"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"telefono"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"poblacion"</span>].<span class="mt">ToString</span>()
+            );
+            <span class="cf">return</span> (a);
+        }
+        <span class="cf">return</span> (<span class="kw">null</span>);
+    }
+
+    <span class="kw">public</span> <span class="ty">Alumno</span> <span class="mt">GetOne</span>(<span class="kw">string</span> sql, <span class="kw">params</span> <span class="ty">MySqlParameter</span>[] parametros)
+    {
+        <span class="ty">DataTable</span> dt = <span class="ty">BaseDatos</span>.<span class="mt">Consulta</span>(sql, parametros);
+        <span class="cf">if</span> (dt != <span class="kw">null</span> &amp;&amp; dt.Rows.Count &gt; <span class="nu">0</span>)
+        {
+            <span class="ty">Alumno</span> a = <span class="kw">new</span> <span class="ty">Alumno</span>(
+                dt.Rows[<span class="nu">0</span>][<span class="st">"dni"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"nombre"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"apellidos"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"telefono"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[<span class="nu">0</span>][<span class="st">"poblacion"</span>].<span class="mt">ToString</span>()
+            );
+            <span class="cf">return</span> (a);
+        }
+        <span class="cf">return</span> (<span class="kw">null</span>);
+    }
+
+    <span class="cm">// Este método obtiene un conjunto de alumnos a partir de una consulta parametrizada; si no se la pasamos devuelve todos los alumnos</span>
+    <span class="kw">public</span> <span class="ty">List</span>&lt;<span class="ty">Alumno</span>&gt; <span class="mt">GetAll</span>(<span class="kw">string</span> sql = <span class="st">"select * from alumnos order by dni"</span>, <span class="kw">params</span> <span class="ty">MySqlParameter</span>[] parametros)
+    {
+        <span class="ty">List</span>&lt;<span class="ty">Alumno</span>&gt; alumnos = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="ty">Alumno</span>&gt;();
+        <span class="ty">DataTable</span> dt = <span class="ty">BaseDatos</span>.<span class="mt">Consulta</span>(sql, parametros);
+
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; dt != <span class="kw">null</span> &amp;&amp; i &lt; dt.Rows.Count; i++)
+        {
+            alumnos.<span class="mt">Add</span>(<span class="kw">new</span> <span class="ty">Alumno</span>(
+                dt.Rows[i][<span class="st">"dni"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[i][<span class="st">"nombre"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[i][<span class="st">"apellidos"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[i][<span class="st">"telefono"</span>].<span class="mt">ToString</span>(),
+                dt.Rows[i][<span class="st">"poblacion"</span>].<span class="mt">ToString</span>()
+            ));
+        }
+        <span class="cf">return</span> (alumnos);
+    }
+}</code></pre>
+    </div>
+
+    <!-- 2.4 Capa de presentación -->
+    <h3 id="sec-2-4" class="section-h2 h3 fw-bold"><span><span class="sec-num">2.4</span> Capa de presentación</span></h3>
+    <p>Clases: <strong><em>FrmAlumnos, FrmCursos y FrmMatriculas</em></strong></p>
+
+    <div class="class-banner bg-body-tertiary border rounded-2 px-3 py-2 fw-bold fst-italic text-primary-emphasis my-3">FrmAlumnos</div>
+    <p>
+      Esta capa de presentación se va construyendo poco a poco para ir probando las clases de abajo. Esta clase tiene un objeto <strong><em>GestionAlumnos</em></strong> y tiene varios métodos importantes:
+    </p>
+    <ul>
+      <li>
+        <strong><em><code>MapearNegocioPresentacion()</code></em></strong>
+        <div class="method-example bg-body-tertiary border-start border-3 rounded-end p-2 ps-3 my-2 small">
+          Carga las propiedades de un objeto <code>Alumno</code> a los cuadros de texto del formulario, por ejemplo:<br>
+          <code>this.txtDni.Text = this.gestionAlumnos.Alumno.Dni;</code>
+        </div>
+      </li>
+      <li>
+        <strong><em><code>MapearPresentacionNegocio()</code></em></strong>
+        <div class="method-example bg-body-tertiary border-start border-3 rounded-end p-2 ps-3 my-2 small">
+          Carga las propiedades de los <code>TextBox</code> del formulario a las propiedades del objeto <code>Alumno</code>, por ejemplo:<br>
+          <code>this.gestionAlumnos.Alumno.Dni = this.txtDni.Text;</code>
+        </div>
+      </li>
+      <li>
+        Métodos para contestar a los eventos del ratón al hacer clic sobre los botones:
+        <ul>
+          <li><code>btnPrimero_Click()</code></li>
+          <li><code>btnUltimo_Click()</code></li>
+          <li><code>btnAnterior_Click()</code></li>
+          <li><code>btnSiguiente_Click()</code></li>
+          <li><code>btnEdit_Click()</code></li>
+          <li><code>btnInsert_Click()</code></li>
+          <li><code>btnRemove_Click()</code></li>
+          <li><code>btnFind_Click()</code></li>
+          <li><code>btnClear_Click()</code></li>
+        </ul>
+      </li>
+      <li>
+        Eventos al cargar la pantalla y al hacer clic en el <strong><em>DataGridView</em></strong>:
+        <ul>
+          <li><code>FrmAlumnos_Load()</code></li>
+          <li><code>dgvAlumnos_CellClick()</code> (recomendado frente a <code>CellContentClick</code>, que solo dispara al pulsar exactamente sobre el texto de la celda)</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SECCIÓN 3 -->
+  <section id="sec-3" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h1 h2 fw-bold"><span class="sec-num">3</span> Ejercicio propuesto</h2>
+    <p>
+      A partir de los ejemplos de código y del análisis propuesto, desarrolla la aplicación de la Academia completa. Los pasos a seguir son los siguientes:
+    </p>
+
+    <ol class="exercise-steps my-3">
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        Primero haz que funcione la parte del mantenimiento de alumnos. En segundo lugar implementa el mantenimiento de cursos y en tercer lugar implementa la parte de matrículas.
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        <div class="split-layout">
+          <div>
+            <p>
+              Una vez creado el proyecto, una buena idea para mantener la separación entre capas es tener las clases pertenecientes a cada una de ellas en carpetas diferentes; en el ejemplo tenemos:
+            </p>
+            <ul>
+              <li><code>01view</code> &rarr; para las vistas, es decir, los formularios</li>
+              <li><code>02application</code> &rarr; para las clases de la lógica de negocio</li>
+              <li><code>03data</code> &rarr; para las clases de acceso a datos</li>
+            </ul>
+          </div>
+          <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+            <img class="img-fluid rounded mx-auto d-block" src="11_bases_de_datos_img/16_estructura_carpetas.png" alt="Estructura de carpetas de la solución academia en Visual Studio">
+            <figcaption class="figure-caption mt-2 small">Organización por carpetas en el Explorador de soluciones.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        Creación del esqueleto de la aplicación y añadir las clases <code>BaseDatos</code> y <code>Alumno</code> en sus carpetas correspondientes.
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        Creación del formulario de alumnos <code>frmAlumnos</code> y poner como propiedad del formulario la clase <code>GestionAlumnos</code>, según el diagrama de clases.
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        En el formulario hay que cambiar de nombre a todos los objetos siguiendo la siguiente nomenclatura:
+        <strong>tres letras del tipo de objeto que es y luego a qué objeto afecta</strong>, por ejemplo:
+        <ul>
+          <li><strong>Labels:</strong> <code>lblDni</code>, <code>lblNombre</code>, &hellip; <code>lblMensajes</code> (para sacar los errores de la base de datos)</li>
+          <li><strong>TextBox:</strong> <code>txtDni</code>, <code>txtNombre</code>, <code>txtApellidos</code>, <code>txtTelefono</code>, <code>txtPoblacion</code></li>
+          <li><strong>DataGridView:</strong> <code>dgvAlumnos</code> (para sacar todos los alumnos)</li>
+        </ul>
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        En el formulario <code>frmAlumnos</code> realizar los métodos:
+        <ul>
+          <li><strong><em><code>MapearNegocioPresentacion()</code></em></strong> &mdash; del objeto <code>Alumno</code> a los <code>TextBox</code></li>
+          <li><strong><em><code>MapearPresentacionNegocio()</code></em></strong> &mdash; de los <code>TextBox</code> al objeto <code>Alumno</code></li>
+          <li>
+            En el <strong><em>evento Load</em></strong> del formulario pondremos lo siguiente para cargar todos los alumnos:
+            <ul>
+              <li><code>dgvAlumnos.DataSource = this.GestionAlumnos.GetAll();</code> &mdash; para cargar la lista de alumnos en el <code>DataGridView</code></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        En la clase <strong><em><code>GestionAlumnos</code></em></strong> hacer los métodos:
+        <ul>
+          <li><code>Error()</code> &mdash; devuelve <code>BaseDatos.Error</code></li>
+          <li>
+            <code>Primero()</code>, <code>Ultimo()</code> &mdash; podemos llamar al método de instancia:
+            <ul>
+              <li><code>this.GetOne(sql, parametros)</code> que devuelve el primer alumno que aparece en la consulta o <code>null</code> si no lo encuentra.</li>
+            </ul>
+          </li>
+          <li><code>Siguiente()</code> y <code>Anterior()</code> &mdash; debemos tener un alumno cargado en la propiedad <code>Alumno</code> y, si es así, lo usamos con una consulta parametrizada (<code>@dni</code>) para sacar el siguiente o anterior; en caso contrario no hacemos nada.</li>
+          <li>
+            Podéis basaros en el método <code>Edit()</code> que ya está hecho para implementar los siguientes métodos:
+            <ul>
+              <li><code>Remove()</code> &mdash; borra el <code>Alumno</code> de la BD si existe</li>
+              <li><code>Insert()</code> &mdash; inserta el <code>Alumno</code> en la BD si no existe</li>
+            </ul>
+          </li>
+          <li>
+            <code>Buscar()</code>:
+            <ul>
+              <li>
+                Cuando pulsemos buscará (usando consultas parametrizadas con <code>GetAll(sql, parametros)</code>) por los datos que haya cargados en los <code>TextBox</code>:
+                <ul>
+                  <li><code>txtDni</code> (que sea igual). Si este campo está vacío busca por el siguiente.</li>
+                  <li><code>txtNombre</code> (busca por subcadena con <code>LIKE</code>). Si este campo está vacío busca por el siguiente.</li>
+                  <li><code>txtApellidos</code> (busca por subcadena con <code>LIKE</code>). Si este campo está vacío busca por el siguiente.</li>
+                  <li><code>txtTelefono</code> (que sea igual). Si este campo está vacío busca por el siguiente.</li>
+                  <li><code>txtPoblacion</code> (por subcadena con <code>LIKE</code>).</li>
+                </ul>
+              </li>
+              <li>El resultado se mostrará en el <code>DataGridView</code> (<code>dgvAlumnos</code>).</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <li class="bg-body-tertiary border rounded-3 py-3 pe-3 mb-3 shadow-sm">
+        Enlazar el formulario <code>frmAlumnos</code> con la clase <code>GestionAlumnos</code>:
+        <ul>
+          <li>Evento <code>Click</code> de los botones <strong>Primero</strong>, <strong>Último</strong>, <strong>Siguiente</strong> y <strong>Anterior</strong>: llamarán al método correspondiente de la clase <code>GestionAlumnos</code>.</li>
+          <li>Evento <code>Click</code> de los botones <strong>Editar</strong>, <strong>Insertar</strong> y <strong>Borrar</strong> (en <code>btnRemove_Click</code> pide confirmación al usuario mediante <code>MessageBox.Show</code> antes de llamar a <code>Remove()</code>).</li>
+          <li>Evento <code>Click</code> del botón <strong>Buscar</strong>.</li>
+          <li>Evento <code>CellClick</code> (o <code>CellContentClick</code>) que se produce al pulsar en una fila del <code>DataGridView</code> y que provocará que el alumno seleccionado se cargue en el objeto <code>GestionAlumnos.Alumno</code> y se mapee en los <code>TextBox</code> del formulario.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
+    1º DAM &middot; Programación en C# &middot; Tema 11: Acceso a Bases de Datos (MySQL)
+  </footer>
+</div>
+
+<!-- Lightbox para ampliar imágenes -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-hint">Haz clic en cualquier lugar o pulsa Esc para cerrar</div>
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-block').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('figure.doc-figure img, table.forms-table td img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
+
+<!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/nav.js"></script>
+<!-- /site-nav-scripts -->
+</body>
+</html>

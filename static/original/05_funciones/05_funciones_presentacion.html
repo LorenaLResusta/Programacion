@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 5: Introducción a las funciones (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./05_funciones.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 5</span>
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T5</span>Introducción a las funciones (C#)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 18</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 5: Introducción a las funciones">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 1ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">C# &middot; Geany</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 5: Introducción a las funciones</h1>
+        <p class="fs-4 hero-subtitle mb-4">Diseño modular, parámetros, retorno, ámbito, <code>ref</code>/<code>out</code>, <code>TryParse</code>, recursividad, argumentos de <code>Main</code> y lambdas</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">5.1–5.4 · Modularidad y return</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">5.5–5.7 · Ámbito, ref y out</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">5.8–5.9 · Recursividad</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">5.10–5.12 · Main, opcionales y =&gt;</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 5</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 5.1 DISEÑO MODULAR -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.1 · Diseño modular: divide y vencerás">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.1 · Diseño modular</span>
+        <span class="small text-body-secondary font-monospace">02 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Descomposición modular: dividir problemas grandes</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-4"><div class="card border-primary h-100"><div class="card-body"><h3 class="h6 fw-bold text-primary">Claridad</h3><p class="mb-0">Un <code>Main</code> con llamadas descriptivas (<code>MostrarMenu()</code>, <code>BuscarFicha()</code>) se lee como un índice.</p></div></div></div>
+          <div class="col-md-4"><div class="card border-success h-100"><div class="card-body"><h3 class="h6 fw-bold text-success">Reutilización</h3><p class="mb-0">Escribes una tarea una sola vez (p. ej. <code>EsPrimo(n)</code>) y la invocas desde cualquier lugar sin copiar y pegar.</p></div></div></div>
+          <div class="col-md-4"><div class="card border-info h-100"><div class="card-body"><h3 class="h6 fw-bold text-info-emphasis">Mantenimiento</h3><p class="mb-0">Un error o mejora se corrige en un único sitio y facilita repartir el trabajo en equipo.</p></div></div></div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-journal-text me-1 text-primary" aria-hidden="true"></i>Apuntes:</span>
+        <a href="./05_funciones.html#sec-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.1. Descomposición modular</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 5.2 CONCEPTOS BÁSICOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.2 · Conceptos básicos sobre funciones">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.2 · Sintaxis básica</span>
+        <span class="small text-body-secondary font-monospace">03 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Definir y llamar a una función <code>static void</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Subprograma sin parámetros ni retorno</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Saludar()
+{
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Bienvenido al programa&quot;</span>);
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;----------------------&quot;</span>);
+}
+
+<span class="kw">static</span> <span class="kw">void</span> Main()
+{
+    Saludar();  <span class="cm">// Llamada a la función</span>
+    Saludar();  <span class="cm">// Reutilización</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>¿Por qué <code>static</code> todavía?</strong> Porque <code>Main</code> es <code>static</code> y todavía no estamos creando objetos (lo haremos en el Tema 6).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.2.1–5.2.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 5.3 PARÁMETROS -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.3 · Parámetros de una función">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.3 · Parámetros</span>
+        <span class="small text-body-secondary font-monospace">04 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Enviar datos de entrada mediante parámetros</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Función parametrizada</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> DibujarLinea(<span class="kw">char</span> simbolo, <span class="kw">int</span> longitud)
+{
+    <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; longitud; i++)
+        <span class="ty">Console</span>.Write(simbolo);
+    <span class="ty">Console</span>.WriteLine();
+}
+
+<span class="cm">// Llamadas:</span>
+DibujarLinea(<span class="st">&apos;*&apos;</span>, <span class="nu">20</span>);
+DibujarLinea(<span class="st">&apos;=&apos;</span>, <span class="nu">10</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Cada parámetro exige su <strong>tipo y nombre</strong>. Al llamar a la función, los argumentos deben coincidir en <strong>número, orden y tipo</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.3.1–5.3.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 5.4 VALOR DEVUELTO -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.4 · Valor devuelto (return) y void">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.4 · Retorno</span>
+        <span class="small text-body-secondary font-monospace">05 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Devolver un resultado con <code>return</code> frente a <code>void</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Funciones que calculan y devuelven</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">int</span> Cubo(<span class="kw">int</span> n)
+{
+    <span class="cf">return</span> n * n * n;
+}
+
+<span class="kw">static</span> <span class="kw">bool</span> EsPar(<span class="kw">int</span> n)
+{
+    <span class="cf">return</span> (n % <span class="nu">2</span> == <span class="nu">0</span>);
+}
+
+<span class="cm">// Uso en Main:</span>
+<span class="kw">int</span> r = Cubo(<span class="nu">3</span>); <span class="cm">// 27</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>Buena arquitectura:</strong> separa el <em>cálculo</em> (<code>return</code>) de la <em>impresión</em> (<code>Console.WriteLine</code>). Así la función sirve tanto para consola como para fórmulas o condiciones.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.4.1–5.4.6</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 5.5 VARIABLES LOCALES Y GLOBALES -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.5 · Variables locales y globales">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.5 · Ámbito</span>
+        <span class="small text-body-secondary font-monospace">06 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Variables locales vs. globales (de clase)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success">Variables locales (preferidas)</h3>
+                <ul class="mb-0">
+                  <li>Declaradas dentro de una función o bloque <code>{ ... }</code>.</li>
+                  <li>Nacen al entrar y se destruyen al salir.</li>
+                  <li>Permiten funciones independientes y fáciles de reutilizar.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-warning h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-warning-emphasis">Variables globales (<code>static</code> en la clase)</h3>
+                <ul class="mb-0">
+                  <li>Visibles desde cualquier función de la clase.</li>
+                  <li><strong>Riesgo:</strong> acoplamiento oculto; cuesta rastrear quién las modificó.</li>
+                  <li>Mejor pasar los datos explícitamente por parámetros siempre que puedas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.5.1–5.5.6</a>
+        <a href="./05_funciones.html#ej-5-5-7" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.5.7 (Programa completo)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 5.6 CONFLICTOS DE NOMBRES -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.6 · Conflictos de nombres (shadowing)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.6 · Conflictos de ámbito</span>
+        <span class="small text-body-secondary font-monospace">07 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué pasa si una variable local se llama igual que una global?</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">La variable local oculta a la global</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">int</span> n = <span class="nu">7</span>; <span class="cm">// Global</span>
+
+<span class="kw">static</span> <span class="kw">void</span> Probar()
+{
+    <span class="kw">int</span> n = <span class="nu">99</span>;   <span class="cm">// Local: oculta a la global aquí dentro</span>
+    <span class="ty">Console</span>.WriteLine(n); <span class="cm">// Imprime 99</span>
+}
+<span class="cm">// Fuera de Probar(), la global n sigue valiendo 7</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>Prioridad:</strong> siempre manda la variable del ámbito <strong>más interno</strong>. Evita repetir nombres entre globales y locales para no confundirte.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-journal-text me-1 text-primary" aria-hidden="true"></i>Apuntes:</span>
+        <a href="./05_funciones.html#sec-5-6" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.6. Conflictos de nombres</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 5.7.1 PASO POR VALOR -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.7.1 · Paso de parámetros por valor">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">5.7.1 · Por valor (defecto)</span>
+        <span class="small text-body-secondary font-monospace">08 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Paso por valor: la función recibe una copia</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Tipos valor (int, double, struct...)</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Duplicar(<span class="kw">int</span> x)
+{
+    x = x * <span class="nu">2</span>; <span class="cm">// Solo cambia la copia local</span>
+}
+
+<span class="kw">int</span> n = <span class="nu">5</span>;
+Duplicar(n);
+<span class="ty">Console</span>.WriteLine(n); <span class="cm">// Sigue valiendo 5</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 h-100">
+              <strong>¡Matiz clave con arrays!</strong>
+              <p class="mb-0 mt-1">Un array es un <strong>tipo referencia</strong>: aunque se pase por valor (sin <code>ref</code>), se copia la referencia al mismo array en memoria, por lo que modificar <code>arr[i]</code> dentro de la función <strong>sí afecta</strong> al array original.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-journal-text me-1 text-primary" aria-hidden="true"></i>Apuntes:</span>
+        <a href="./05_funciones.html#sec-5-7" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.7.1. Paso por valor</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 5.7.2 REF -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.7.2 · Paso por referencia (ref)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">5.7.2 · Parámetros ref</span>
+        <span class="small text-body-secondary font-monospace">09 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Modificar variables externas con <code>ref</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Intercambiar dos variables (Swap)</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Intercambiar(<span class="kw">ref</span> <span class="kw">int</span> a, <span class="kw">ref</span> <span class="kw">int</span> b)
+{
+    <span class="kw">int</span> aux = a;
+    a = b;
+    b = aux;
+}
+
+<span class="kw">int</span> x = <span class="nu">3</span>, y = <span class="nu">9</span>;
+Intercambiar(<span class="kw">ref</span> x, <span class="kw">ref</span> y); <span class="cm">// x=9, y=3</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Reglas de <code>ref</code>:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Se escribe <code>ref</code> tanto en la <strong>definición</strong> como en la <strong>llamada</strong>.</li>
+                <li>La variable pasada <strong>debe estar inicializada</strong> antes de llamar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-7-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.7.2.1–5.7.2.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 5.7.3 OUT -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.7.3 · Parámetros de salida (out)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">5.7.3 · Parámetros out</span>
+        <span class="small text-body-secondary font-monospace">10 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Devolver múltiples valores con <code>out</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Iniciales / Min-Max con out</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Dividir(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">out</span> <span class="kw">int</span> coc, <span class="kw">out</span> <span class="kw">int</span> resto)
+{
+    coc = a / b;
+    resto = a % b; <span class="cm">// Obligatorio asignar todos los out</span>
+}
+
+<span class="kw">int</span> c, r; <span class="cm">// Compatible con Geany (Mono/C# 5) y .NET 8</span>
+Dividir(<span class="nu">17</span>, <span class="nu">5</span>, <span class="kw">out</span> c, <span class="kw">out</span> r); <span class="cm">// c=3, r=2</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong><code>ref</code> vs. <code>out</code>:</strong> con <code>out</code> no hace falta inicializar la variable antes de llamar, pero la función está <strong>obligada</strong> a asignarle un valor antes de terminar. En Geany (C# 5), declara la variable antes de la llamada.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-7-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.7.3.1–5.7.3.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 5.7.4 TRYPARSE -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.7.4 · Validación segura con TryParse">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">5.7.4 · TryParse</span>
+        <span class="small text-body-secondary font-monospace">11 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Aplicación estrella de <code>out</code>: <code>int.TryParse</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Pedir un número sin excepciones</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> numero;
+<span class="kw">bool</span> correcto;
+<span class="cf">do</span>
+{
+    <span class="ty">Console</span>.Write(<span class="st">&quot;Introduce un entero: &quot;</span>);
+    correcto = <span class="kw">int</span>.TryParse(<span class="ty">Console</span>.ReadLine(), <span class="kw">out</span> numero);
+    <span class="cf">if</span> (!correcto)
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Dato no válido.&quot;</span>);
+} <span class="cf">while</span> (!correcto);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Dos salidas limpias:</strong> devuelve <code>bool</code> (si la conversión funcionó) y deposita el número convertido en el parámetro <code>out</code> sin lanzar <code>FormatException</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-7-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.7.4.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 5.8 EL ORDEN NO IMPORTA -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.8 · El orden de las funciones no importa">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">5.8 · Organización</span>
+        <span class="small text-body-secondary font-monospace">12 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">En C#, el orden de declaración no importa</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold text-primary">A diferencia de C o Pascal...</h3>
+              <p class="mb-0">No necesitas escribir «prototipos» arriba: el compilador de C# analiza toda la clase antes de comprobar las llamadas.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border-start border-4 border-success bg-success-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold">Convenio recomendable</h3>
+              <p class="mb-0">Coloca <code>Main()</code> al principio (o al final) y agrupa las funciones auxiliares en un orden lógico que facilite la lectura.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-8-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.8.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 5.9 RECURSIVIDAD CONCEPTO -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.9 · Recursividad: caso base y llamada recursiva">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">5.9 · Recursividad (1/2)</span>
+        <span class="small text-body-secondary font-monospace">13 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Recursividad: una función que se llama a sí misma</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Factorial recursivo: n! = n &times; (n-1)!</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">long</span> Factorial(<span class="kw">int</span> n)
+{
+    <span class="cf">if</span> (n &lt;= <span class="nu">1</span>)           <span class="cm">// 1. Caso base (parada)</span>
+        <span class="cf">return</span> <span class="nu">1</span>;
+
+    <span class="cf">return</span> n * Factorial(n - <span class="nu">1</span>); <span class="cm">// 2. Paso recursivo</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 small d-flex flex-column gap-2">
+            <div class="sample-output rounded-3 p-2">Factorial(4)
+  = 4 * Factorial(3)
+    = 4 * 3 * Factorial(2)
+      = 4 * 3 * 2 * Factorial(1)  &lt;- caso base = 1
+  = 24</div>
+            <div class="border-start border-4 border-danger bg-danger-subtle rounded-3 p-2 px-3">
+              Sin <strong>caso base</strong> (o si nunca se acerca a él), la pila de llamadas se desborda: <code>StackOverflowException</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-9-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.9.1–5.9.11</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 5.9 RECURSIVIDAD VS ITERACIÓN -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.9 · Recursividad vs. iteración">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">5.9 · Recursividad (2/2)</span>
+        <span class="small text-body-secondary font-monospace">14 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Cuándo usar recursividad y cuándo un bucle?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-primary">Brilla con recursividad</h3>
+                <ul class="mb-0">
+                  <li>Problemas definidos recursivamente: árboles, carpetas del disco, Torres de Hanói, <em>QuickSort</em> / <em>MergeSort</em>, laberintos.</li>
+                  <li>Código muy corto y expresivo.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-warning h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-warning-emphasis">Mejor iterativa (bucle)</h3>
+                <ul class="mb-0">
+                  <li>Recorridos lineales simples o subproblemas repetidos sin memoria (como <code>Fibonacci(45)</code> ingenuo, de coste exponencial).</li>
+                  <li>Ahorra memoria de pila y evita <code>StackOverflowException</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-9-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.9.1–5.9.11</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 5.10 MAIN ARGS -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.10 · Parámetros y retorno de Main">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">5.10 · Línea de comandos</span>
+        <span class="small text-body-secondary font-monospace">15 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>Main(string[] args)</code> y código de retorno <code>int</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Recibir argumentos al ejecutar</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">int</span> Main(<span class="kw">string</span>[] args)
+{
+    <span class="cf">if</span> (args.Length &lt; <span class="nu">2</span>)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Uso: programa num1 num2&quot;</span>);
+        <span class="cf">return</span> <span class="nu">1</span>; <span class="cm">// Código de error</span>
+    }
+    <span class="ty">Console</span>.WriteLine(<span class="ty">Convert</span>.ToInt32(args[<span class="nu">0</span>]) + <span class="ty">Convert</span>.ToInt32(args[<span class="nu">1</span>]));
+    <span class="cf">return</span> <span class="nu">0</span>; <span class="cm">// Éxito</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Cómo probarlo (Geany / Terminal):</strong>
+              <ul class="mb-0 mt-1">
+                <li><strong>LliureX/Linux:</strong> <code>mono programa.exe 5 8</code></li>
+                <li><strong>Windows:</strong> <code>programa.exe 5 8</code></li>
+                <li>En Geany: <em>Construir &rarr; Establecer comandos de construcción &rarr; Ejecutar</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-10-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.10.1–5.10.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 5.11 PARÁMETROS POR DEFECTO Y CON NOMBRE -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.11 · Parámetros por defecto y con nombre">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">5.11 · Flexibilidad en llamadas</span>
+        <span class="small text-body-secondary font-monospace">16 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Valores por defecto y argumentos con nombre</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Parámetros opcionales al final</div>
+<pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">double</span> Potencia(<span class="kw">double</span> baseNum, <span class="kw">int</span> exp = <span class="nu">2</span>)
+{
+    <span class="cf">return</span> <span class="ty">Math</span>.Pow(baseNum, exp);
+}
+
+Potencia(<span class="nu">5</span>);                    <span class="cm">// 25 (exp toma 2)</span>
+Potencia(<span class="nu">5</span>, <span class="nu">3</span>);                 <span class="cm">// 125</span>
+Potencia(exp: <span class="nu">4</span>, baseNum: <span class="nu">2</span>);  <span class="cm">// 16 (con nombre)</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Los parámetros con valor por defecto deben colocarse siempre al <strong>final</strong> de la lista de parámetros. Los argumentos con nombre mejoran la legibilidad cuando hay varios parámetros del mismo tipo.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-11-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.11.1–5.11.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: 5.12 LAMBDAS -->
+    <section class="deck-slide p-4 p-md-5" data-title="5.12 · Contacto con expresiones lambda (Ampliación)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">5.12 · Ampliación</span>
+        <span class="small text-body-secondary font-monospace">17 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Contacto con las expresiones lambda (<code>=&gt;</code>)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Funciones cortas de una sola expresión</div>
+<pre class="mb-0 p-3"><code><span class="cm">// Notación clásica:</span>
+<span class="kw">static</span> <span class="kw">int</span> Doble(<span class="kw">int</span> x)
+{
+    <span class="cf">return</span> x * <span class="nu">2</span>;
+}
+
+<span class="cm">// Con cuerpo de expresión (C# 6+ / .NET 8):</span>
+<span class="kw">static</span> <span class="kw">int</span> DobleCorto(<span class="kw">int</span> x) =&gt; x * <span class="nu">2</span>;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>Puente a la 2ª Evaluación:</strong> en el Tema 7 (*Programación Funcional y LINQ*) usarás expresiones lambda constantemente para filtrar y transformar colecciones.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./05_funciones.html#ej-5-12-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>5.12.1–5.12.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Tipos de parámetros en C#">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 5</span>
+        <span class="small text-body-secondary font-monospace">18 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Comparativa de paso de parámetros en C#</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr><th>Modo</th><th>¿Inicializar antes?</th><th>¿Cambia fuera?</th><th>Uso típico</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Por valor</strong> (defecto)</td><td>Sí</td><td>No (tipos valor) / Sí contenido de arrays</td><td>Datos de entrada puros</td></tr>
+              <tr><td><code>ref</code></td><td>Sí</td><td><strong>Sí</strong></td><td>Leer y modificar la misma variable (<code>Swap</code>)</td></tr>
+              <tr><td><code>out</code></td><td>No</td><td><strong>Sí</strong> (obligatorio asignar dentro)</td><td>Devolver varios resultados (<code>TryParse</code>)</td></tr>
+              <tr><td><strong>Por defecto</strong> (<code>= v</code>)</td><td>Opcional al llamar</td><td>No</td><td>Evitar repetir argumentos habituales</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 47 ejercicios de funciones, <code>ref</code>/<code>out</code> y recursividad.</span>
+          <a href="./05_funciones.html" class="btn btn-primary btn-sm rounded-pill px-3 deck-chrome">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes del Tema 5
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 5: Introducción a las funciones</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 5)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

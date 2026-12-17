@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 9: Bibliotecas adicionales de .NET (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./09_bibliotecas.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 9</span>
+        </a>
+        <a href="./windows_forms/windows_forms_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-window-desktop" aria-hidden="true"></i>Windows Forms
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T9</span>Bibliotecas adicionales (.NET)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 14</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 9: Bibliotecas adicionales">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 2ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">C# / .NET 8+</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 9: Bibliotecas adicionales de .NET</h1>
+        <p class="fs-4 hero-subtitle mb-4">Fechas y temporización, consola avanzada, <code>Random</code>, directorios, procesos, entorno, expresiones regulares y red</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">9.1–9.3 · Fecha, Consola, Random</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">9.4–9.6 · Directorios y Entorno</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">9.7 · Expresiones Regulares</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">9.8 + WF · Red y WinForms</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 9</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 9.1 FECHA Y HORA -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.1 · Fecha y hora (DateTime)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">9.1 · DateTime (1/2)</span>
+        <span class="small text-body-secondary font-monospace">02 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Trabajar con fechas y horas: <code>DateTime</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Propiedades y formato</div>
+<pre class="mb-0 p-3"><code><span class="ty">DateTime</span> ahora = <span class="ty">DateTime</span>.Now;
+<span class="ty">DateTime</span> fecha = <span class="kw">new</span> <span class="ty">DateTime</span>(<span class="nu">2026</span>, <span class="nu">6</span>, <span class="nu">20</span>);
+
+<span class="ty">Console</span>.WriteLine(ahora.ToString(<span class="st">&quot;dd/MM/yyyy HH:mm:ss&quot;</span>));
+<span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Día: {ahora.Day}, Semana: {ahora.DayOfWeek}&quot;</span>);
+<span class="ty">DateTime</span> enUnaSemana = ahora.AddDays(<span class="nu">7</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <code>DateTime</code> es <strong>inmutable</strong>: métodos como <code>AddDays</code>, <code>AddMonths</code> o <code>AddHours</code> devuelven siempre un nuevo <code>DateTime</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.1.1–9.1.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 9.1 TIMESPAN Y TEMPORIZACIÓN -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.1 · TimeSpan, Thread.Sleep y Stopwatch">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">9.1 · Temporización (2/2)</span>
+        <span class="small text-body-secondary font-monospace">03 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Intervalos (<code>TimeSpan</code>), pausas y medición de tiempos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Restar fechas (TimeSpan)</div>
+<pre class="mb-0 p-3"><code><span class="ty">TimeSpan</span> dif = finCurso - <span class="ty">DateTime</span>.Today;
+<span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Faltan {dif.TotalDays:F0} días&quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Pausas y cronómetro</div>
+<pre class="mb-0 p-3"><code><span class="ty">Stopwatch</span> sw = <span class="ty">Stopwatch</span>.StartNew();
+<span class="ty">Thread</span>.Sleep(<span class="nu">500</span>); <span class="cm">// Pausa de 500 ms</span>
+sw.Stop();
+<span class="ty">Console</span>.WriteLine(<span class="st">$&quot;{sw.ElapsedMilliseconds} ms&quot;</span>);</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.1.1–9.1.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 9.2 CONSOLA AVANZADA -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.2 · Consola avanzada (colores, cursor y teclado)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">9.2 · Consola avanzada</span>
+        <span class="small text-body-secondary font-monospace">04 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Control total de la consola: cursor, colores y teclado</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Posicionamiento y entrada no bloqueante</div>
+<pre class="mb-0 p-3"><code><span class="ty">Console</span>.CursorVisible = <span class="kw">false</span>;
+<span class="ty">Console</span>.ForegroundColor = <span class="ty">ConsoleColor</span>.Cyan;
+<span class="ty">Console</span>.SetCursorPosition(<span class="nu">40</span>, <span class="nu">12</span>); <span class="cm">// (columna X, fila Y)</span>
+<span class="ty">Console</span>.Write(<span class="st">&quot;*&quot;</span>);
+<span class="ty">Console</span>.ResetColor();
+
+<span class="cf">if</span> (<span class="ty">Console</span>.KeyAvailable)
+{
+    <span class="ty">ConsoleKeyInfo</span> k = <span class="ty">Console</span>.ReadKey(<span class="kw">true</span>);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>¡Ojo con el orden!</strong> En <code>SetCursorPosition(left, top)</code> va primero la <strong>columna X</strong> y luego la <strong>fila Y</strong>, y nunca debes salirte de <code>WindowWidth</code> / <code>WindowHeight</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.2.1–9.2.6</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 9.3 RANDOM -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.3 · Números aleatorios (Random)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">9.3 · Aleatoriedad</span>
+        <span class="small text-body-secondary font-monospace">05 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Generación de números pseudoaleatorios con <code>Random</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Random y Random.Shared (.NET 6+)</div>
+<pre class="mb-0 p-3"><code><span class="ty">Random</span> rnd = <span class="kw">new</span> <span class="ty">Random</span>();
+<span class="kw">int</span> dado = rnd.Next(<span class="nu">1</span>, <span class="nu">7</span>);        <span class="cm">// [1, 7) -&gt; 1..6</span>
+<span class="kw">double</span> prob = rnd.NextDouble();   <span class="cm">// [0.0, 1.0)</span>
+
+<span class="cm">// En .NET 6+ puedes usar la instancia compartida:</span>
+<span class="kw">int</span> carta = <span class="ty">Random</span>.Shared.Next(<span class="nu">1</span>, <span class="nu">13</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-danger bg-danger-subtle rounded-3 p-3">
+              <strong>Error típico:</strong> nunca hagas <code>new Random()</code> dentro de un bucle rápido; crea el objeto <strong>una sola vez fuera</strong> (o usa <code>Random.Shared</code>). El límite superior de <code>Next(min, max)</code> es <strong>exclusivo</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.3.1–9.3.6</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 9.4 DIRECTORIOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.4 · Lectura de directorios (DirectoryInfo / FileInfo)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">9.4 · Sistema de archivos</span>
+        <span class="small text-body-secondary font-monospace">06 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Explorar carpetas y ficheros: <code>DirectoryInfo</code> y <code>FileInfo</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Listar ficheros .cs de la carpeta actual</div>
+<pre class="mb-0 p-3"><code><span class="ty">DirectoryInfo</span> dir = <span class="kw">new</span> <span class="ty">DirectoryInfo</span>(<span class="st">&quot;.&quot;</span>);
+<span class="cf">foreach</span> (<span class="ty">FileInfo</span> f <span class="cf">in</span> dir.GetFiles(<span class="st">&quot;*.cs&quot;</span>))
+{
+    <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;{f.Name} ({f.Length} bytes) - {f.LastWriteTime}&quot;</span>);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              También existen los métodos estáticos <code>Directory.GetFiles</code> y <code>Directory.GetDirectories</code> cuando solo necesitas las rutas como <code>string[]</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.4.1–9.4.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 9.5 PROCESOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.5 · Llamadas al sistema (Process)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">9.5 · Procesos externos</span>
+        <span class="small text-body-secondary font-monospace">07 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Lanzar programas externos con <code>Process</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">using System.Diagnostics;</div>
+<pre class="mb-0 p-3"><code><span class="ty">Process</span> proc = <span class="ty">Process</span>.Start(<span class="st">&quot;notepad.exe&quot;</span>, <span class="st">&quot;notas.txt&quot;</span>);
+proc.WaitForExit(); <span class="cm">// Opcional: esperar a que termine</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Con <code>ProcessStartInfo</code> puedes además pasar argumentos seguros, redirigir la salida estándar (<code>RedirectStandardOutput</code>) o abrir URLs/documentos con <code>UseShellExecute = true</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.5.1–9.5.6</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 9.6 ENTORNO -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.6 · Datos sobre el entorno (Environment)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">9.6 · Clase Environment</span>
+        <span class="small text-body-secondary font-monospace">08 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Consultar información del equipo y sistema operativo</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Propiedades de System.Environment</div>
+<pre class="mb-0 p-3"><code><span class="ty">Console</span>.WriteLine(<span class="ty">Environment</span>.OSVersion);
+<span class="ty">Console</span>.WriteLine(<span class="ty">Environment</span>.MachineName);
+<span class="ty">Console</span>.WriteLine(<span class="ty">Environment</span>.UserName);
+<span class="ty">Console</span>.WriteLine(<span class="ty">Environment</span>.CurrentDirectory);
+<span class="ty">Console</span>.WriteLine(<span class="ty">Environment</span>.ProcessorCount);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              También permite leer variables de entorno (<code>GetEnvironmentVariable("PATH")</code>) y cerrar la aplicación con código de salida (<code>Environment.Exit(0)</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-6-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.6.1–9.6.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 9.7 REGEX CONCEPTO -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.7 · Expresiones regulares (Regex)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">9.7 · Regex (1/2)</span>
+        <span class="small text-body-secondary font-monospace">09 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Validar patrones de texto con <code>Regex</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">using System.Text.RegularExpressions;</div>
+<pre class="mb-0 p-3"><code><span class="cm">// Validar DNI español (8 dígitos + 1 letra mayúscula)</span>
+<span class="ty">Regex</span> patronDni = <span class="kw">new</span> <span class="ty">Regex</span>(<span class="st">@&quot;^\d{8}[A-Z]$&quot;</span>);
+<span class="kw">bool</span> ok = patronDni.IsMatch(<span class="st">&quot;12345678Z&quot;</span>); <span class="cm">// true</span>
+
+<span class="cm">// Código postal (5 dígitos):</span>
+<span class="kw">bool</span> cpOk = <span class="ty">Regex</span>.IsMatch(<span class="st">&quot;46001&quot;</span>, <span class="st">@&quot;^\d{5}$&quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Usa siempre cadenas literales <code>@&quot;...&quot;</code> en patrones Regex para no tener que duplicar cada barra invertida (<code>\d</code> en vez de <code>\\d</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-7-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.7.1–9.7.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 9.7 CHULETA REGEX -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.7 · Metacaracteres frecuentes en Regex">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">9.7 · Regex (2/2)</span>
+        <span class="small text-body-secondary font-monospace">10 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Chuleta rápida de metacaracteres Regex</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small text-center">
+            <thead class="table-light"><tr><th>Símbolo</th><th>Significado</th><th>Símbolo</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td><code>^</code> / <code>$</code></td><td>Inicio / fin de cadena</td><td><code>*</code> / <code>+</code> / <code>?</code></td><td>0 o más / 1 o más / 0 o 1</td></tr>
+              <tr><td><code>\d</code> / <code>\w</code></td><td>Dígito / alfanumérico</td><td><code>{n}</code> / <code>{n,m}</code></td><td>Exactamente <em>n</em> / entre <em>n</em> y <em>m</em></td></tr>
+              <tr><td><code>[a-z]</code></td><td>Rango de caracteres</td><td><code>.</code></td><td>Cualquier carácter (salvo <code>\n</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-7-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.7.1–9.7.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 9.8 HTTPCLIENT -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.8 · Servicios de red: HttpClient (Ampliación)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">9.8 · Red (Ampliación 1/2)</span>
+        <span class="small text-body-secondary font-monospace">11 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Descargar contenido web con <code>HttpClient</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">using System.Net.Http;</div>
+<pre class="mb-0 p-3"><code><span class="kw">using</span> <span class="ty">HttpClient</span> cliente = <span class="kw">new</span> <span class="ty">HttpClient</span>();
+<span class="kw">string</span> html = <span class="kw">await</span> cliente.GetStringAsync(<span class="st">&quot;https://example.com&quot;</span>);
+<span class="ty">Console</span>.WriteLine(html.Substring(<span class="nu">0</span>, <span class="nu">200</span>));</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <code>HttpClient</code> sustituye al antiguo <code>WebClient</code> en .NET moderno y permite consumir páginas web y APIs REST JSON de forma asíncrona.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-8-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.8.1–9.8.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 9.8 TCP -->
+    <section class="deck-slide p-4 p-md-5" data-title="9.8 · Sockets TCP: TcpClient y TcpListener">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">9.8 · Red (Ampliación 2/2)</span>
+        <span class="small text-body-secondary font-monospace">12 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Comunicación cliente-servidor TCP</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-6"><div class="card border-primary h-100"><div class="card-body"><h3 class="h6 fw-bold text-primary">Servidor (<code>TcpListener</code>)</h3><p class="mb-0">Escucha en un puerto (<code>Start()</code>), acepta conexiones con <code>AcceptTcpClient()</code> y lee/escribe datos a través de <code>NetworkStream</code>.</p></div></div></div>
+          <div class="col-md-6"><div class="card border-info h-100"><div class="card-body"><h3 class="h6 fw-bold text-info-emphasis">Cliente (<code>TcpClient</code>)</h3><p class="mb-0">Se conecta a <code>(host, puerto)</code>, obtiene el <code>NetworkStream</code> y envía/recibe mensajes de texto con <code>StreamWriter</code>/<code>StreamReader</code>.</p></div></div></div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./09_bibliotecas.html#ej-9-8-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>9.8.1–9.8.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: COMPLEMENTO WINDOWS FORMS -->
+    <section class="deck-slide p-4 p-md-5" data-title="Complemento T9 · Interfaces gráficas con Windows Forms">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Complemento del Tema 9</span>
+        <span class="small text-body-secondary font-monospace">13 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Dar el salto de la consola al escritorio: Windows Forms</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <p class="mb-0">Con <strong>Windows Forms</strong> construimos aplicaciones visuales dirigidas por <strong>eventos</strong> (formularios, botones, listas, cuadros de diálogo y contenedores responsivos) listas para conectar con ficheros, JSON y bases de datos.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="./windows_forms/windows_forms_presentacion.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm rounded-pill px-3">
+            <i class="bi bi-window-desktop me-1" aria-hidden="true"></i>Abrir diapositivas de Windows Forms
+          </a>
+          <a href="./windows_forms/windows_forms.html" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ver apuntes de Windows Forms
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Espacios de nombres del Tema 9">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 9</span>
+        <span class="small text-body-secondary font-monospace">14 / 14</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Mapa de bibliotecas y espacios de nombres</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light"><tr><th>Espacio de nombres</th><th>Clases principales</th></tr></thead>
+            <tbody>
+              <tr><td><code>System</code></td><td><code>DateTime</code>, <code>TimeSpan</code>, <code>Console</code>, <code>Random</code>, <code>Environment</code></td></tr>
+              <tr><td><code>System.Threading</code> / <code>Diagnostics</code></td><td><code>Thread.Sleep</code>, <code>Stopwatch</code>, <code>Process</code></td></tr>
+              <tr><td><code>System.IO</code></td><td><code>DirectoryInfo</code>, <code>FileInfo</code>, <code>Path</code></td></tr>
+              <tr><td><code>System.Text.RegularExpressions</code></td><td><code>Regex</code>, <code>Match</code></td></tr>
+              <tr><td><code>System.Net.Http</code> / <code>Sockets</code></td><td><code>HttpClient</code>, <code>TcpClient</code>, <code>TcpListener</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 43 ejercicios de bibliotecas .NET.</span>
+          <div class="d-flex gap-2 deck-chrome">
+            <a href="./windows_forms/windows_forms_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Diap. WinForms</a>
+            <a href="./09_bibliotecas.html" class="btn btn-primary btn-sm rounded-pill px-3">Volver al Tema 9</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 9: Bibliotecas adicionales</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 9)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

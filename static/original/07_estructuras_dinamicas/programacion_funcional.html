@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación funcional en C# — Expresiones Lambda y LINQ</title>
+  <!-- site-nav-assets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- /site-nav-assets -->
+</head>
+<body data-page-id="tema-07-funcional" data-site-root="..">
+
+<div class="container">
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Tema 7 (Complemento) &middot; Programación en C#</div>
+    <h1>Programación funcional en C#</h1>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Expresiones Lambda, tipos funcionales (Action, Func, Predicate), métodos de List&lt;T&gt; y consultas LINQ</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./programacion_funcional_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
+  </header>
+
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
+    <h2>Índice de apartados</h2>
+    <ul>
+      <li class="toc-l2"><a href="#sec-1"><span class="sec-num">1.</span> Expresiones Lambda</a></li>
+      <li class="toc-l3"><a href="#sec-1-1"><span class="sec-num">1.1.</span> Introducción y sintaxis</a></li>
+      <li class="toc-l3"><a href="#sec-1-1-3"><span class="sec-num">1.1.3.</span> Action, Func y Predicate</a></li>
+      <li class="toc-l3"><a href="#sec-1-1-4"><span class="sec-num">1.1.4.</span> Lambdas de expresión y de instrucciones</a></li>
+      <li class="toc-l3"><a href="#sec-1-2"><span class="sec-num">1.2.</span> Lambdas con genéricos y ordenación</a></li>
+      <li class="toc-l3"><a href="#sec-1-3"><span class="sec-num">1.3.</span> Métodos de List&lt;T&gt; con expresiones lambda</a></li>
+      <li class="toc-l2"><a href="#sec-2"><span class="sec-num">2.</span> LINQ en C#</a></li>
+      <li class="toc-l3"><a href="#sec-2-1"><span class="sec-num">2.1.</span> ¿Qué es LINQ? Primeros ejemplos</a></li>
+      <li class="toc-l3"><a href="#sec-2-2"><span class="sec-num">2.2.</span> Cómo escribir consultas LINQ</a></li>
+      <li class="toc-l3"><a href="#sec-2-3"><span class="sec-num">2.3.</span> La interfaz IEnumerable&lt;T&gt; y ejecución diferida</a></li>
+      <li class="toc-l3"><a href="#sec-2-4"><span class="sec-num">2.4.</span> Operadores principales de LINQ</a></li>
+      <li class="toc-l3"><a href="#sec-2-4-7"><span class="sec-num">2.4.7.</span> Tabla resumen y ejercicios de LINQ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== SECCIÓN 1 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-1">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">1.</span> Expresiones Lambda</h2>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-1-1"><span class="sec-num">1.1.</span> A modo de introducción</h3>
+    <p>Las <strong>expresiones lambda</strong> son funciones sin nombre ni modificadores de acceso que pueden devolver un valor o no devolver nada. Permiten escribir lógica breve y pasarla inmediatamente como argumento a otro método sin tener que declarar un método auxiliar independiente.</p>
+    <p>Un método tradicional en C# está formado por cuatro elementos:</p>
+    <ul>
+      <li>El tipo que devuelve el método (o <code>void</code>).</li>
+      <li>El nombre del método.</li>
+      <li>La lista de parámetros.</li>
+      <li>El cuerpo del método con las instrucciones a ejecutar.</li>
+    </ul>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Método tradicional en C#</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">int</span> Multiplicar(<span class="kw">int</span> num1, <span class="kw">int</span> num2)
+{
+    <span class="cf">return</span> num1 * num2;
+}</code></pre>
+    </div>
+    <p>Una expresión lambda, en cambio, prescinde del nombre y consta de tres partes:</p>
+    <ul>
+      <li>La lista de parámetros (sus tipos suelen inferirse del contexto).</li>
+      <li>El operador lambda <code>=&gt;</code> (que se lee <em>&laquo;va a&raquo;</em> o <em>&laquo;produce&raquo;</em>).</li>
+      <li>El cuerpo (una expresión o un bloque de instrucciones), cuyo tipo de retorno se deduce del contexto donde se utiliza.</li>
+    </ul>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Expresión lambda equivalente</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code>(num1, num2) =&gt;
+{
+    <span class="cf">return</span> num1 * num2;
+}</code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-1-1-1">1.1.1. Sintaxis</h4>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplos de sintaxis de expresiones lambda</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Sin parámetros (paréntesis vacíos obligatorios)</span>
+() =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Hola mundo&quot;</span>)
+
+<span class="cm">// Un parámetro (paréntesis opcionales si se omite el tipo)</span>
+x =&gt; x * x
+(x) =&gt; { <span class="cf">return</span> x * x; }
+
+<span class="cm">// Varios parámetros</span>
+(x, y) =&gt; x + y
+
+<span class="cm">// Parámetros por referencia (exige tipo explícito y un delegate propio; Func no admite ref/out)</span>
+(<span class="kw">ref</span> <span class="kw">int</span> x, <span class="kw">int</span> y) =&gt;
+{
+    x++;
+    <span class="cf">return</span> x / y;
+}</code></pre>
+    </div>
+    <ul>
+      <li><strong>Lista de parámetros:</strong> se escribe a la izquierda de <code>=&gt;</code>. Si no hay parámetros se ponen paréntesis vacíos <code>()</code>; con un único parámetro sin tipo explícito, los paréntesis son opcionales (<code>x =&gt; x * x</code>).</li>
+      <li><strong>El operador <code>=&gt;</code>:</strong> indica que se trata de una expresión lambda. Tiene la misma precedencia que la asignación (<code>=</code>) y es asociativo por la derecha.</li>
+      <li><strong>Cuerpo de la función:</strong> a la derecha de <code>=&gt;</code> escribimos una única expresión o un bloque entre llaves <code>{ ... }</code>. Dentro de un bloque podemos indentar y formatear las instrucciones como en cualquier método ordinario, terminando cada sentencia con punto y coma (<code>;</code>).</li>
+      <li><strong>Inferencia de tipos y <code>ref</code>:</strong> normalmente podemos omitir el tipo de los parámetros porque el compilador lo deduce del contexto. Sin embargo, si pasamos un parámetro por referencia con <code>ref</code>, <code>out</code> o <code>in</code>, C# exige declarar los tipos de forma explícita.</li>
+    </ul>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-1-1-2">1.1.2. Puntos importantes</h4>
+    <ul>
+      <li>Las expresiones lambda <strong>no utilizan <code>return</code></strong> cuando constan de una sola expresión; solo llevan <code>return</code> cuando su cuerpo es un bloque encerrado entre llaves <code>{ ... }</code>.</li>
+      <li>El tipo de retorno se infiere automáticamente a partir del delegado al que se asigna la lambda.</li>
+    </ul>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Uso de return en expresiones lambda</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Con bloque de instrucciones: requiere llaves y return</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">int</span>&gt; sumaBloque = (a, b) =&gt; { <span class="cf">return</span> a + b; };
+
+<span class="cm">// Con lambda de expresión: sin llaves ni return (más concisa)</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">int</span>&gt; suma = (a, b) =&gt; a + b;</code></pre>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-1-1-3"><span class="sec-num">1.1.3.</span> Tipos funcionales predefinidos: Action, Func y Predicate</h3>
+    <p>Para guardar una expresión lambda en una variable o pasarla como parámetro a otro método, C# utiliza <strong>delegados</strong> (tipos que representan una función con una firma concreta). En lugar de definirlos manualmente, .NET ofrece tres <strong>delegados genéricos predefinidos</strong> que aparecen constantemente al usar <code>List&lt;T&gt;</code> y LINQ:</p>
+    <ul>
+      <li><strong><code>Action</code>:</strong> representa funciones que <strong>no devuelven ningún valor</strong> (<code>void</code>). Puede recibir de 0 a 16 parámetros.</li>
+    </ul>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo de Action&lt;T&gt;</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">Action</span>&lt;<span class="kw">string</span>&gt; saludo = s =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Hola {s}!&quot;</span>);
+saludo(<span class="st">&quot;Amigo&quot;</span>);   <span class="cm">// Muestra: Hola Amigo!</span></code></pre>
+    </div>
+    <ul>
+      <li><strong><code>Func</code>:</strong> representa funciones que <strong>devuelven un valor</strong>. El <strong>último parámetro genérico</strong> indica siempre el tipo de retorno.</li>
+    </ul>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo de Func&lt;T1, T2, TResult&gt;</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">int</span>&gt; suma = (a, b) =&gt; a + b;
+<span class="kw">int</span> resultado = suma(<span class="nu">3</span>, <span class="nu">5</span>);   <span class="cm">// resultado = 8</span></code></pre>
+    </div>
+    <ul>
+      <li><strong><code>Predicate&lt;T&gt;</code>:</strong> recibe un único parámetro de tipo <code>T</code> y <strong>siempre devuelve un <code>bool</code></strong> (equivale a <code>Func&lt;T, bool&gt;</code>; es muy usado en los métodos propios de <code>List&lt;T&gt;</code>).</li>
+    </ul>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo de Predicate&lt;T&gt;</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">Predicate</span>&lt;<span class="kw">int</span>&gt; mayorDeEdad = e =&gt; e &gt;= <span class="nu">18</span>;
+<span class="kw">bool</span> esMayorDeEdad = mayorDeEdad(<span class="nu">10</span>);   <span class="cm">// false</span></code></pre>
+    </div>
+
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Delegado genérico</th>
+            <th>Parámetros de entrada</th>
+            <th>Tipo de retorno</th>
+            <th>Ejemplo de uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Action</code> / <code>Action&lt;T1, ...&gt;</code></td>
+            <td>De 0 a 16 parámetros</td>
+            <td><code>void</code> (ninguno)</td>
+            <td><code>Action&lt;string&gt; log = s =&gt; Console.WriteLine(s);</code></td>
+          </tr>
+          <tr>
+            <td><code>Func&lt;TResult&gt;</code> / <code>Func&lt;T1, ..., TResult&gt;</code></td>
+            <td>De 0 a 16 parámetros</td>
+            <td><code>TResult</code> (el último tipo)</td>
+            <td><code>Func&lt;int, int&gt; doble = x =&gt; x * 2;</code></td>
+          </tr>
+          <tr>
+            <td><code>Predicate&lt;T&gt;</code></td>
+            <td>Exactamente 1 parámetro (<code>T</code>)</td>
+            <td><code>bool</code></td>
+            <td><code>Predicate&lt;int&gt; esPar = n =&gt; n % 2 == 0;</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ej-pf-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos — Expresiones lambda con Func y Action</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 1</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Utilizando <code>Func&lt;int, int, int&gt;</code>, define dos expresiones lambda (<code>sumar</code> y <code>restar</code>) que reciban dos enteros y devuelvan su suma y su resta. Define también una expresión lambda con <code>Action&lt;string, int&gt;</code> que muestre por consola el nombre de la operación y su resultado, y pruébalas desde <code>Main</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 2</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un método <code>public static int AplicarOperacion(int a, int b, Func&lt;int, int, int&gt; operacion)</code> que ejecute la operación recibida sobre <code>a</code> y <code>b</code> y devuelva el resultado. Desde <code>Main</code>, invócalo pasando directamente distintas expresiones lambda en línea: suma, resta, multiplicación y el mayor de los dos números.</div>
+      </div>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-1-1-4"><span class="sec-num">1.1.4.</span> Lambdas de expresión y lambdas de instrucciones</h3>
+    <h4 class="section-h4 h5 fw-bold">Lambdas de expresión</h4>
+    <p>Una lambda con una <strong>única expresión</strong> en el lado derecho se denomina <em>lambda de expresión</em>. Los paréntesis son opcionales con un único parámetro sin tipo explícito, y obligatorios con cero o con dos o más parámetros. Si el compilador no puede deducir los tipos de entrada, podemos especificarlos explícitamente. El cuerpo también puede ser una llamada a otro método.</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Lambdas de expresión</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Dos parámetros con tipos inferidos</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">bool</span>&gt; sonIguales = (x, y) =&gt; x == y;
+
+<span class="cm">// Tipos explícitos cuando el compilador no puede deducirlos</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">string</span>, <span class="kw">bool</span>&gt; esMasLarga = (<span class="kw">int</span> x, <span class="kw">string</span> s) =&gt; s.Length &gt; x;
+
+<span class="cm">// Cero parámetros llamando a otro método</span>
+<span class="ty">Action</span> ejecutar = () =&gt; MostrarMensaje();</code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-1-1-5">Lambdas de instrucciones</h4>
+    <p>Una <em>lambda de instrucciones</em> encierra su cuerpo entre llaves <code>{ ... }</code>. Puede contener varias sentencias (aunque por legibilidad suele limitarse a dos o tres) y necesita <code>return</code> si devuelve un resultado:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Lambda de instrucciones</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">bool</span>&gt; comparar = (x, y) =&gt;
+{
+    <span class="cf">if</span> (x == y)
+        <span class="cf">return</span> <span class="kw">true</span>;
+    <span class="cf">else</span>
+        <span class="cf">return</span> <span class="kw">false</span>;
+};
+<span class="cm">// Nota: este caso concreto puede simplificarse a: (x, y) =&gt; x == y;</span></code></pre>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-1-2"><span class="sec-num">1.2.</span> Lambdas con tipos genéricos y ordenación</h3>
+    <p>Al ser tipos genéricos, <code>Action</code>, <code>Func</code> y <code>Predicate</code> permiten trabajar con cualquier tipo <code>T</code> (<code>int</code>, <code>double</code>, <code>string</code> o nuestras propias clases) con una sintaxis muy limpia. Normalmente el compilador infiere los tipos de forma automática, aunque también pueden escribirse de manera explícita:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Expresiones lambda con tipos genéricos</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Func&lt;T, T&gt; recibe un valor de tipo T y devuelve otro del mismo tipo</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>&gt; cuadrado = x =&gt; x * x;
+
+<span class="cm">// También se puede indicar el tipo explícitamente</span>
+<span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>&gt; cuadradoExplicito = (<span class="kw">int</span> x) =&gt; x * x;
+
+<span class="ty">Func</span>&lt;<span class="kw">string</span>, <span class="kw">string</span>&gt; enMayusculas = texto =&gt; texto.ToUpper();
+
+<span class="ty">Console</span>.WriteLine(cuadrado(<span class="nu">5</span>));            <span class="cm">// Muestra: 25</span>
+<span class="ty">Console</span>.WriteLine(enMayusculas(<span class="st">&quot;hola&quot;</span>));   <span class="cm">// Muestra: HOLA</span></code></pre>
+    </div>
+
+    <div id="ej-pf-3" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto — Lambdas con tipos genéricos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 3</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Utilizando <code>Func&lt;T, T&gt;</code>, define y prueba tres expresiones lambda: una que calcule el <strong>cubo</strong> de un <code>int</code> (<code>x * x * x</code>), otra que convierta un <code>string</code> a mayúsculas y otra que calcule el cuadrado de un <code>double</code>. Muestra los tres resultados por consola.</div>
+      </div>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-1-2-1">1.2.1. Ejemplo práctico: ordenar una <code>List&lt;T&gt;</code> con <code>Sort</code></h4>
+    <p>Un uso muy habitual de las lambdas es el método <code>Sort</code> de <code>List&lt;T&gt;</code>, que acepta una función comparadora (<code>Comparison&lt;T&gt;</code>) con dos parámetros de tipo <code>T</code> y retorno <code>int</code>: negativo si <code>x &lt; y</code>, cero si son iguales y positivo si <code>x &gt; y</code>. Con una expresión lambda, ordenar una lista se reduce a una sola línea:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ordenación de List&lt;T&gt; con Sort y lambda</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">List</span>&lt;<span class="kw">string</span>&gt; lista = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="kw">string</span>&gt; { <span class="st">&quot;Perro&quot;</span>, <span class="st">&quot;Gato&quot;</span>, <span class="st">&quot;Zorro&quot;</span> };
+
+<span class="cm">// Ordenación alfabética ascendente con expresión lambda</span>
+lista.Sort((x, y) =&gt; x.CompareTo(y));</code></pre>
+    </div>
+
+    <div id="ej-pf-4" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto — Ordenación de objetos con lambda</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 4</span>
+        <div class="exercise-body flex-grow-1 min-w-0">
+          Crea una clase <code>Persona</code> (<code>Nombre</code>, <code>Apellidos</code>, <code>Dni</code>) con un constructor que inicialice sus propiedades. En <code>Main</code> declara y rellena una <code>List&lt;Persona&gt;</code> y crea un método:
+          <p><code>public static void OrdenarPersonas(List&lt;Persona&gt; personas)</code></p>
+          que ordene la lista usando <code>Sort</code> con una <strong>expresión lambda</strong> por <code>Apellidos</code> y, en caso de igualdad, por <code>Nombre</code>.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-1-3"><span class="sec-num">1.3.</span> Métodos de <code>List&lt;T&gt;</code> con expresiones lambda</h3>
+    <p>Incluso antes de usar LINQ, la propia clase <code>List&lt;T&gt;</code> (en <code>System.Collections.Generic</code>) incorpora varios métodos nativos que reciben <code>Predicate&lt;T&gt;</code>, <code>Action&lt;T&gt;</code> o <code>Comparison&lt;T&gt;</code>:</p>
+
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Método de <code>List&lt;T&gt;</code></th>
+            <th>Descripción / requisito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Contains(T)</code></td>
+            <td>Comprueba si el elemento está en la lista (usa <code>IEquatable&lt;T&gt;</code> / <code>Equals</code>).</td>
+          </tr>
+          <tr>
+            <td><code>Exists(Predicate&lt;T&gt;)</code></td>
+            <td>Devuelve <code>true</code> si al menos un elemento cumple la condición del predicado.</td>
+          </tr>
+          <tr>
+            <td><code>Find(Predicate&lt;T&gt;)</code></td>
+            <td>Devuelve el primer elemento que cumple el predicado (o <code>default(T)</code> si no encuentra ninguno).</td>
+          </tr>
+          <tr>
+            <td><code>FindAll(Predicate&lt;T&gt;)</code></td>
+            <td>Devuelve una nueva <code>List&lt;T&gt;</code> con todos los elementos que cumplen el predicado.</td>
+          </tr>
+          <tr>
+            <td><code>ForEach(Action&lt;T&gt;)</code></td>
+            <td>Ejecuta la acción indicada sobre cada elemento de la lista.</td>
+          </tr>
+          <tr>
+            <td><code>RemoveAll(Predicate&lt;T&gt;)</code></td>
+            <td>Elimina todos los elementos que cumplen el predicado y devuelve cuántos se eliminaron.</td>
+          </tr>
+          <tr>
+            <td><code>Sort()</code></td>
+            <td>Ordena la lista usando el comparador predeterminado (<code>IComparable&lt;T&gt;</code>).</td>
+          </tr>
+          <tr>
+            <td><code>Sort(Comparison&lt;T&gt;)</code></td>
+            <td>Ordena la lista <em>in-place</em> aplicando la función lambda comparadora indicada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Métodos de List&lt;T&gt; con expresiones lambda</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">List</span>&lt;<span class="kw">string</span>&gt; values = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="kw">string</span>&gt; { <span class="st">&quot;value1&quot;</span>, <span class="st">&quot;value2&quot;</span>, <span class="st">&quot;value3&quot;</span> };
+
+<span class="kw">bool</span> existe = values.Exists(v =&gt; v == <span class="st">&quot;value1&quot;</span>);             <span class="cm">// true</span>
+<span class="kw">string</span> primero = values.Find(v =&gt; v.Contains(<span class="st">&quot;value&quot;</span>));      <span class="cm">// &quot;value1&quot;</span>
+<span class="ty">List</span>&lt;<span class="kw">string</span>&gt; todos = values.FindAll(v =&gt; v.Contains(<span class="st">&quot;value&quot;</span>)); <span class="cm">// los tres elementos</span>
+
+values.Sort((a, b) =&gt; b.CompareTo(a));                       <span class="cm">// ordena descendente</span>
+values.ForEach(v =&gt; <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Element = &quot;</span> + v));    <span class="cm">// imprime los tres</span>
+<span class="kw">int</span> borrados = values.RemoveAll(v =&gt; v.Contains(<span class="st">&quot;value&quot;</span>));   <span class="cm">// borra los tres (devuelve 3)</span></code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 2 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-2">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">2.</span> LINQ en C#</h2>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-1"><span class="sec-num">2.1.</span> ¿Qué es LINQ?</h3>
+    <p>Hacia 2007, al desarrollar aplicaciones en C#/.NET existía un problema recurrente: consultar datos exigía aprender lenguajes y APIs completamente distintos según el origen de la información:</p>
+    <ul>
+      <li><strong>Colecciones en memoria:</strong> recorridos manuales, bucles y métodos propios de colecciones genéricas.</li>
+      <li><strong>Bases de datos relacionales:</strong> conectores de ADO.NET y cadenas SQL escritas como texto sin comprobación en compilación.</li>
+      <li><strong>Ficheros XML:</strong> clases como <code>XmlDocument</code> y consultas en <code>XPath</code>.</li>
+    </ul>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="programacion_funcional_img/linq_antes.jpg" alt="Acceso tradicional a distintas fuentes de datos antes de LINQ: Generics, ADO.NET/SQL y XmlDocument/XPath">
+      <figcaption class="figure-caption mt-2 small">Antes de LINQ: cada fuente de datos requería su propia API y sintaxis de consulta.</figcaption>
+    </figure>
+
+    <p>Para unificar este acceso, Microsoft introdujo <strong>LINQ</strong> (<em>Language Integrated Query</em>), un conjunto de operadores y sintaxis integrados directamente en C# dentro del espacio de nombres <code>System.Linq</code>.</p>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="programacion_funcional_img/linq_despues.jpg" alt="LINQ como capa unificada para consultar colecciones de datos, bases de datos y XML">
+      <figcaption class="figure-caption mt-2 small">Con LINQ: una única sintaxis integrada en C# permite consultar distintas fuentes de datos.</figcaption>
+    </figure>
+
+    <p>LINQ ofrece <strong>comprobación de tipos en tiempo de compilación</strong> (si te equivocas en el nombre de una propiedad o en un tipo, el compilador avisa antes de ejecutar) y puede aplicarse sobre colecciones en memoria (<em>LINQ to Objects</em>), bases de datos (Entity Framework), XML, sistema de archivos, CSV y más.</p>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-1-1">2.1.1. Ejemplos de expresiones lambda en LINQ</h4>
+    <p>El uso más habitual de las expresiones lambda en C# está ligado a los operadores de consulta de LINQ. Veamos un primer ejemplo sobre un array de enteros:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Consultas LINQ sencillas sobre un array</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">using</span> System;
+<span class="kw">using</span> System.Linq;
+
+<span class="kw">int</span>[] nums = { <span class="nu">3</span>, <span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>, <span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">7</span> };
+
+<span class="kw">int</span>[] numMayores = nums.Where(n =&gt; n &gt; <span class="nu">5</span>).ToArray();
+<span class="kw">int</span>[] numPares   = nums.Where(n =&gt; n % <span class="nu">2</span> == <span class="nu">0</span>).ToArray();
+<span class="kw">int</span>[] numImpares = nums.Where(n =&gt; n % <span class="nu">2</span> != <span class="nu">0</span>).ToArray();</code></pre>
+    </div>
+    <p>En el código anterior realizamos tres consultas LINQ:</p>
+    <ul>
+      <li><code>numMayores</code> filtra los números mayores que 5 con la lambda <code>n =&gt; n &gt; 5</code> &rarr; <code>{ 6, 7 }</code>.</li>
+      <li><code>numPares</code> obtiene los números pares con <code>n =&gt; n % 2 == 0</code> &rarr; <code>{ 4, 6, 4 }</code>.</li>
+      <li><code>numImpares</code> obtiene los impares con <code>n =&gt; n % 2 != 0</code> &rarr; <code>{ 3, 5, 5, 7 }</code>.</li>
+    </ul>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-1-2">2.1.2. Ejemplos de LINQ con colecciones de objetos</h4>
+    <p>Veamos ahora un ejemplo completo consultando una lista de objetos <code>Alumno</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>LINQ sobre una colección List&lt;Alumno&gt;</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">using</span> System;
+<span class="kw">using</span> System.Collections.Generic;
+<span class="kw">using</span> System.Linq;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="ty">Alumno</span>
+{
+    <span class="kw">public</span> <span class="kw">int</span> Codigo { get; set; }
+    <span class="kw">public</span> <span class="kw">string</span> Nombre { get; set; }
+    <span class="kw">public</span> <span class="kw">int</span> Edad { get; set; }
+
+    <span class="kw">public</span> <span class="ty">Alumno</span>(<span class="kw">int</span> codigo, <span class="kw">string</span> nombre, <span class="kw">int</span> edad)
+    {
+        Codigo = codigo;
+        Nombre = nombre;
+        Edad = edad;
+    }
+}
+
+<span class="kw">class</span> <span class="ty">Program</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main(<span class="kw">string</span>[] args)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;*** APRENDIENDO LINQ ***&quot;</span>);
+        <span class="ty">List</span>&lt;<span class="ty">Alumno</span>&gt; alumnos = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="ty">Alumno</span>&gt;
+        {
+            <span class="kw">new</span> <span class="ty">Alumno</span>(<span class="nu">1</span>, <span class="st">&quot;Gerson&quot;</span>, <span class="nu">20</span>),
+            <span class="kw">new</span> <span class="ty">Alumno</span>(<span class="nu">2</span>, <span class="st">&quot;Luis&quot;</span>, <span class="nu">25</span>),
+            <span class="kw">new</span> <span class="ty">Alumno</span>(<span class="nu">3</span>, <span class="st">&quot;Yesica&quot;</span>, <span class="nu">17</span>),
+            <span class="kw">new</span> <span class="ty">Alumno</span>(<span class="nu">4</span>, <span class="st">&quot;Ana&quot;</span>, <span class="nu">28</span>),
+            <span class="kw">new</span> <span class="ty">Alumno</span>(<span class="nu">5</span>, <span class="st">&quot;Estefany&quot;</span>, <span class="nu">27</span>)
+        };
+
+        <span class="cm">// 1. Obtener el código de la alumna llamada &quot;Ana&quot;</span>
+        <span class="ty">Alumno</span> alu = (<span class="kw">from</span> a <span class="kw">in</span> alumnos
+                      <span class="kw">where</span> a.Nombre == <span class="st">&quot;Ana&quot;</span>
+                      <span class="kw">select</span> a).FirstOrDefault();
+
+        <span class="cf">if</span> (alu != <span class="kw">null</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Código de Ana: {alu.Codigo}&quot;</span>);  <span class="cm">// Muestra: 4</span>
+        }
+
+        <span class="cm">// 2. Obtener los alumnos que tengan 20 años o más</span>
+        <span class="ty">List</span>&lt;<span class="ty">Alumno</span>&gt; mayoresDe20 = (<span class="kw">from</span> a <span class="kw">in</span> alumnos
+                                    <span class="kw">where</span> a.Edad &gt;= <span class="nu">20</span>
+                                    <span class="kw">select</span> a).ToList();
+
+        <span class="cf">foreach</span> (<span class="ty">Alumno</span> item <span class="kw">in</span> mayoresDe20)
+        {
+            <span class="ty">Console</span>.WriteLine(item.Nombre);
+        }
+    }
+}</code></pre>
+    </div>
+    <div class="sample-output rounded-3 p-3 my-3">*** APRENDIENDO LINQ ***
+Código de Ana: 4
+Gerson
+Luis
+Ana
+Estefany</div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-2"><span class="sec-num">2.2.</span> Cómo utilizar y escribir consultas LINQ</h3>
+    <p>Para ilustrar las distintas formas de escribir LINQ trabajaremos con un array de objetos <code>Libro</code> en memoria. Tanto un array (<code>Libro[]</code>) como una lista genérica (<code>List&lt;Libro&gt;</code>, perteneciente a <code>System.Collections.Generic</code>) implementan la interfaz <code>IEnumerable&lt;T&gt;</code>, por lo que los <em>métodos de extensión</em> del espacio de nombres <code>System.Linq</code> funcionan exactamente igual sobre ambos.</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Clase Libro y datos de ejemplo</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">class</span> <span class="ty">Libro</span>
+{
+    <span class="kw">public</span> <span class="kw">int</span> Id { get; set; }
+    <span class="kw">public</span> <span class="kw">string</span> Titulo { get; set; }
+    <span class="kw">public</span> <span class="kw">string</span> Autor { get; set; }
+
+    <span class="kw">public</span> <span class="ty">Libro</span>(<span class="kw">int</span> id, <span class="kw">string</span> titulo, <span class="kw">string</span> autor)
+    {
+        Id = id;
+        Titulo = titulo;
+        Autor = autor;
+    }
+}
+
+<span class="ty">Libro</span>[] arrayLibros =
+{
+    <span class="kw">new</span> <span class="ty">Libro</span>(<span class="nu">1</span>, <span class="st">&quot;Poeta en NY&quot;</span>, <span class="st">&quot;Federico García Lorca&quot;</span>),
+    <span class="kw">new</span> <span class="ty">Libro</span>(<span class="nu">2</span>, <span class="st">&quot;Los asesinos del emperador&quot;</span>, <span class="st">&quot;S. Posteguillo&quot;</span>),
+    <span class="kw">new</span> <span class="ty">Libro</span>(<span class="nu">3</span>, <span class="st">&quot;Circo Máximo&quot;</span>, <span class="st">&quot;S. Posteguillo&quot;</span>),
+    <span class="kw">new</span> <span class="ty">Libro</span>(<span class="nu">4</span>, <span class="st">&quot;Yo, Julia&quot;</span>, <span class="st">&quot;S. Posteguillo&quot;</span>),
+    <span class="kw">new</span> <span class="ty">Libro</span>(<span class="nu">5</span>, <span class="st">&quot;El origen perdido&quot;</span>, <span class="st">&quot;Matilde Asensi&quot;</span>)
+};</code></pre>
+    </div>
+    <p>LINQ está construido sobre dos piezas clave de C#: los <strong>métodos de extensión</strong> (<em>extension methods</em>) y las <strong>expresiones lambda</strong>. Para escribir consultas disponemos de <strong>dos sintaxis equivalentes</strong>, ambas con comprobación de tipos en compilación:</p>
+
+    <h4 class="section-h4 h5 fw-bold">Forma 1: sintaxis de consulta (<em>Query Syntax</em>)</h4>
+    <p>Tiene un aspecto muy parecido a SQL y resulta muy legible cuando las consultas combinan varias cláusulas:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Sintaxis de consulta (Query Syntax)</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">static</span> <span class="ty">IEnumerable</span>&lt;<span class="ty">Libro</span>&gt; BuscarPorAutorConsulta(<span class="ty">Libro</span>[] arrayLibros, <span class="kw">string</span> autor)
+{
+    <span class="kw">var</span> libros = <span class="kw">from</span> libro <span class="kw">in</span> arrayLibros
+                 <span class="kw">where</span> libro.Autor == autor
+                 <span class="kw">select</span> libro;
+    <span class="cf">return</span> libros;
+}</code></pre>
+    </div>
+    <p>La cláusula <code>select libro</code> devuelve un <code>IEnumerable&lt;Libro&gt;</code>. Si escribiéramos <code>select libro.Titulo</code>, el tipo devuelto pasaría a ser <code>IEnumerable&lt;string&gt;</code>.</p>
+
+    <h4 class="section-h4 h5 fw-bold">Forma 2: sintaxis de métodos (<em>Method Syntax</em>)</h4>
+    <p>Consiste en llamar a los métodos de extensión de <code>System.Linq</code> encadenados uno tras otro mediante expresiones lambda. Es la forma más extendida en proyectos reales porque soporta el 100 % de los operadores LINQ:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Sintaxis de métodos (Method Syntax)</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">static</span> <span class="ty">IEnumerable</span>&lt;<span class="ty">Libro</span>&gt; BuscarPorAutorMetodos(<span class="ty">Libro</span>[] arrayLibros, <span class="kw">string</span> autor)
+{
+    <span class="cf">return</span> arrayLibros.Where(l =&gt; l.Autor == autor);
+}</code></pre>
+    </div>
+    <p>Como el resultado sigue siendo <code>Libro</code>, no es necesario añadir <code>.Select(...)</code>. Además podemos encadenar tantos operadores como necesitemos, por ejemplo filtrar por autor y ordenar por título:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Encadenamiento de operadores LINQ</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">static</span> <span class="ty">IEnumerable</span>&lt;<span class="ty">Libro</span>&gt; BuscarYOrdenar(<span class="ty">Libro</span>[] arrayLibros, <span class="kw">string</span> autor)
+{
+    <span class="cf">return</span> arrayLibros
+        .Where(l =&gt; l.Autor == autor)
+        .OrderBy(l =&gt; l.Titulo);
+}</code></pre>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-3"><span class="sec-num">2.3.</span> La interfaz <code>IEnumerable&lt;T&gt;</code> y la ejecución diferida</h3>
+    <p>Casi todas las consultas LINQ reciben y devuelven un <code>IEnumerable&lt;T&gt;</code>. Esta interfaz genérica representa cualquier secuencia de elementos de tipo <code>T</code> que pueda recorrerse uno a uno (un array, una <code>List&lt;T&gt;</code>, un <code>HashSet&lt;T&gt;</code> o el resultado de otra consulta LINQ), haciendo que el código consumidor sea independiente de la estructura concreta que haya debajo.</p>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-3-1">2.3.1. Qué hace por detrás</h4>
+    <p>El motivo por el que podemos usar <code>foreach</code> sobre un array, una lista o una consulta LINQ es que todos implementan <code>IEnumerable&lt;T&gt;</code>. Esta interfaz declara un único método, <code>GetEnumerator()</code>, que <strong>devuelve un objeto que implementa una segunda interfaz distinta: <code>IEnumerator&lt;T&gt;</code></strong> (es decir, <code>IEnumerable&lt;T&gt;</code> no hereda de <code>IEnumerator&lt;T&gt;</code>, sino que fabrica un enumerador).</p>
+    <p>El enumerador (<code>IEnumerator&lt;T&gt;</code>) permite avanzar elemento a elemento con <code>MoveNext()</code> y leer el elemento actual con la propiedad <code>Current</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Iteración manual con IEnumerator&lt;T&gt;</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">IEnumerable</span>&lt;<span class="ty">Libro</span>&gt; libros = arrayLibros;
+
+<span class="cm">// Esto es, en esencia, lo que ejecuta un bucle foreach internamente:</span>
+<span class="kw">using</span> <span class="ty">IEnumerator</span>&lt;<span class="ty">Libro</span>&gt; enumerador = libros.GetEnumerator();
+<span class="cf">while</span> (enumerador.MoveNext())
+{
+    <span class="ty">Console</span>.WriteLine(enumerador.Current.Titulo);
+}</code></pre>
+    </div>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>Ejecución diferida (<em>Lazy Evaluation</em>):</strong> una consulta LINQ que devuelve <code>IEnumerable&lt;T&gt;</code> <strong>no se ejecuta en el momento en que se define</strong>, sino cuando realmente se recorre (por ejemplo en un <code>foreach</code>) o cuando se fuerza su materialización con un método de ejecución inmediata como <code>.ToList()</code>, <code>.ToArray()</code>, <code>.Count()</code> o <code>.FirstOrDefault()</code>. Si recorres el mismo <code>IEnumerable&lt;T&gt;</code> dos veces sin haberlo materializado, la consulta se volverá a evaluar desde cero.</p>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-4"><span class="sec-num">2.4.</span> Operadores principales de LINQ</h3>
+    <p><code>System.Linq</code> ofrece una gran variedad de métodos de extensión que cubren la inmensa mayoría de operaciones de filtrado, transformación, ordenación, agrupación y cálculo sobre colecciones. A continuación se resumen los más importantes.</p>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-4-1">2.4.1. Filtrar elementos: <code>Where</code></h4>
+    <p><code>Where</code> recibe un predicado <code>Func&lt;T, bool&gt;</code> y devuelve un <code>IEnumerable&lt;T&gt;</code> (con 0, 1 o más elementos) que contiene únicamente los elementos para los que la lambda devuelve <code>true</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Filtrado con Where</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">IEnumerable</span>&lt;<span class="ty">Libro</span>&gt; librosPosteguillo = arrayLibros.Where(l =&gt; l.Autor == <span class="st">&quot;S. Posteguillo&quot;</span>);</code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-4-2">2.4.2. Proyectar y transformar: <code>Select</code></h4>
+    <p><code>Select</code> transforma cada elemento de la secuencia en otro valor (por ejemplo, extrayendo una sola propiedad de cada objeto o aplicando un cálculo). Recibe un <code>Func&lt;T, TResult&gt;</code> y devuelve <code>IEnumerable&lt;TResult&gt;</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Proyección y transformación con Select</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Obtener solo los títulos (IEnumerable&lt;string&gt;)</span>
+<span class="ty">IEnumerable</span>&lt;<span class="kw">string</span>&gt; titulos = arrayLibros.Select(l =&gt; l.Titulo);
+
+<span class="cm">// Combinado con Where: títulos de libros de S. Posteguillo</span>
+<span class="ty">IEnumerable</span>&lt;<span class="kw">string</span>&gt; titulosPosteguillo = arrayLibros
+    .Where(l =&gt; l.Autor == <span class="st">&quot;S. Posteguillo&quot;</span>)
+    .Select(l =&gt; l.Titulo);
+
+<span class="cm">// Transformar valores numéricos</span>
+<span class="kw">int</span>[] numeros = { <span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span> };
+<span class="ty">IEnumerable</span>&lt;<span class="kw">int</span>&gt; cuadrados = numeros.Select(n =&gt; n * n); <span class="cm">// 1, 4, 9, 16</span></code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-4-3">2.4.3. Obtener un único elemento: <code>First</code>, <code>Single</code> y <code>Last</code></h4>
+    <p>Cuando necesitamos extraer un solo elemento de tipo <code>T</code> (no una secuencia), disponemos de tres familias de métodos. Todos tienen dos sobrecargas: <strong>sin parámetros</strong> (actúan sobre toda la secuencia) o recibiendo un predicado opcional <code>Func&lt;T, bool&gt;</code>:</p>
+
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Método</th>
+            <th>Si hay 0 coincidencias</th>
+            <th>Si hay 1 coincidencia</th>
+            <th>Si hay &gt; 1 coincidencias</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>First()</code></td>
+            <td>Lanza <code>InvalidOperationException</code></td>
+            <td>Devuelve el elemento</td>
+            <td>Devuelve el primero</td>
+          </tr>
+          <tr>
+            <td><code>FirstOrDefault()</code></td>
+            <td>Devuelve <code>default(T)</code> (<code>null</code> / <code>0</code>)</td>
+            <td>Devuelve el elemento</td>
+            <td>Devuelve el primero</td>
+          </tr>
+          <tr>
+            <td><code>Single()</code></td>
+            <td>Lanza <code>InvalidOperationException</code></td>
+            <td>Devuelve el elemento</td>
+            <td>Lanza <code>InvalidOperationException</code></td>
+          </tr>
+          <tr>
+            <td><code>SingleOrDefault()</code></td>
+            <td>Devuelve <code>default(T)</code> (<code>null</code> / <code>0</code>)</td>
+            <td>Devuelve el elemento</td>
+            <td>Lanza <code>InvalidOperationException</code></td>
+          </tr>
+          <tr>
+            <td><code>Last()</code></td>
+            <td>Lanza <code>InvalidOperationException</code></td>
+            <td>Devuelve el elemento</td>
+            <td>Devuelve el último</td>
+          </tr>
+          <tr>
+            <td><code>LastOrDefault()</code></td>
+            <td>Devuelve <code>default(T)</code> (<code>null</code> / <code>0</code>)</td>
+            <td>Devuelve el elemento</td>
+            <td>Devuelve el último</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Obtención de un único elemento</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Primer libro de S. Posteguillo (o null si no existe ninguno)</span>
+<span class="ty">Libro</span> primero = arrayLibros.FirstOrDefault(l =&gt; l.Autor == <span class="st">&quot;S. Posteguillo&quot;</span>);
+
+<span class="cm">// Buscar por clave única (Id): lanza excepción si hubiera duplicados</span>
+<span class="ty">Libro</span> libroPorId = arrayLibros.SingleOrDefault(l =&gt; l.Id == <span class="nu">3</span>);
+
+<span class="cm">// Último libro de la secuencia (o del filtro)</span>
+<span class="ty">Libro</span> ultimo = arrayLibros.LastOrDefault(l =&gt; l.Autor == <span class="st">&quot;S. Posteguillo&quot;</span>);
+
+<span class="cm">// Sin predicado: primer y último elemento de toda la colección</span>
+<span class="ty">Libro</span> primerElemento = arrayLibros.First();
+<span class="ty">Libro</span> ultimoElemento = arrayLibros.Last();</code></pre>
+    </div>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>¿Cuándo usar <code>FirstOrDefault</code> y cuándo <code>SingleOrDefault</code>?</strong></p>
+      <ul>
+        <li>Usa <strong><code>FirstOrDefault</code></strong> cuando puedan existir varios elementos que cumplan la condición y solo te interese obtener el primero (se detiene en cuanto encuentra una coincidencia).</li>
+        <li>Usa <strong><code>SingleOrDefault</code></strong> cuando el criterio debería identificar <strong>como máximo a un único elemento</strong> (por ejemplo, buscar por <code>Id</code> o <code>Dni</code>) y quieras que el programa detecte como error si hubiera duplicados. Además, <code>SingleOrDefault</code> se detiene en cuanto detecta un segundo elemento (es más eficiente que llamar a <code>Count() == 1</code> y después a <code>First()</code>, lo cual recorrería la secuencia entera dos veces).</li>
+      </ul>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-4-4">2.4.4. Ordenar elementos: <code>OrderBy</code>, <code>OrderByDescending</code> y <code>ThenBy</code></h4>
+    <p>Para ordenar una secuencia sin modificar la colección original (a diferencia de <code>List&lt;T&gt;.Sort</code>), usamos <code>OrderBy</code> (ascendente) y <code>OrderByDescending</code> (descendente). Si queremos desempatar por criterios secundarios, encadenamos <code>ThenBy</code> o <code>ThenByDescending</code>. También admiten un <code>IComparer&lt;T&gt;</code> personalizado.</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ordenación con OrderBy, OrderByDescending y ThenBy</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Orden ascendente por título</span>
+<span class="kw">var</span> librosOrdenados = arrayLibros
+    .Where(l =&gt; l.Autor == <span class="st">&quot;S. Posteguillo&quot;</span>)
+    .OrderBy(l =&gt; l.Titulo);
+
+<span class="cm">// Orden descendente por Id</span>
+<span class="kw">var</span> descendente = arrayLibros.OrderByDescending(l =&gt; l.Id);
+
+<span class="cm">// Ordenación por varios criterios: primero por Autor y luego por Título</span>
+<span class="kw">var</span> porAutorYTitulo = arrayLibros
+    .OrderBy(l =&gt; l.Autor)
+    .ThenBy(l =&gt; l.Titulo);</code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-4-5">2.4.5. Agrupar elementos: <code>GroupBy</code></h4>
+    <p><code>GroupBy</code> agrupa los elementos que comparten una misma clave y devuelve un <code>IEnumerable&lt;IGrouping&lt;TKey, TElement&gt;&gt;</code>. Cada grupo dispone de la propiedad <code>Key</code> (el valor de agrupación) y es a su vez iterable para recorrer los elementos que pertenecen a ese grupo:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Agrupación con GroupBy</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="ty">IEnumerable</span>&lt;<span class="ty">IGrouping</span>&lt;<span class="kw">string</span>, <span class="ty">Libro</span>&gt;&gt; agrupacion = arrayLibros.GroupBy(l =&gt; l.Autor);
+
+<span class="cf">foreach</span> (<span class="ty">IGrouping</span>&lt;<span class="kw">string</span>, <span class="ty">Libro</span>&gt; grupo <span class="kw">in</span> agrupacion)
+{
+    <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Autor: {grupo.Key} ({grupo.Count()} libros)&quot;</span>);
+    <span class="cf">foreach</span> (<span class="ty">Libro</span> libro <span class="kw">in</span> grupo)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;  - {libro.Titulo}&quot;</span>);
+    }
+}</code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold" id="sec-2-4-6">2.4.6. Comprobación, agregación y materialización</h4>
+    <p>Además de filtrar, proyectar, ordenar y agrupar, existen operadores muy frecuentes que devuelven directamente un valor o materializan la consulta en una colección concreta:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Comprobación, agregación y materialización en LINQ</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Comprobación booleana (se detienen en cuanto saben el resultado)</span>
+<span class="kw">bool</span> hayDeLorca = arrayLibros.Any(l =&gt; l.Autor == <span class="st">&quot;Federico García Lorca&quot;</span>); <span class="cm">// true</span>
+<span class="kw">bool</span> todosConTitulo = arrayLibros.All(l =&gt; !<span class="kw">string</span>.IsNullOrEmpty(l.Titulo)); <span class="cm">// true</span>
+
+<span class="cm">// Conteo y agregaciones numéricas</span>
+<span class="kw">int</span> totalPosteguillo = arrayLibros.Count(l =&gt; l.Autor == <span class="st">&quot;S. Posteguillo&quot;</span>); <span class="cm">// 3</span>
+
+<span class="kw">int</span>[] notas = { <span class="nu">7</span>, <span class="nu">9</span>, <span class="nu">5</span>, <span class="nu">8</span>, <span class="nu">10</span> };
+<span class="kw">int</span> suma = notas.Sum();          <span class="cm">// 39</span>
+<span class="kw">double</span> media = notas.Average();  <span class="cm">// 7.8</span>
+<span class="kw">int</span> maxima = notas.Max();        <span class="cm">// 10</span>
+<span class="kw">int</span> minima = notas.Min();        <span class="cm">// 5</span>
+
+<span class="cm">// Tomar o saltar elementos (paginación / Top N)</span>
+<span class="ty">List</span>&lt;<span class="ty">Libro</span>&gt; dosPrimeros = arrayLibros.Take(<span class="nu">2</span>).ToList();
+
+<span class="cm">// Eliminar duplicados y materializar la consulta en memoria</span>
+<span class="ty">List</span>&lt;<span class="kw">string</span>&gt; autoresUnicos = arrayLibros
+    .Select(l =&gt; l.Autor)
+    .Distinct()
+    .ToList();</code></pre>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-4-7"><span class="sec-num">2.4.7.</span> Tabla resumen de operadores LINQ</h3>
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Operador</th>
+            <th>Finalidad</th>
+            <th>Devuelve</th>
+            <th>Ejecución</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Where(pred)</code></td>
+            <td>Filtra elementos según una condición</td>
+            <td><code>IEnumerable&lt;T&gt;</code></td>
+            <td>Diferida</td>
+          </tr>
+          <tr>
+            <td><code>Select(func)</code></td>
+            <td>Proyecta o transforma cada elemento</td>
+            <td><code>IEnumerable&lt;TResult&gt;</code></td>
+            <td>Diferida</td>
+          </tr>
+          <tr>
+            <td><code>OrderBy</code> / <code>OrderByDescending</code> / <code>ThenBy</code></td>
+            <td>Ordena por uno o varios criterios</td>
+            <td><code>IOrderedEnumerable&lt;T&gt;</code></td>
+            <td>Diferida</td>
+          </tr>
+          <tr>
+            <td><code>GroupBy(clave)</code></td>
+            <td>Agrupa elementos por una clave común</td>
+            <td><code>IEnumerable&lt;IGrouping&lt;K, T&gt;&gt;</code></td>
+            <td>Diferida</td>
+          </tr>
+          <tr>
+            <td><code>Distinct()</code></td>
+            <td>Elimina elementos duplicados</td>
+            <td><code>IEnumerable&lt;T&gt;</code></td>
+            <td>Diferida</td>
+          </tr>
+          <tr>
+            <td><code>Take(n)</code> / <code>Skip(n)</code></td>
+            <td>Toma o salta los primeros <code>n</code> elementos</td>
+            <td><code>IEnumerable&lt;T&gt;</code></td>
+            <td>Diferida</td>
+          </tr>
+          <tr>
+            <td><code>First</code> / <code>FirstOrDefault</code> / <code>Single</code> / <code>Last</code></td>
+            <td>Obtiene un único elemento</td>
+            <td><code>T</code></td>
+            <td>Inmediata</td>
+          </tr>
+          <tr>
+            <td><code>Any</code> / <code>All</code></td>
+            <td>Comprueba si alguno o todos cumplen un predicado</td>
+            <td><code>bool</code></td>
+            <td>Inmediata</td>
+          </tr>
+          <tr>
+            <td><code>Count</code> / <code>Sum</code> / <code>Average</code> / <code>Max</code> / <code>Min</code></td>
+            <td>Cálculos de agregación</td>
+            <td><code>int</code> / <code>double</code> / <code>T</code></td>
+            <td>Inmediata</td>
+          </tr>
+          <tr>
+            <td><code>ToList()</code> / <code>ToArray()</code></td>
+            <td>Materializa la consulta en memoria</td>
+            <td><code>List&lt;T&gt;</code> / <code>T[]</code></td>
+            <td>Inmediata</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="ej-pf-5" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos — LINQ</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 5</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Partiendo de la lista <code>List&lt;Alumno&gt;</code> del apartado 2.1.2, utiliza sintaxis de métodos LINQ para obtener:
+          <ul>
+            <li>Los nombres (solo <code>string</code>) de los alumnos mayores de edad, ordenados alfabéticamente.</li>
+            <li>La edad media de toda la clase (<code>Average</code>) y el alumno de mayor edad (usando <code>OrderByDescending(a =&gt; a.Edad).First()</code> o <code>MaxBy(a =&gt; a.Edad)</code> en .NET 6+).</li>
+            <li>Un booleano indicando si existe algún alumno menor de 18 años (<code>Any</code>).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 6</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Partiendo del array <code>arrayLibros</code> del apartado 2.2, escribe consultas LINQ para:
+          <ul>
+            <li>Buscar un libro por su <code>Id</code> usando <code>SingleOrDefault</code> y mostrar su título o un mensaje si no existe.</li>
+            <li>Mostrar todos los libros ordenados primero por <code>Autor</code> y después por <code>Titulo</code>.</li>
+            <li>Agrupar los libros por <code>Autor</code> con <code>GroupBy</code> e imprimir cuántos libros tiene cada autor junto con sus títulos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Ejercicio 7</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una clase <code>Producto</code> (<code>Nombre</code>, <code>Categoria</code>, <code>Precio</code>, <code>Stock</code>) y una lista con al menos 8 productos de 3 categorías distintas. Usando LINQ, obtén: los productos con <code>Stock == 0</code>, el importe total del inventario (<code>Sum(p =&gt; p.Precio * p.Stock)</code>), los 3 productos más caros ordenados de mayor a menor precio, y el precio medio por categoría usando <code>GroupBy</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
+    Programación en C# &middot; Tema 7 (Complemento): Programación funcional, Expresiones Lambda y LINQ
+  </footer>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-hint">Haz clic en cualquier lugar o pulsa Esc para cerrar</div>
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-block').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('figure.doc-figure img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
+
+<!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/nav.js"></script>
+<!-- /site-nav-scripts -->
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 1: Toma de contacto con C#</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./01_toma_de_contacto.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 1</span>
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T1</span>Toma de contacto con C#
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 18</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 1: Toma de contacto con C#">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 1ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">C# &middot; Geany</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 1: Toma de contacto con C#</h1>
+        <p class="fs-4 hero-subtitle mb-4">Conceptos básicos de programación, compilación en Geany, salida por consola, operadores aritméticos, variables <code>int</code> y lectura de datos</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">1.1–1.4 · Lenguajes y Geany</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">1.5–1.6 · Números y Aritmética</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">1.7–1.9 · Variables y Comentarios</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">1.10–1.12 · ReadLine y Console</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 1</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 1.1.1 - 1.1.2 -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.1.1–1.1.2 · Programas y niveles de lenguaje">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.1 · Conceptos básicos</span>
+        <span class="small text-body-secondary font-monospace">02 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Programa, lenguaje y niveles de abstracción</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <p class="mb-0">Un <strong>programa</strong> es una secuencia ordenada de instrucciones escritas en un <strong>lenguaje de programación</strong> que el ordenador ejecuta para resolver un problema.</p>
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-4">
+            <div class="card border-secondary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold mb-2"><span class="badge text-bg-secondary me-1">1</span>Código máquina</h3>
+                <p class="mb-0">Secuencias de ceros y unos (<code>01011000...</code>) que entiende directamente el procesador. Rápido, pero imposible de mantener a mano.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><span class="badge text-bg-info me-1">2</span>Bajo nivel (Ensamblador)</h3>
+                <p class="mb-0">Sustituye los códigos binarios por mnemotécnicos (<code>MOV</code>, <code>ADD</code>). Sigue ligado a la arquitectura concreta de la CPU.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><span class="badge text-bg-primary me-1">3</span>Alto nivel (C#, Java, Python)</h3>
+                <p class="mb-0">Cercanos al lenguaje humano y a las matemáticas. Más fáciles de leer, depurar y portar entre ordenadores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-1-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.1.1.1</a>
+        <a href="./01_toma_de_contacto.html#ej-1-1-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.1.2.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 1.1.3 TRADUCTORES -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.1.3 · Ensambladores, compiladores e intérpretes">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.1.3 · Traducción de código</span>
+        <span class="small text-body-secondary font-monospace">03 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Cómo entiende el ordenador nuestro código?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Herramienta</th>
+                <th>Qué traduce</th>
+                <th>Cómo funciona</th>
+                <th>Ejemplos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ensamblador</strong></td><td>Ensamblador &rarr; máquina</td><td>Traducción casi 1 a 1 de mnemotécnicos a instrucciones de CPU.</td><td>NASM, MASM</td></tr>
+              <tr><td><strong>Compilador</strong></td><td>Alto nivel &rarr; ejecutable</td><td>Traduce todo el fuente de una vez y genera un binario antes de ejecutar.</td><td>C, C++, Rust</td></tr>
+              <tr><td><strong>Intérprete</strong></td><td>Alto nivel en ejecución</td><td>Lee y ejecuta instrucción a instrucción sin crear ejecutable independiente.</td><td>Python, JS (clásico)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="border-start border-4 border-primary bg-primary-subtle rounded-3 p-3 small">
+          <strong>El enfoque híbrido de C# (.NET / Mono):</strong> el compilador traduce el código C# a un código intermedio (<strong>CIL / IL</strong>) que luego el entorno de ejecución (<strong>CLR</strong> / <strong>Mono</strong>) compila en tiempo de ejecución (<strong>JIT</strong>) para el sistema operativo actual.
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-1-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.1.3.1–1.1.3.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 1.1.4 ALGORITMO Y PSEUDOCÓDIGO -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.1.4 · Algoritmo y pseudocódigo">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.1.4 · Pensamiento algorítmico</span>
+        <span class="small text-body-secondary font-monospace">04 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Pensar antes de teclear: algoritmo y pseudocódigo</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-6">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold text-primary mb-2">¿Qué es un algoritmo?</h3>
+              <p class="mb-2">Un conjunto <strong>finito, ordenado y sin ambigüedad</strong> de pasos que resuelve un problema a partir de unos datos de entrada.</p>
+              <ul class="mb-0">
+                <li><strong>Entrada:</strong> datos iniciales del problema.</li>
+                <li><strong>Proceso:</strong> cálculos y decisiones paso a paso.</li>
+                <li><strong>Salida:</strong> resultado final obtenido.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm h-100">
+              <div class="code-header px-3 py-1">Ejemplo en pseudocódigo</div>
+<pre class="mb-0 p-3"><code>INICIO
+  Escribir &quot;Introduce dos números:&quot;
+  Leer a, b
+  suma &lt;- a + b
+  Escribir &quot;El resultado es &quot;, suma
+FIN</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-1-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.1.4.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 1.2 QUÉ ES C# -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.2 · ¿Qué es C# y qué entorno usaremos?">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.2 · Ecosistema C#</span>
+        <span class="small text-body-secondary font-monospace">05 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Por qué C# y cómo trabajaremos durante el curso?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-code-slash me-1" aria-hidden="true"></i>Características de C#</h3>
+                <ul class="mb-0">
+                  <li>Sintaxis moderna de la familia C / C++ / Java.</li>
+                  <li>Tipado fuerte y orientado a objetos.</li>
+                  <li>Multiplataforma (Linux, Windows, macOS) y muy usado en web, escritorio, móvil y videojuegos (Unity).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-terminal me-1" aria-hidden="true"></i>Hoja de ruta de entornos</h3>
+                <ul class="mb-0">
+                  <li class="mb-1"><strong>1ª Evaluación (Temas 1–5):</strong> <strong>Geany</strong> + compilador (Mono en LliureX / .NET en Windows) para dominar la sintaxis sin depender del autocompletado.</li>
+                  <li><strong>2ª y 3ª Evaluación (Temas 6–11):</strong> <strong>Visual Studio / .NET 8+</strong> para proyectos multifichero, WinForms, JSON y Bases de Datos.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.2.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 1.3 PRIMER PROGRAMA -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.3 · Escribir un texto en C#">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.3 · Primer programa</span>
+        <span class="small text-body-secondary font-monospace">06 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Anatomía del primer programa en C#</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">HolaMundo.cs</div>
+<pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">class</span> <span class="ty">HolaMundo</span>
+{
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Hola mundo&quot;</span>);
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item bg-transparent"><strong><code>class</code>:</strong> todo código en C# vive dentro de una clase.</li>
+              <li class="list-group-item bg-transparent"><strong><code>Main()</code>:</strong> punto de entrada donde arranca la ejecución (con <code>M</code> mayúscula).</li>
+              <li class="list-group-item bg-transparent"><strong><code>{ ... }</code>:</strong> delimitan bloques de código.</li>
+              <li class="list-group-item bg-transparent"><strong><code>;</code>:</strong> termina cada instrucción. ¡C# distingue MAYÚSCULAS y minúsculas!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.3.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 1.4 PROBAR EN GEANY -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.4 · Compilar y ejecutar en Geany">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.4 · Puesta en marcha</span>
+        <span class="small text-body-secondary font-monospace">07 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Flujo de trabajo en 1ª Evaluación: Geany</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold text-primary mb-1">1. Guardar con <code>.cs</code></h3>
+              <p class="mb-0">Guarda el archivo con extensión <code>.cs</code> (sin espacios ni tildes) para activar el coloreado de sintaxis y los comandos de C#.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold text-primary mb-1">2. Compilar (<kbd>F8</kbd>)</h3>
+              <p class="mb-0">Invoca al compilador (<code>mcs</code> en LliureX/Mono o <code>csc</code>/<code>dotnet</code> en Windows). Corrige cualquier error de sintaxis que marque el panel inferior.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold text-primary mb-1">3. Ejecutar (<kbd>F5</kbd>)</h3>
+              <p class="mb-0">Lanza el ejecutable generado en un terminal integrado (<code>mono programa.exe</code>) y comprueba la salida real.</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-2 px-3 small">
+          <strong>Consejo de oro:</strong> si el compilador muestra varios errores, empieza siempre corrigiendo el <strong>primero</strong> (los demás suelen ser efecto dominó).
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-4-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.4.1.1–1.4.1.2 (Linux)</a>
+        <a href="./01_toma_de_contacto.html#ej-1-4-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.4.2.1 (Windows)</a>
+        <a href="./01_toma_de_contacto.html#ej-1-4-3-1" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.4.3.1 (VS)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 1.5 MOSTRAR NÚMEROS -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.5 · Mostrar números enteros en pantalla">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.5 · Números en consola</span>
+        <span class="small text-body-secondary font-monospace">08 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Texto entre comillas vs. cálculos numéricos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Diferencia clave</div>
+<pre class="mb-0 p-3"><code><span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="st">&quot;3 + 4&quot;</span>);
+<span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="nu">3</span> + <span class="nu">4</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="sample-output rounded-3 p-3 small mb-2">3 + 4
+7</div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 small">
+              Todo lo que va entre comillas dobles <code>&quot;...&quot;</code> se imprime <strong>literalmente</strong> como texto; sin comillas, C# <strong>evalúa la expresión</strong> y muestra el resultado.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.5.1–1.5.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 1.6.1 OPERADORES ARITMÉTICOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.6.1 · Operadores aritméticos básicos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.6.1 · Aritmética entera</span>
+        <span class="small text-body-secondary font-monospace">09 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Operadores aritméticos básicos</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small text-center">
+            <thead class="table-light">
+              <tr>
+                <th>Operador</th>
+                <th>Operación</th>
+                <th>Ejemplo</th>
+                <th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>+</code></td><td>Suma</td><td><code>12 + 5</code></td><td><code>17</code></td></tr>
+              <tr><td><code>-</code></td><td>Resta</td><td><code>12 - 5</code></td><td><code>7</code></td></tr>
+              <tr><td><code>*</code></td><td>Multiplicación</td><td><code>12 * 5</code></td><td><code>60</code></td></tr>
+              <tr><td><code>/</code></td><td><strong>División entera</strong> (entre enteros)</td><td><code>12 / 5</code></td><td><code>2</code> (trunca decimales)</td></tr>
+              <tr><td><code>%</code></td><td><strong>Módulo</strong> (resto de la división entera)</td><td><code>12 % 5</code></td><td><code>2</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-2 px-3 small">
+          <strong>Truco frecuente:</strong> <code>n % 2 == 0</code> comprueba si un número es par; <code>n % 10</code> obtiene su última cifra.
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-6-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.6.1.1–1.6.1.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 1.6.2 - 1.6.3 PRIORIDAD Y DESBORDAMIENTO -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.6.2–1.6.3 · Prioridad y desbordamiento">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.6.2–1.6.3 · Precedencia y límites</span>
+        <span class="small text-body-secondary font-monospace">10 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Prioridad de operadores y desbordamiento</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2">Orden de evaluación</h3>
+                <ol class="mb-2">
+                  <li>Paréntesis <code>( ... )</code> (de dentro hacia fuera).</li>
+                  <li>Multiplicación, división y resto: <code>*</code>, <code>/</code>, <code>%</code>.</li>
+                  <li>Suma y resta: <code>+</code>, <code>-</code>.</li>
+                </ol>
+                <p class="mb-0 text-body-secondary">A igual prioridad se evalúa de <strong>izquierda a derecha</strong>. Ante la duda, usa paréntesis para ganar claridad: <code>(a + b) / 2</code>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-danger h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-danger mb-2">Desbordamiento (<em>overflow</em>)</h3>
+                <p class="mb-2">Un <code>int</code> ocupa 32 bits (hasta <code>2.147.483.647</code>). Si una operación supera ese límite, el valor «da la vuelta» y puede volverse <strong>negativo</strong> sin avisar.</p>
+                <div class="sample-output rounded-3 p-2">1000000 * 1000000 -&gt; -727379968 (¡overflow!)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-6-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.6.2.1–1.6.2.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 1.7.1 - 1.7.2 VARIABLES INT -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.7.1–1.7.2 · Variables enteras (int)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.7 · Variables</span>
+        <span class="small text-body-secondary font-monospace">11 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Declaración y asignación de variables <code>int</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Declarar e inicializar</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> primerNumero;          <span class="cm">// Declaración</span>
+primerNumero = <span class="nu">234</span>;        <span class="cm">// Asignación</span>
+
+<span class="kw">int</span> segundoNumero = <span class="nu">567</span>;   <span class="cm">// En un solo paso</span>
+<span class="kw">int</span> suma = primerNumero + segundoNumero;
+
+<span class="cm">// Reasignación con su propio valor:</span>
+suma = suma + <span class="nu">10</span>;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 d-flex flex-column gap-2 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>¿Qué es una variable?</strong> Una «caja» con nombre en la memoria RAM que guarda un valor de un tipo concreto (aquí <code>int</code>) y que puede cambiar durante la ejecución.
+            </div>
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>Regla en C#:</strong> no puedes usar una variable local antes de darle un valor inicial; el compilador te avisará con error.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-7-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.7.1.1</a>
+        <a href="./01_toma_de_contacto.html#ej-1-7-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.7.2.1–1.7.2.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 1.7.3 MOSTRAR VARIABLES -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.7.3 · Mostrar variables y marcadores {0}">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.7.3 · Salida formateada</span>
+        <span class="small text-body-secondary font-monospace">12 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Mostrar variables combinadas con texto</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Tres formas equivalentes en C#</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> a = <span class="nu">200</span>, b = <span class="nu">56</span>, suma = a + b;
+
+<span class="cm">// 1. Marcadores de posición {0}, {1}, {2}</span>
+<span class="ty">Console</span>.WriteLine(<span class="st">&quot;La suma de {0} y {1} es {2}&quot;</span>, a, b, suma);
+
+<span class="cm">// 2. Concatenación con +</span>
+<span class="ty">Console</span>.WriteLine(<span class="st">&quot;La suma es &quot;</span> + suma);
+
+<span class="cm">// 3. Interpolación de cadenas ($&quot;...&quot;)</span>
+<span class="ty">Console</span>.WriteLine(<span class="st">$&quot;La suma de {a} y {b} es {suma}&quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="sample-output rounded-3 p-3 small mb-2">La suma de 200 y 56 es 256</div>
+            <p class="small text-body-secondary mb-0">Los marcadores empiezan siempre en <code>{0}</code> y pueden repetirse en cualquier orden dentro de la cadena.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-7-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.7.3.1–1.7.3.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 1.8 IDENTIFICADORES -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.8 · Reglas de identificadores">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.8 · Nombres válidos</span>
+        <span class="small text-body-secondary font-monospace">13 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Identificadores: reglas y buenas prácticas</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="border-start border-4 border-success bg-success-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>Válidos y recomendados</h3>
+              <ul class="mb-0">
+                <li>Empiezan por letra o <code>_</code> y pueden seguir letras, dígitos o <code>_</code>.</li>
+                <li>Descriptivos en <code>camelCase</code> para variables: <code>edadUsuario</code>, <code>precioTotal</code>.</li>
+                <li><code>PascalCase</code> para clases y métodos: <code>CalcularMedia</code>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border-start border-4 border-danger bg-danger-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Prohibidos por el compilador</h3>
+              <ul class="mb-0">
+                <li>Empezar por dígito: <code>1numero</code>.</li>
+                <li>Espacios o signos: <code>precio total</code>, <code>total-iva</code>.</li>
+                <li>Palabras reservadas de C#: <code>int</code>, <code>class</code>, <code>void</code>, <code>public</code>.</li>
+                <li>Evita tildes y <code>ñ</code> por portabilidad aunque C# soporte Unicode.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-8-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.8.1–1.8.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 1.9 COMENTARIOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.9 · Comentarios en el código">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.9 · Legibilidad</span>
+        <span class="small text-body-secondary font-monospace">14 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Comentarios: documentar para personas</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Tipos de comentarios en C#</div>
+<pre class="mb-0 p-3"><code><span class="cm">/* Comentario de varias líneas:
+   Calcula la superficie de un rectángulo.
+   El compilador ignora todo este bloque. */</span>
+
+<span class="kw">int</span> baseRect = <span class="nu">10</span>;   <span class="cm">// Comentario hasta fin de línea</span>
+<span class="kw">int</span> altura = <span class="nu">5</span>;
+<span class="kw">int</span> area = baseRect * altura;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="bg-body-tertiary border rounded-3 p-3 small">
+              <strong>Buenas prácticas:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Explica el <strong>por qué</strong>, no repitas lo obvio del código.</li>
+                <li>Útiles para cabecera del archivo (propósito, autor, fecha) y para desactivar líneas temporalmente al depurar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-9-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.9.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 1.10 READLINE -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.10 · Leer datos del usuario (ReadLine)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.10 · Entrada por teclado</span>
+        <span class="small text-body-secondary font-monospace">15 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Pedir números al usuario: <code>ReadLine</code> + <code>Convert.ToInt32</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Lectura de dos enteros</div>
+<pre class="mb-0 p-3"><code><span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduce el primer número:&quot;</span>);
+<span class="kw">int</span> n1 = <span class="ty">System</span>.<span class="ty">Convert</span>.ToInt32(<span class="ty">System</span>.<span class="ty">Console</span>.ReadLine());
+
+<span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduce el segundo número:&quot;</span>);
+<span class="kw">int</span> n2 = <span class="ty">System</span>.<span class="ty">Convert</span>.ToInt32(<span class="ty">System</span>.<span class="ty">Console</span>.ReadLine());
+
+<span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Suma: {0}&quot;</span>, n1 + n2);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>¿Por qué convertir?</strong> <code>Console.ReadLine()</code> devuelve siempre un <strong>texto</strong> (<code>string</code>). Para operar con él como número entero necesitamos <code>Convert.ToInt32(...)</code> (o <code>int.Parse(...)</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-10-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.10.1–1.10.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 1.11 USING SYSTEM -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.11 · La directiva using System">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.11 · Espacios de nombres</span>
+        <span class="small text-body-secondary font-monospace">16 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Ahorrar escritura con <code>using System;</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-secondary">Sin <code>using System;</code></h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">Ejemplo</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">System</span>.<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Hola&quot;</span>);
+        <span class="kw">int</span> x = <span class="ty">System</span>.<span class="ty">Convert</span>.ToInt32(
+            <span class="ty">System</span>.<span class="ty">Console</span>.ReadLine());
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-success">Con <code>using System;</code></h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Hola&quot;</span>);
+        <span class="kw">int</span> x = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+    }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-11-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.11.1–1.11.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: 1.12 WRITE VS WRITELINE -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.12 · Escribir sin avanzar de línea (Write)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.12 · Formato de salida</span>
+        <span class="small text-body-secondary font-monospace">17 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>Console.Write</code> vs. <code>Console.WriteLine</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Pedir dato en la misma línea</div>
+<pre class="mb-0 p-3"><code><span class="ty">Console</span>.Write(<span class="st">&quot;Introduce tu edad: &quot;</span>);
+<span class="kw">int</span> edad = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Tienes {0} años.&quot;</span>, edad);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="sample-output rounded-3 p-3 small mb-2">Introduce tu edad: 19
+Tienes 19 años.</div>
+            <ul class="small mb-0">
+              <li><code>Console.Write(...)</code> deja el cursor en la <strong>misma línea</strong>.</li>
+              <li><code>Console.WriteLine(...)</code> añade un <strong>salto de línea</strong> al final (y <code>Console.WriteLine();</code> imprime una línea en blanco).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./01_toma_de_contacto.html#ej-1-12-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>1.12.1–1.12.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Chuleta del Tema 1">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 1</span>
+        <span class="small text-body-secondary font-monospace">18 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Chuleta rápida del Tema 1</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr><th>Elemento</th><th>Sintaxis C#</th><th>Para qué sirve</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Directiva</td><td><code>using System;</code></td><td>Evitar escribir <code>System.</code> delante de <code>Console</code> o <code>Convert</code></td></tr>
+              <tr><td>Salida</td><td><code>Console.Write</code> / <code>WriteLine</code></td><td>Mostrar texto, números y variables (sin / con salto de línea)</td></tr>
+              <tr><td>Entrada</td><td><code>Convert.ToInt32(Console.ReadLine())</code></td><td>Leer un número entero introducido por el usuario</td></tr>
+              <tr><td>Aritmética</td><td><code>+ - * / %</code> y <code>( ... )</code></td><td>Cálculos enteros (cuidado con división entera y desbordamiento)</td></tr>
+              <tr><td>Comentarios</td><td><code>// línea</code> y <code>/* bloque */</code></td><td>Documentar el código para otras personas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 46 ejercicios guiados en los apuntes.</span>
+          <a href="./01_toma_de_contacto.html" class="btn btn-primary btn-sm rounded-pill px-3 deck-chrome">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes del Tema 1
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 1: Toma de contacto con C#</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 1)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

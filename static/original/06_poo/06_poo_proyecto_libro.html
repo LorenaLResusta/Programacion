@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Taller guiado Proyecto Libro (Tema 6 · POO en C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./06_poo.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 6</span>
+        </a>
+        <a href="./06_poo_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-md-inline-flex align-items-center gap-1">
+          <i class="bi bi-easel2" aria-hidden="true"></i>Teoría T6
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">Taller guiado</span>Ejercicios Proyecto Libro
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 16</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Taller guiado Proyecto Libro">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; Taller práctico de POO</span>
+        <span class="small opacity-75 font-monospace">Gestor documental &middot; C#</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3"><i class="bi bi-book me-3" aria-hidden="true"></i>Proyecto Libro (Gestor de Documentos)</h1>
+        <p class="fs-4 hero-subtitle mb-4">Guía incremental de ejercicios con pistas e indicaciones (sin solución cerrada) para dominar clases, herencia, polimorfismo e interfaces</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 1 · Encapsulación y Herencia</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 2 · Constructores y Sobrecarga</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 3 · Arrays, ToString y base</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 4 · Búsqueda, Orden y Colección</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Ejercicios 6.2.3 &rarr; 6.19.4 &middot; Lee el reto, sigue las pistas y compruébalo</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: VISIÓN GLOBAL Y JERARQUÍA -->
+    <section class="deck-slide p-4 p-md-5" data-title="Mapa general · Evolución del Proyecto Libro">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Referencia del taller</span>
+        <span class="small text-body-secondary font-monospace">02 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué vamos a construir paso a paso?</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-6">
+            <div class="bg-body-tertiary border rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>Jerarquía objetivo de clases</h3>
+              <div class="sample-output rounded-3 p-3 mb-2">System.Object  (virtual ToString)
+      |
+  Documento  (autor, titulo, ubicacion)
+  [implements IComparable&lt;Documento&gt;]
+     / \
+    /   \
+ Libro   Articulo
+(paginas) (procedencia)</div>
+              <p class="mb-0 text-body-secondary">Al final, <code>ListaDeDocumentos</code> encapsulará el array interno y <code>PruebaDeLibro</code> (<code>Main</code>) solo gestionará el menú.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3 h-100 small d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h6 fw-bold mb-2"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i>Recorrido incremental</h3>
+                <ol class="mb-0">
+                  <li class="mb-1">Empezarás con una sola clase <code>Libro</code> en un único fichero.</li>
+                  <li class="mb-1">Extraerás <code>Documento</code> como clase padre y añadirás constructores y sobrecarga.</li>
+                  <li class="mb-1">Pasarás a gestionar hasta 1.000 documentos heterogéneos (<code>Libro</code> y <code>Articulo</code>) con <code>override ToString()</code> y <code>base</code>.</li>
+                  <li>Rematarás con búsqueda polimórfica (<code>Contiene</code>), ordenación (<code>IComparable</code>) y la clase <code>ListaDeDocumentos</code>.</li>
+                </ol>
+              </div>
+              <div class="border-top border-info-subtle pt-2 mt-2">
+                <strong>Método de trabajo:</strong> compila y prueba cada paso antes de pasar al siguiente.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PASO 1 (6.2.3) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.2.3 · Primera clase Libro">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 1 · Ejercicio 6.2.3</span>
+        <span class="small text-body-secondary font-monospace">03 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 1: crear la clase <code>Libro</code> con Get y Set</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.2.3)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea una clase <code>Libro</code> con tres atributos <code>string</code>: <code>autor</code>, <code>titulo</code> y <code>ubicacion</code>.</li>
+                  <li class="mb-1">Añade los métodos <code>Get</code> y <code>Set</code> adecuados para leer y modificar cada uno de los tres atributos.</li>
+                  <li>Incluye un <code>Main</code> (de momento en la misma clase) que cree un objeto <code>Libro</code>, asigne valores a los tres campos y los muestre en consola.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> el programa imprime correctamente autor, título y ubicación usando los <em>getters</em>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Mantén los atributos ocultos (<code>private</code> por defecto) y haz públicos los 6 métodos: <code>GetAutor()</code>, <code>SetAutor(string)</code>, etc.</li>
+                <li class="mb-1">Los <code>Get...</code> devuelven <code>string</code>; los <code>Set...</code> son <code>void</code> y reciben un parámetro <code>string</code>.</li>
+                <li><em>Opcional (apartado 6.9):</em> más adelante verás cómo simplificar estos pares con propiedades C#.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PASO 2 (6.3.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.3.2 · Separar en PruebaDeLibro">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 2 · Ejercicio 6.3.2</span>
+        <span class="small text-body-secondary font-monospace">04 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 2: proyecto con varios archivos (<code>PruebaDeLibro</code>)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.3.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea un proyecto de consola en Visual Studio o VS Code a partir de tu clase <code>Libro</code>.</li>
+                  <li class="mb-1">Mueve el método <code>Main</code> a una segunda clase llamada <code>PruebaDeLibro</code> en su propio fichero (<code>PruebaDeLibro.cs</code>).</li>
+                  <li>Elimina <code>Main</code> de <code>Libro.cs</code> para que <code>Libro</code> represente únicamente los datos y operaciones del libro.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> el proyecto compila sin errores de «múltiples puntos de entrada» y muestra el libro igual que antes.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><strong>Regla limpia:</strong> una clase por archivo con el mismo nombre (<code>Libro.cs</code>, <code>PruebaDeLibro.cs</code>).</li>
+                <li class="mb-1">Si tu proyecto usa <code>namespace</code>, asegúrate de que ambas clases estén en el mismo espacio de nombres.</li>
+                <li>Si usas la plantilla moderna de .NET, borra el <code>Program.cs</code> con instrucciones de nivel superior para que no choque con tu <code>Main</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PASO 3 (6.4.2 - 6.5.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.4.2–6.5.2 · Documento y protected">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 3 · Ejercicios 6.4.2 y 6.5.2</span>
+        <span class="small text-body-secondary font-monospace">05 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 3: extraer la clase base <code>Documento</code> y usar <code>protected</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.4.2:</strong> Crea una clase <code>Documento</code> con <code>autor</code>, <code>titulo</code>, <code>ubicacion</code> y sus <code>Get</code>/<code>Set</code>. Haz que <code>Libro</code> herede de <code>Documento</code> y contenga únicamente el nuevo atributo entero <code>paginas</code> con <code>GetPaginas()</code> y <code>SetPaginas(int)</code>.</li>
+                  <li><strong>6.5.2:</strong> Cambia la visibilidad de los atributos de <code>Documento</code> y <code>Libro</code> para que sean <strong>protegidos</strong> (<code>protected</code>).</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> desde <code>PruebaDeLibro</code> puedes llamar en un <code>Libro</code> a <code>SetTitulo</code>, <code>SetAutor</code>, <code>SetUbicacion</code> y <code>SetPaginas</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">La sintaxis de herencia en C# es <code>class Libro : Documento</code>.</li>
+                <li class="mb-1">No vuelvas a declarar <code>autor</code>, <code>titulo</code> ni <code>ubicacion</code> dentro de <code>Libro</code>: ya los hereda automáticamente.</li>
+                <li><code>protected</code> permite que las clases hijas (como <code>Libro</code> y el futuro <code>Articulo</code>) lean/escriban esos campos, mientras siguen ocultos para <code>PruebaDeLibro</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PASO 4 (6.6.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.6.2 · Constructores con parámetros">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 4 · Ejercicio 6.6.2</span>
+        <span class="small text-body-secondary font-monospace">06 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 4: constructores en <code>Documento</code> y <code>Libro</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.6.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Añade a <code>Documento</code> un constructor con parámetros <code>(autor, titulo, ubicacion)</code>.</li>
+                  <li class="mb-1">Mantén también en <code>Documento</code> un constructor sin parámetros <code>Documento()</code> para que las subclases puedan compilar sin problemas en esta fase.</li>
+                  <li>Añade a <code>Libro</code> un constructor que reciba <code>(autor, titulo, ubicacion, paginas)</code> e inicialice los cuatro atributos.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> en <code>PruebaDeLibro</code> puedes crear un libro completo en una sola línea con <code>new Libro(...)</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">En cuanto escribes un constructor con parámetros en una clase, C# <strong>deja de generar</strong> automáticamente el constructor vacío.</li>
+                <li class="mb-1">Por eso necesitas declarar explícitamente <code>public Documento() { }</code> hasta que aprendas <code>: base(...)</code> en el Paso 10.</li>
+                <li>Comprueba que los parámetros de <code>Libro</code> tengan nombres claros (o usa <code>this.autor = autor;</code> si coinciden).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PASO 5 (6.7.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.7.2 · Sobrecarga de constructores">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 5 · Ejercicio 6.7.2</span>
+        <span class="small text-body-secondary font-monospace">07 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 5: constructores sobrecargados con ubicación por defecto</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.7.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Añade en <code>Documento</code> un segundo constructor parametrizado que reciba solo <code>(autor, titulo)</code>.</li>
+                  <li class="mb-1">Añade en <code>Libro</code> un segundo constructor que reciba solo <code>(autor, titulo, paginas)</code>.</li>
+                  <li>En ambos casos, cuando no se indique la ubicación, el atributo <code>ubicacion</code> tomará el valor por defecto <code>"No detallada"</code>.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> crea un libro con 4 argumentos y otro con 3 y verifica que el segundo muestra <code>No detallada</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">La <strong>sobrecarga</strong> permite varios constructores con el mismo nombre siempre que cambie el número o tipo de parámetros.</li>
+                <li class="mb-1">Revisa las firmas de <code>Libro</code>: <code>(string, string, string, int)</code> y <code>(string, string, int)</code> no tienen ambigüedad.</li>
+                <li>Más adelante podrás encadenarlos con <code>: this(autor, titulo, "No detallada", paginas)</code> para cero código repetido.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PASO 6 (6.8.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.8.2 · Orden de llamada de constructores">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">Paso 6 · Experimento 6.8.2</span>
+        <span class="small text-body-secondary font-monospace">08 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 6 (variante de prueba): orden de ejecución de constructores</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-secondary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-body-emphasis mb-2"><i class="bi bi-flask me-1" aria-hidden="true"></i>Enunciado (6.8.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea una <strong>variante independiente</strong> (o copia temporal) de tu proyecto <code>6.7.2</code>.</li>
+                  <li class="mb-1">Haz que el constructor sin parámetros de <code>Documento</code> escriba <code>"Creando documento"</code> y que el constructor de <code>Libro</code> escriba <code>"Creando libro"</code>.</li>
+                  <li>Instancia un objeto <code>Libro</code> en <code>Main</code> y observa el orden exacto de los mensajes en pantalla.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Importante:</strong> para los ejercicios siguientes continúa a partir de la versión <strong>limpia</strong> de <code>6.7.2</code> (sin esos <code>Console.WriteLine</code>).
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>¿Qué debes observar?</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Antes de entrar en el cuerpo de <code>Libro(...)</code>, C# ejecuta <strong>primero</strong> el constructor de su clase base <code>Documento()</code>.</li>
+                <li class="mb-1">Por eso siempre aparece primero <em>Creando documento</em> y después <em>Creando libro</em>.</li>
+                <li>Esta prueba explica por qué necesitabas <code>Documento()</code> en el Paso 4 y cómo funciona <code>: base(...)</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PASO 7 (6.11.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.11.2 · Array de 1.000 libros y menú">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 7 · Ejercicio 6.11.2</span>
+        <span class="small text-body-secondary font-monospace">09 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 7: gestionar hasta 1.000 libros con un menú interactivo</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.11.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Partiendo de la versión limpia de <code>6.7.2</code>, amplía <code>PruebaDeLibro</code> para almacenar hasta <code>1.000</code> libros en un array.</li>
+                  <li class="mb-1">Muestra un menú repetitivo en <code>Main</code> con opciones para: <strong>1) Añadir un nuevo libro</strong>, <strong>2) Ver los libros existentes</strong> y <strong>0) Salir</strong>.</li>
+                  <li>Al añadir, pide los datos por teclado y guárdalos en la siguiente posición libre.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> añade 2 o 3 libros, lístalos y comprueba que no falla aunque el array tenga huecos vacíos.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Crea <code>Libro[] libros = new Libro[1000];</code> y un contador <code>int cantidad = 0;</code>.</li>
+                <li class="mb-1"><strong>Error típico:</strong> recorrer hasta <code>libros.Length</code> (1.000) provoca <code>NullReferenceException</code> en las casillas vacías; recorre siempre hasta <code>cantidad</code>.</li>
+                <li>Comprueba <code>if (cantidad &lt; libros.Length)</code> antes de insertar y valida páginas con <code>int.TryParse</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PASO 8 (6.11.5) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.11.5 · Array polimórfico de Documentos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 8 · Ejercicio 6.11.5</span>
+        <span class="small text-body-secondary font-monospace">10 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 8: array polimórfico de hasta 1.000 <code>Documento</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.11.5)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Cambia el array del ejercicio <code>6.11.2</code> para que pueda almacenar hasta <code>1.000</code> documentos de cualquier tipo (<code>Documento[]</code>).</li>
+                  <li class="mb-1">Al añadir un elemento, pregunta al usuario si desea guardar un <strong>documento genérico</strong> o un <strong>libro</strong>, pide los datos correspondientes y usa el constructor adecuado.</li>
+                  <li>La opción de listar mostrará todos los elementos almacenados en el mismo array.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> puedes mezclar documentos genéricos y libros en el mismo array y verlos listados juntos.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Como <code>Libro</code> hereda de <code>Documento</code>, puedes guardar tanto <code>new Documento(...)</code> como <code>new Libro(...)</code> dentro de <code>Documento[]</code>.</li>
+                <li class="mb-1">Pide primero los 3 datos comunes (<code>autor</code>, <code>titulo</code>, <code>ubicacion</code>) y solo pide <code>paginas</code> si eligió Libro.</li>
+                <li>Si al listar quieres mostrar páginas solo en libros, puedes usar <code>if (docs[i] is Libro lib)</code> —en el paso siguiente lo mejorarás con <code>ToString()</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PASO 9 (6.13.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.13.2 · Articulo y override ToString()">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 9 · Ejercicio 6.13.2</span>
+        <span class="small text-body-secondary font-monospace">11 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 9: nueva clase <code>Articulo</code> y <code>override ToString()</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.13.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Sobrescribe <code>ToString()</code> en <code>Documento</code> (título, autor y ubicación separados por guiones) y en <code>Libro</code> (añadiendo además las páginas).</li>
+                  <li class="mb-1">Crea la clase <code>Articulo : Documento</code> con el campo <code>procedencia</code>, su constructor <code>(autor, titulo, ubicacion, procedencia)</code> y su propio <code>ToString()</code>.</li>
+                  <li>En <code>Main</code>, permite añadir <strong>Artículos</strong> o <strong>Libros</strong> (ya no documentos genéricos) y muestra cada ficha llamando a <code>ToString()</code>.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> un simple <code>Console.WriteLine(docs[i]);</code> muestra el formato completo distinto para libros y artículos.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Usa <code>public override string ToString()</code> en las <strong>tres</strong> clases: no escribas <code>virtual</code> porque <code>Object.ToString()</code> ya es <code>virtual</code>.</li>
+                <li class="mb-1"><code>Console.WriteLine(objeto)</code> invoca automáticamente a <code>objeto.ToString()</code>.</li>
+                <li>¡Adiós a los <code>if (doc is Libro)</code> al listar! El polimorfismo decide en tiempo de ejecución qué <code>ToString()</code> ejecutar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PASO 10 (6.15.4) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.15.4 · Refactorizar con base">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 10 · Ejercicio 6.15.4</span>
+        <span class="small text-body-secondary font-monospace">12 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 10: evitar duplicidad con <code>: base(...)</code> y <code>base.ToString()</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.15.4)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Refina los constructores de <code>Libro</code> y <code>Articulo</code> para que deleguen la inicialización de los campos comunes en el constructor de <code>Documento</code> mediante <code>: base(autor, titulo, ubicacion)</code>.</li>
+                  <li class="mb-1">Refina <code>ToString()</code> en <code>Libro</code> y <code>Articulo</code> para que construyan su resultado apoyándose en <code>base.ToString()</code> y añadiendo solo su dato propio.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> el programa se comporta igual, pero si cambias el separador en <code>Documento.ToString()</code> se actualiza en todas las subclases a la vez.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">En <code>Libro</code> solo quedará asignar <code>this.paginas = paginas;</code> dentro del cuerpo del constructor.</li>
+                <li class="mb-1">Para el constructor sin ubicación de <code>Libro(autor, titulo, paginas)</code>, puedes llamar a <code>: base(autor, titulo)</code>.</li>
+                <li>En <code>ToString()</code> devuelve <code>base.ToString() + " - " + ...</code> (o usa interpolación <code>$"{base.ToString()} - ..."</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: PASO 11 (6.19.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.2 · Búsqueda polimórfica Contiene()">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Paso 11 · Ejercicio 6.19.2</span>
+        <span class="small text-body-secondary font-monospace">13 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 11: búsqueda polimórfica con <code>Contiene(string texto)</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.2)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Añade en <code>Documento</code> el método <code>public virtual bool Contiene(string texto)</code> que devuelva <code>true</code> si <code>texto</code> aparece en el título o en el autor.</li>
+                  <li class="mb-1">Sobrescríbelo con <code>override</code> en <code>Articulo</code>, apoyándote en <code>base.Contiene(texto)</code>, para comprobar también el campo <code>procedencia</code>.</li>
+                  <li>Añade una opción <strong>Buscar</strong> al menú de <code>Main</code> que recorra el array y muestre las fichas coincidentes.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> buscar una palabra que solo esté en la procedencia encuentra el artículo sin que <code>Main</code> sepa de qué subclase es.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Para buscar sin distinguir mayúsculas/minúsculas usa <code>titulo.Contains(texto, StringComparison.OrdinalIgnoreCase)</code> (o compara con <code>.ToLower()</code>).</li>
+                <li class="mb-1">En <code>Articulo.Contiene(texto)</code> te basta con combinar <code>base.Contiene(texto) || ...</code>.</li>
+                <li>Si no hay ninguna coincidencia, muestra un aviso amigable al usuario (p. ej. <em>«No se encontraron resultados»</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: PASO 12 (6.19.3) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.3 · Modificar, borrar y ordenar">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Paso 12 · Ejercicio 6.19.3</span>
+        <span class="small text-body-secondary font-monospace">14 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 12: ampliar el menú (modificar, borrar y ordenar)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.3)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Añade al gestor nuevas operaciones útiles sobre los documentos almacenados: <strong>modificar</strong> una ficha, <strong>borrarla</strong> y <strong>ordenar</strong> el catálogo.</li>
+                  <li>Para ordenar automáticamente con <code>Array.Sort</code>, haz que <code>Documento</code> implemente la interfaz <code>IComparable&lt;Documento&gt;</code> (p. ej. ordenando por título o por autor).</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> tras añadir fichas desordenadas, borrar una y ordenar, el listado queda alfabético y sin huecos nulos.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><strong>Ordenar solo lo ocupado:</strong> usa <code>Array.Sort(docs, 0, cantidad);</code> (si ordenas los 1.000 elementos con <code>null</code>, fallará o los moverá al principio).</li>
+                <li class="mb-1">En <code>CompareTo(Documento otro)</code> usa <code>string.Compare(this.titulo, otro.titulo, StringComparison.OrdinalIgnoreCase)</code>.</li>
+                <li><strong>Al borrar posición <code>pos</code>:</strong> desplaza los elementos desde <code>pos</code> hasta <code>cantidad - 2</code> una casilla a la izquierda y haz <code>cantidad--</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: PASO 13 (6.19.4) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.4 · Clase ListaDeDocumentos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Paso 13 · Ejercicio 6.19.4</span>
+        <span class="small text-body-secondary font-monospace">15 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto final: encapsular la colección en <code>ListaDeDocumentos</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.4)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea la clase <code>ListaDeDocumentos</code> para ocultar a <code>Main</code> que los datos se guardan internamente en un array (bajo acoplamiento).</li>
+                  <li class="mb-1">Ofrece métodos propios: añadir un documento, consultar cuántos hay, obtener un documento por posición, borrar, ordenar y buscar.</li>
+                  <li>Reescribe <code>PruebaDeLibro</code> (<code>Main</code>) para que solo interactúe con <code>ListaDeDocumentos</code> y con la consola.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> en <code>PruebaDeLibro.cs</code> ya no aparece ningún <code>Documento[]</code> ni variable <code>cantidad</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Decisiones de diseño</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><strong>API sugerida:</strong> <code>Cantidad</code> (propiedad solo lectura), <code>Anyadir(Documento)</code>, <code>Obtener(int pos)</code>, <code>Borrar(int pos)</code>, <code>Ordenar()</code>.</li>
+                <li class="mb-1"><strong>Para buscar, elige un estilo:</strong> devolver un array con las fichas/índices encontrados, o un par <code>BuscarPrimero(texto)</code> / <code>BuscarSiguiente(texto)</code>.</li>
+                <li><strong>Regla de oro:</strong> <code>ListaDeDocumentos</code> <em>no</em> debería hacer <code>Console.ReadLine()</code> ni <code>Console.WriteLine()</code>; así podrás reutilizarla en Windows Forms o con <code>List&lt;Documento&gt;</code> en el Tema 7.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: CIERRE Y CHECKLIST -->
+    <section class="deck-slide p-4 p-md-5" data-title="Cierre · Checklist de comprobación final">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Autoevaluación final</span>
+        <span class="small text-body-secondary font-monospace">16 / 16</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Checklist: ¿qué debe cumplir tu Proyecto Libro?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Bloque</th>
+                <th>Clases implicadas</th>
+                <th>Comprueba que funciona</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Modelo y herencia</strong></td><td><code>Documento</code> &rarr; <code>Libro</code>, <code>Articulo</code></td><td>Atributos <code>protected</code>, constructores encadenados con <code>: base(...)</code> y sobrecarga con <code>"No detallada"</code></td></tr>
+              <tr><td><strong>Polimorfismo</strong></td><td><code>ToString()</code> y <code>Contiene()</code></td><td><code>override</code> apoyado en <code>base</code>; listar y buscar funcionan sin <code>if (x is ...)</code></td></tr>
+              <tr><td><strong>Ordenación</strong></td><td><code>IComparable&lt;Documento&gt;</code></td><td><code>Array.Sort(docs, 0, cantidad)</code> ordena alfabéticamente sin fallar por huecos <code>null</code></td></tr>
+              <tr><td><strong>Arquitectura limpia</strong></td><td><code>ListaDeDocumentos</code> + <code>PruebaDeLibro</code></td><td>El array y el contador quedan ocultos; <code>Main</code> solo gestiona el menú y la E/S</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Siguiente paso (Temas 7 y 10):</strong> sustituir el array interno por <code>List&lt;Documento&gt;</code> y guardar el catálogo en JSON.</span>
+          <div class="d-flex gap-2 deck-chrome">
+            <a href="./06_poo_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Teoría T6</a>
+            <a href="./06_poo_space_invaders.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">ConsoleInvaders</a>
+            <a href="./06_poo.html" class="btn btn-primary btn-sm rounded-pill px-3">Volver al Tema 6</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Taller guiado Proyecto Libro</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-book me-2" aria-hidden="true"></i>Índice — Taller guiado Proyecto Libro</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

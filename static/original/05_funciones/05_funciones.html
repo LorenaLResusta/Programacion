@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 5 — Introducción a las funciones (C#)</title>
+  <!-- site-nav-assets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- /site-nav-assets -->
+</head>
+<body data-page-id="tema-05" data-site-root="..">
+
+<div class="container">
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Introducción a la programación con C# &middot; Nacho Cabanes</div>
+    <h1>Tema 5: Introducción a las funciones</h1>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Diseño modular, parámetros, retorno, ámbito de variables, ref/out, TryParse, recursividad, argumentos de Main y lambdas</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./05_funciones_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
+  </header>
+
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
+    <h2>Índice de apartados</h2>
+    <ul>
+      <li><a href="#sec-5-1"><span class="sec-num">5.1.</span> Diseño modular de programas</a></li>
+      <li><a href="#sec-5-2"><span class="sec-num">5.2.</span> Conceptos básicos sobre funciones</a></li>
+      <li><a href="#sec-5-3"><span class="sec-num">5.3.</span> Parámetros de una función</a></li>
+      <li><a href="#sec-5-4"><span class="sec-num">5.4.</span> Valor devuelto y el tipo void</a></li>
+      <li><a href="#sec-5-5"><span class="sec-num">5.5.</span> Variables locales y globales</a></li>
+      <li><a href="#sec-5-6"><span class="sec-num">5.6.</span> Conflictos de nombres en variables</a></li>
+      <li><a href="#sec-5-7"><span class="sec-num">5.7.</span> Modificación de parámetros (valor, ref, out)</a></li>
+      <li class="toc-l3"><a href="#sec-5-7-4"><span class="sec-num">5.7.4.</span> Aplicación de out: TryParse</a></li>
+      <li><a href="#sec-5-8"><span class="sec-num">5.8.</span> El orden no importa</a></li>
+      <li><a href="#sec-5-9"><span class="sec-num">5.9.</span> Recursividad</a></li>
+      <li><a href="#sec-5-10"><span class="sec-num">5.10.</span> Parámetros y retorno de Main</a></li>
+      <li><a href="#sec-5-11"><span class="sec-num">5.11.</span> Parámetros por defecto y con nombre</a></li>
+      <li><a href="#sec-5-12"><span class="sec-num">5.12.</span> Contacto con las expresiones lambda <span class="badge-optional badge rounded-pill text-bg-warning ms-2 align-middle">Ampliación</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 5.1 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-1">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.1.</span> Diseño modular de programas: Descomposición modular</h2>
+    <p>Hasta ahora hemos pensado los pasos para resolver un problema y los hemos escrito todos seguidos dentro de <code>Main</code>. Esto funciona cuando los programas son sencillos, pero se vuelve difícil de mantener a medida que crece la complejidad.</p>
+    <p>A partir de ahora descompondremos cada problema en <strong>subproblemas más pequeños</strong> que sean más fáciles de resolver. Esto aporta varias ventajas:</p>
+    <ul>
+      <li>Cada «trozo de programa» independiente resulta más sencillo de diseñar, escribir y probar al centrarse en una tarea concreta.</li>
+      <li>El programa principal (<code>Main</code>) se vuelve mucho más legible, porque no necesita mostrar todos los detalles internos de cada operación.</li>
+      <li>Evitamos repetir código duplicado.</li>
+      <li>Facilita el trabajo en equipo (y en el siguiente tema veremos cómo llevar esta modularidad aún más lejos organizando el código en <em>clases</em>).</li>
+    </ul>
+    <p>Estos bloques de programa se denominan <em>funciones</em>, <em>procedimientos</em>, <em>subrutinas</em> o <em>métodos</em> según el lenguaje; en C y sus derivados (incluido C#), los términos más habituales son <strong>funciones</strong> y <strong>métodos</strong>.</p>
+  </section>
+
+  <!-- ==================== 5.2 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-2">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.2.</span> Conceptos básicos sobre funciones</h2>
+    <p>En C# todos los bloques ejecutables son funciones, incluido el propio <code>Main</code>. La forma básica de definir una función consiste en indicar modificadores y tipo de retorno (por ahora <code>static void</code>), su nombre, unos paréntesis y el cuerpo entre llaves:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Definición de una función</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Saludar()
+{
+    <span class="ty">Console</span>.Write(<span class="st">&quot;Bienvenido al programa &quot;</span>);
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;de ejemplo&quot;</span>);
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Espero que estés bien&quot;</span>);
+}</code></pre>
+    </div>
+    <p>Desde <code>Main</code> podemos «llamar» (invocar) a esa función por su nombre:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Llamada desde Main</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Main()
+{
+    Saludar();
+    <span class="cm">// ...</span>
+}</code></pre>
+    </div>
+    <p>Tanto <code>Main</code> como <code>Saludar</code> forman parte de la misma clase, de modo que el programa completo queda así:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_02a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_02a.cs</span>
+<span class="cm">// Función &quot;Saludar&quot;</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_02a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Saludar()
+    {
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Bienvenido al programa &quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;de ejemplo&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Espero que estés bien&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Empezamos...&quot;</span>);
+        Saludar();
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nada más por hoy...&quot;</span>);
+    }
+}</code></pre>
+    </div>
+    <p>Al introducir funciones, el flujo de ejecución ya no avanza estrictamente de arriba abajo: cada llamada «salta» a esa función, ejecuta sus instrucciones y al terminar continúa justo en la línea siguiente de la llamada. El ejemplo anterior se comporta exactamente igual que este:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_02b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_02b.cs</span>
+<span class="cm">// Comportamiento equivalente sin la función &quot;Saludar&quot;</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_02b</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Empezamos...&quot;</span>);
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Bienvenido al programa &quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;de ejemplo&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Espero que estés bien&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nada más por hoy...&quot;</span>);
+    }
+}</code></pre>
+    </div>
+    <p>En un programa más real (como una agenda o una pequeña base de datos), el cuerpo principal gana muchísima claridad:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Estructura modular de un programa principal</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code>LeerDatosDeFichero();
+<span class="cf">do</span>
+{
+    MostrarMenu();
+    opcion = PedirOpcion();
+    <span class="cf">switch</span> (opcion)
+    {
+        <span class="cf">case</span> <span class="nu">1</span>: BuscarDatos(); <span class="cf">break</span>;
+        <span class="cf">case</span> <span class="nu">2</span>: ModificarDatos(); <span class="cf">break</span>;
+        <span class="cf">case</span> <span class="nu">3</span>: AnyadirDatos(); <span class="cf">break</span>;
+        <span class="cm">// ...</span>
+    }
+} <span class="cf">while</span> (opcion != <span class="nu">0</span>);</code></pre>
+    </div>
+
+    <div id="ej-5-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.2.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función llamada <code>BorrarPantalla</code> que borre la pantalla dibujando 25 líneas en blanco. Crea también un <code>Main</code> que permita probarla.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.2.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función llamada <code>DibujarCuadrado3x3</code> que dibuje un cuadrado formado por 3 filas con 3 asteriscos cada una. Incluye un <code>Main</code> para probarla.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.2.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Descompón en funciones la base de datos de ficheros (ejemplo 04_06a) de modo que <code>Main</code> sea breve y legible. <em>(Pista: las variables compartidas entre varias funciones deben declararse fuera de todas ellas precedidas por <code>static</code>.)</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.3 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-3">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.3.</span> Parámetros de una función</h2>
+    <p>Con frecuencia necesitamos pasar datos de entrada a una función para que trabaje con ellos. Esos datos son los <strong>parámetros</strong> y se declaran entre paréntesis indicando su tipo y su nombre, separados por comas:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Función con un parámetro</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> EscribirNumeroReal(<span class="kw">float</span> n)
+{
+    <span class="ty">Console</span>.WriteLine(n.ToString(<span class="st">&quot;#.###&quot;</span>));
+}</code></pre>
+    </div>
+    <p>Para invocarla pasaríamos un valor de tipo <code>float</code>, por ejemplo <code>EscribirNumeroReal(2.3f);</code> (el sufijo <code>f</code> indica que el literal es <code>float</code> y no <code>double</code>). El programa completo sería:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_03a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_03a.cs</span>
+<span class="cm">// Función &quot;EscribirNumeroReal&quot;</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_03a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> EscribirNumeroReal(<span class="kw">float</span> n)
+    {
+        <span class="ty">Console</span>.WriteLine(n.ToString(<span class="st">&quot;#.###&quot;</span>));
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">float</span> x = <span class="nu">5.1f</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;El primer número real es: &quot;</span>);
+        EscribirNumeroReal(x);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot; y otro distinto es: &quot;</span>);
+        EscribirNumeroReal(<span class="nu">2.3f</span>);
+    }
+}</code></pre>
+    </div>
+    <p>Si la función recibe varios parámetros, se indica el tipo y el nombre de cada uno (incluso si todos son del mismo tipo), separados por comas:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_03b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_03b.cs</span>
+<span class="cm">// Función &quot;EscribirSuma&quot; con dos parámetros</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_03b</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> EscribirSuma(<span class="kw">int</span> a, <span class="kw">int</span> b)
+    {
+        <span class="ty">Console</span>.Write(a + b);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.Write(<span class="st">&quot;La suma de 4 y 7 es: &quot;</span>);
+        EscribirSuma(<span class="nu">4</span>, <span class="nu">7</span>);
+    }
+}</code></pre>
+    </div>
+    <p>Conviene seguir dos convenios habituales en C#:</p>
+    <ul>
+      <li>Como las funciones representan acciones, su nombre suele comenzar por un <strong>verbo</strong> (<code>Saludar</code>, <code>EscribirSuma</code>, <code>MostrarMenu</code>).</li>
+      <li>Por convenio en C# (<em>PascalCase</em>), los nombres de funciones comienzan por <strong>mayúscula</strong> (a diferencia de Java o JavaScript, donde suelen empezar en minúscula).</li>
+    </ul>
+
+    <div id="ej-5-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.3.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>DibujarCuadrado</code> que dibuje en pantalla un cuadrado de asteriscos del ancho (y alto) que se indique como parámetro. Completa el programa con un <code>Main</code> que permita probarla.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.3.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>DibujarRectangulo</code> que dibuje en pantalla un rectángulo del ancho y alto que se indiquen como parámetros, en ese orden. Incluye un <code>Main</code> para probarla.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.3.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>DibujarRectanguloHueco</code> que dibuje un rectángulo hueco del ancho y alto indicados, formado por la letra recibida como tercer parámetro. Completa el programa con un <code>Main</code> que pida esos datos al usuario.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.3.4)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>EscribirRepetido</code> que reciba un carácter y un número, y escriba ese carácter tantas veces como indique el número (en la misma línea).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.3.5)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión de <code>DibujarRectangulo</code> que se apoye en la función <code>EscribirRepetido</code> del ejercicio anterior.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.4 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.4.</span> Valor devuelto por una función. El valor <code>void</code></h2>
+    <p>Hasta ahora nuestras funciones solo imprimían texto y no devolvían ningún resultado, por lo que llevaban <code>void</code>. Sin embargo, es muy habitual que una función realice un cálculo y devuelva el resultado con <code>return</code> para reutilizarlo en cualquier parte del programa:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Función que devuelve un entero</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">int</span> Cuadrado(<span class="kw">int</span> n)
+{
+    <span class="cf">return</span> n * n;
+}</code></pre>
+    </div>
+    <p>Aquí la función no es <code>void</code>, sino <code>int</code>, y su resultado puede guardarse en una variable (<code>resultado = Cuadrado(5);</code>) o pasarse directamente a otra función. En funciones matemáticas no es necesario que el nombre sea un verbo si expresa claramente qué calcula:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_04a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_04a.cs</span>
+<span class="cm">// Función &quot;Cuadrado&quot;</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_04a</span>
+{
+    <span class="kw">static</span> <span class="kw">int</span> Cuadrado(<span class="kw">int</span> n)
+    {
+        <span class="cf">return</span> n * n;
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span> numero = <span class="nu">5</span>;
+        <span class="kw">int</span> resultado = Cuadrado(numero);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;El cuadrado del número {0} es {1}&quot;</span>,
+            numero, resultado);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot; y el de 3 es {0}&quot;</span>, Cuadrado(<span class="nu">3</span>));
+    }
+}</code></pre>
+    </div>
+    <p>Una función puede devolver cualquier tipo de datos (<code>float</code>, <code>double</code>, <code>bool</code>, <code>string</code>, arrays, objetos...). Por ejemplo, para obtener el mayor de dos reales:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Función con varios return</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">float</span> Mayor(<span class="kw">float</span> n1, <span class="kw">float</span> n2)
+{
+    <span class="cf">if</span> (n1 &gt; n2)
+        <span class="cf">return</span> n1;
+    <span class="cf">else</span>
+        <span class="cf">return</span> n2;
+}</code></pre>
+    </div>
+    <p>Aunque es válido tener varios <code>return</code>, en funciones más extensas suele resultar más claro mantener un único punto de salida:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Alternativa con un único return</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">float</span> Mayor(<span class="kw">float</span> n1, <span class="kw">float</span> n2)
+{
+    <span class="kw">float</span> mayor = n1;
+    <span class="cf">if</span> (n2 &gt; n1)
+        mayor = n2;
+    <span class="cf">return</span> mayor;
+}</code></pre>
+    </div>
+    <p>En cuanto se ejecuta un <code>return</code>, se abandona la función inmediatamente. Cualquier instrucción escrita después del <code>return</code> en el mismo camino provocará un aviso de <em>código inalcanzable</em>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Código inalcanzable tras return</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">string</span> Inalcanzable()
+{
+    <span class="cf">return</span> <span class="st">&quot;Aquí sí llegamos&quot;</span>;
+
+    <span class="kw">string</span> ejemplo = <span class="st">&quot;Aquí no llegamos&quot;</span>; <span class="cm">// Aviso del compilador: código inaccesible</span>
+    <span class="cf">return</span> ejemplo;
+}</code></pre>
+    </div>
+
+    <div id="ej-5-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.4.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>Cubo</code> que calcule el cubo de un número real (<code>float</code>) indicado como parámetro y devuelva otro <code>float</code>. Pruébala con <code>3.2f</code> y <code>5</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.4.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>Menor</code> que calcule y devuelva el menor de dos números enteros recibidos como parámetros.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.4.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función llamada <code>Signo</code> que reciba un número real y devuelva un entero: <code>-1</code> si es negativo, <code>1</code> si es positivo o <code>0</code> si es cero.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.4.4)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>Inicial</code> que devuelva la primera letra de una cadena de texto. Pruébala con <code>"Hola"</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.4.5)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>UltimaLetra</code> que devuelva la última letra de una cadena de texto. Pruébala con <code>"Hola"</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.4.6)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>MostrarPerimSuperfCuadrado</code> que reciba un número entero y calcule y muestre en pantalla el perímetro y la superficie de un cuadrado con ese lado, sin devolver ningún valor (<code>void</code>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.5 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-5">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.5.</span> Variables locales y variables globales</h2>
+    <p>Según dónde declaremos una variable, su visibilidad (<strong>ámbito</strong>) cambia:</p>
+    <ul>
+      <li><strong>Variables locales:</strong> se declaran dentro de una función (o bloque) y solo existen dentro de ella.</li>
+      <li><strong>Variables globales (campos estáticos):</strong> se declaran al nivel de la clase, fuera de todas las funciones (precedidas de <code>static</code>), y son accesibles desde cualquier función de esa clase.</li>
+    </ul>
+    <p>Como norma general, debemos procurar que la mayor parte de nuestras variables sean <strong>locales</strong> y comunicar datos entre funciones mediante parámetros y valores de retorno. Así evitamos que un cambio accidental en una función rompa otra parte del programa. Veamos un ejemplo con variables únicamente locales que calcula la potencia de un entero (por ejemplo, <code>3<sup>5</sup> = 3 &middot; 3 &middot; 3 &middot; 3 &middot; 3</code>):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_05a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_05a.cs</span>
+<span class="cm">// Ejemplo de función con variables locales</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_05a</span>
+{
+    <span class="kw">static</span> <span class="kw">int</span> Potencia(<span class="kw">int</span> nBase, <span class="kw">int</span> nExponente)
+    {
+        <span class="kw">int</span> temporal = <span class="nu">1</span>; <span class="cm">// Valor inicial que voy incrementando</span>
+
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= nExponente; i++) <span class="cm">// Multiplico &quot;n&quot; veces</span>
+            temporal *= nBase;
+
+        <span class="cf">return</span> temporal; <span class="cm">// Al final obtengo el resultado</span>
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduzca la base: &quot;</span>);
+        <span class="kw">int</span> num1 = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduzca el exponente: &quot;</span>);
+        <span class="kw">int</span> num2 = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;{0} elevado a {1} vale {2}&quot;</span>,
+            num1, num2, Potencia(num1, num2));
+    }
+}</code></pre>
+    </div>
+    <p>En este ejemplo, <code>temporal</code> e <code>i</code> son locales a <code>Potencia</code> (no existen en <code>Main</code>), mientras que <code>num1</code> y <code>num2</code> son locales a <code>Main</code> (no existen en <code>Potencia</code>). Observa que el parámetro se llama <code>nBase</code> porque <code>base</code> es una palabra reservada de C#.</p>
+
+    <div id="ej-5-5-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>PedirEntero</code> que reciba el mensaje a mostrar, el valor mínimo aceptable y el valor máximo aceptable. Deberá pedir el valor al usuario tantas veces como sea necesario hasta obtener uno válido y devolverlo. Pruébala pidiendo un año entre 1800 y 2100.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>EscribirTablaMultiplicar</code> que reciba un número entero y escriba su tabla de multiplicar desde <code>n x 0</code> hasta <code>n x 10</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>EsPrimo</code> que reciba un número entero y devuelva <code>true</code> si es primo o <code>false</code> en caso contrario.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.4)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>ContarLetra</code> que reciba una cadena y una letra, y devuelva cuántas veces aparece esa letra en la cadena (por ejemplo, en <code>"Barcelona"</code> la letra <code>'a'</code> aparece 2 veces).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.5)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>SumarCifras</code> que reciba un número entero cualquiera y devuelva la suma de sus dígitos (por ejemplo, para <code>123</code> devolverá <code>6</code>).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.6)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>DibujarTriangulo</code> que reciba un carácter y una anchura inicial, y dibuje un triángulo decreciente con ese carácter. Por ejemplo, para <code>'*'</code> y <code>4</code>:
+          <pre class="sample-output rounded-3 p-3 my-3">****
+***
+**
+*</pre>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold">Descomposición de un programa completo: con y sin variables globales</h3>
+    <p>Si adaptamos la base de datos de ficheros (<code>Ejemplo_04_06a</code>) usando variables compartidas a nivel de clase, queda así:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_05b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_05b.cs</span>
+<span class="cm">// Versión del Ejemplo_04_06a.cs descompuesta en funciones (con variables globales)</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_05b</span>
+{
+    <span class="kw">struct</span> <span class="ty">tipoFicha</span>
+    {
+        <span class="kw">public</span> <span class="kw">string</span> nombreFich; <span class="cm">// Nombre del fichero</span>
+        <span class="kw">public</span> <span class="kw">long</span> tamanyo;      <span class="cm">// Tamaño en KB</span>
+    }
+
+    <span class="cm">// Variables &quot;globales&quot; (compartidas por los métodos de la clase)</span>
+    <span class="kw">static</span> <span class="ty">tipoFicha</span>[] fichas;
+    <span class="kw">static</span> <span class="kw">int</span> numeroFichas;
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarMenu()
+    {
+        <span class="ty">Console</span>.WriteLine();
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Escoja una opción:&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;1.- Añadir datos de un nuevo fichero&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;2.- Mostrar los nombres de todos los ficheros&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;3.- Mostrar ficheros por encima de un cierto tamaño&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;4.- Ver datos de un fichero&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;5.- Salir&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">int</span> PedirOpcion()
+    {
+        <span class="cf">return</span> <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Anyadir()
+    {
+        <span class="cf">if</span> (numeroFichas &lt; <span class="nu">1000</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduce el nombre del fichero: &quot;</span>);
+            fichas[numeroFichas].nombreFich = <span class="ty">Console</span>.ReadLine();
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduce el tamaño en KB: &quot;</span>);
+            fichas[numeroFichas].tamanyo = <span class="ty">Convert</span>.ToInt64(<span class="ty">Console</span>.ReadLine());
+            numeroFichas++;
+        }
+        <span class="cf">else</span>
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Máximo de fichas alcanzado (1000)!&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarTodos()
+    {
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; numeroFichas; i++)
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre: {0}; Tamaño: {1} KB&quot;</span>,
+                fichas[i].nombreFich, fichas[i].tamanyo);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarPorTamanyo()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¿A partir de qué tamaño quieres ver?&quot;</span>);
+        <span class="kw">long</span> tamanyoBuscar = <span class="ty">Convert</span>.ToInt64(<span class="ty">Console</span>.ReadLine());
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; numeroFichas; i++)
+            <span class="cf">if</span> (fichas[i].tamanyo &gt;= tamanyoBuscar)
+                <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre: {0}; Tamaño: {1} KB&quot;</span>,
+                    fichas[i].nombreFich, fichas[i].tamanyo);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarUnDato()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¿De qué fichero quieres ver todos los datos?&quot;</span>);
+        <span class="kw">string</span> textoBuscar = <span class="ty">Console</span>.ReadLine();
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; numeroFichas; i++)
+            <span class="cf">if</span> (fichas[i].nombreFich == textoBuscar)
+                <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre: {0}; Tamaño: {1} KB&quot;</span>,
+                    fichas[i].nombreFich, fichas[i].tamanyo);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> AvisarFin()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Fin del programa&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> AvisarError()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Opción desconocida!&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span> opcion;
+        fichas = <span class="kw">new</span> <span class="ty">tipoFicha</span>[<span class="nu">1000</span>];
+        numeroFichas = <span class="nu">0</span>;
+
+        <span class="cf">do</span>
+        {
+            MostrarMenu();
+            opcion = PedirOpcion();
+            <span class="cf">switch</span> (opcion)
+            {
+                <span class="cf">case</span> <span class="nu">1</span>: Anyadir(); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">2</span>: MostrarTodos(); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">3</span>: MostrarPorTamanyo(); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">4</span>: MostrarUnDato(); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">5</span>: AvisarFin(); <span class="cf">break</span>;
+                <span class="kw">default</span>: AvisarError(); <span class="cf">break</span>;
+            }
+        } <span class="cf">while</span> (opcion != <span class="nu">5</span>);
+    }
+}</code></pre>
+    </div>
+    <p><em>Nota sobre visibilidad:</em> si declaramos nuestras funciones como <code>public</code> y reciben o devuelven un tipo propio (como <code>struct tipoFicha</code>), deberemos marcar también el <code>struct</code> como <code>public</code> para evitar un error de compilación por incoherencia de accesibilidad.</p>
+    <p>Aun así, es mejor práctica evitar las variables globales y pasar los datos como parámetros, devolviendo los valores actualizados cuando sea necesario:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_05c.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_05c.cs</span>
+<span class="cm">// Versión del Ejemplo_05_05b.cs sin variables globales</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_05c</span>
+{
+    <span class="kw">struct</span> <span class="ty">tipoFicha</span>
+    {
+        <span class="kw">public</span> <span class="kw">string</span> nombreFich;
+        <span class="kw">public</span> <span class="kw">long</span> tamanyo;
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarMenu()
+    {
+        <span class="ty">Console</span>.WriteLine();
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Escoja una opción:&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;1.- Añadir datos de un nuevo fichero&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;2.- Mostrar los nombres de todos los ficheros&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;3.- Mostrar ficheros por encima de un cierto tamaño&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;4.- Ver datos de un fichero&quot;</span>);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;5.- Salir&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">int</span> PedirOpcion()
+    {
+        <span class="cf">return</span> <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+    }
+
+    <span class="kw">static</span> <span class="kw">int</span> Anyadir(<span class="ty">tipoFicha</span>[] fichas, <span class="kw">int</span> numeroFichas)
+    {
+        <span class="cf">if</span> (numeroFichas &lt; <span class="nu">1000</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduce el nombre del fichero: &quot;</span>);
+            fichas[numeroFichas].nombreFich = <span class="ty">Console</span>.ReadLine();
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduce el tamaño en KB: &quot;</span>);
+            fichas[numeroFichas].tamanyo = <span class="ty">Convert</span>.ToInt64(<span class="ty">Console</span>.ReadLine());
+            numeroFichas++;
+        }
+        <span class="cf">else</span>
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Máximo de fichas alcanzado (1000)!&quot;</span>);
+
+        <span class="cf">return</span> numeroFichas;
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarTodos(<span class="ty">tipoFicha</span>[] fichas, <span class="kw">int</span> numeroFichas)
+    {
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; numeroFichas; i++)
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre: {0}; Tamaño: {1} KB&quot;</span>,
+                fichas[i].nombreFich, fichas[i].tamanyo);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarPorTamanyo(<span class="ty">tipoFicha</span>[] fichas, <span class="kw">int</span> numeroFichas)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¿A partir de qué tamaño quieres ver?&quot;</span>);
+        <span class="kw">long</span> tamanyoBuscar = <span class="ty">Convert</span>.ToInt64(<span class="ty">Console</span>.ReadLine());
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; numeroFichas; i++)
+            <span class="cf">if</span> (fichas[i].tamanyo &gt;= tamanyoBuscar)
+                <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre: {0}; Tamaño: {1} KB&quot;</span>,
+                    fichas[i].nombreFich, fichas[i].tamanyo);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> MostrarUnDato(<span class="ty">tipoFicha</span>[] fichas, <span class="kw">int</span> numeroFichas)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¿De qué fichero quieres ver todos los datos?&quot;</span>);
+        <span class="kw">string</span> textoBuscar = <span class="ty">Console</span>.ReadLine();
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; numeroFichas; i++)
+            <span class="cf">if</span> (fichas[i].nombreFich == textoBuscar)
+                <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Nombre: {0}; Tamaño: {1} KB&quot;</span>,
+                    fichas[i].nombreFich, fichas[i].tamanyo);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> AvisarFin()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Fin del programa&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> AvisarError()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Opción desconocida!&quot;</span>);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">tipoFicha</span>[] fichas = <span class="kw">new</span> <span class="ty">tipoFicha</span>[<span class="nu">1000</span>];
+        <span class="kw">int</span> numeroFichas = <span class="nu">0</span>;
+        <span class="kw">int</span> opcion;
+
+        <span class="cf">do</span>
+        {
+            MostrarMenu();
+            opcion = PedirOpcion();
+            <span class="cf">switch</span> (opcion)
+            {
+                <span class="cf">case</span> <span class="nu">1</span>:
+                    numeroFichas = Anyadir(fichas, numeroFichas);
+                    <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">2</span>: MostrarTodos(fichas, numeroFichas); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">3</span>: MostrarPorTamanyo(fichas, numeroFichas); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">4</span>: MostrarUnDato(fichas, numeroFichas); <span class="cf">break</span>;
+                <span class="cf">case</span> <span class="nu">5</span>: AvisarFin(); <span class="cf">break</span>;
+                <span class="kw">default</span>: AvisarError(); <span class="cf">break</span>;
+            }
+        } <span class="cf">while</span> (opcion != <span class="nu">5</span>);
+    }
+}</code></pre>
+    </div>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>¿Por qué los cambios en <code>fichas</code> se mantienen sin usar <code>ref</code>?</strong> En C#, un <code>int</code> (como <code>numeroFichas</code>) es un <em>tipo por valor</em>: si lo modificamos dentro de <code>Anyadir</code>, el cambio no afecta al de <code>Main</code> (por eso debemos devolverlo con <code>return</code>). Un <strong>array</strong> (<code>tipoFicha[]</code>), en cambio, es un <em>tipo por referencia</em>: al pasarlo como parámetro, ambos apuntan al mismo array en memoria, así que modificar <code>fichas[i]</code> dentro de <code>Anyadir</code> sí modifica el array de <code>Main</code>.</p>
+    </div>
+
+    <div id="ej-5-5-7" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.5.7)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión del ejercicio 4.6.3 (datos de 50 personas) desglosando cada funcionalidad en su propia función independiente de <code>Main</code>: <code>PedirDatos</code>, <code>MostrarTodos</code>, <code>MostrarPorEdad</code> y <code>MostrarPorInicial</code>.</div>
+      </div>
+    </div>
+
+    <p>Un concepto muy relacionado es la <strong>transparencia referencial</strong>: es deseable que una función devuelva siempre el mismo resultado cuando se la llama con los mismos argumentos, sin depender de variables globales ni de estados externos ocultos.</p>
+  </section>
+
+  <!-- ==================== 5.6 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-6">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.6.</span> Los conflictos de nombres en las variables</h2>
+    <p>¿Qué sucede si dos variables locales en funciones distintas tienen el mismo nombre? Veámoslo con un ejemplo:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_06a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_06a.cs</span>
+<span class="cm">// Dos variables locales con el mismo nombre</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_06a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> CambiaN()
+    {
+        <span class="kw">int</span> n = <span class="nu">7</span>;
+        n++;
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span> n = <span class="nu">5</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;n vale {0}&quot;</span>, n);
+        CambiaN();
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ahora n vale {0}&quot;</span>, n);
+    }
+}</code></pre>
+    </div>
+    <div class="sample-output rounded-3 p-3 my-3">n vale 5
+Ahora n vale 5</div>
+    <p>No existe conflicto: cada función tiene su propio <strong>ámbito</strong>, de modo que la variable <code>n</code> de <code>CambiaN</code> es completamente independiente de la variable <code>n</code> de <code>Main</code>.</p>
+    <p>En cambio, si <code>n</code> se declara como variable global (estática de la clase), ambas funciones acceden a la misma variable y el cambio sí se propaga (mostrará <code>7</code> y luego <code>8</code>):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_06b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_06b.cs</span>
+<span class="cm">// Una variable global</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_06b</span>
+{
+    <span class="kw">static</span> <span class="kw">int</span> n = <span class="nu">7</span>;
+
+    <span class="kw">static</span> <span class="kw">void</span> CambiaN()
+    {
+        n++;
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;n vale {0}&quot;</span>, n);
+        CambiaN();
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ahora n vale {0}&quot;</span>, n);
+    }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== 5.7 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-7">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.7.</span> Modificación de parámetros</h2>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-5-7-1">5.7.1. Paso de parámetros por valor</h3>
+    <p>Por defecto, los parámetros en C# se pasan <strong>por valor</strong>: la función recibe una copia del dato original. Si modificamos el parámetro dentro de la función, el cambio se pierde al regresar a <code>Main</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_07_01a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_07_01a.cs</span>
+<span class="cm">// Modificar una variable recibida por valor (no persiste fuera)</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_07_01a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Duplicar(<span class="kw">int</span> x)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  El valor recibido vale {0}&quot;</span>, x);
+        x = x * <span class="nu">2</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  y ahora vale {0}&quot;</span>, x);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span> n = <span class="nu">5</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;n vale {0}&quot;</span>, n);
+        Duplicar(n);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ahora n vale {0}&quot;</span>, n);
+    }
+}</code></pre>
+    </div>
+    <div class="sample-output rounded-3 p-3 my-3">n vale 5
+  El valor recibido vale 5
+  y ahora vale 10
+Ahora n vale 5</div>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p class="mb-0"><strong>Recuerda el caso de los arrays (apartado 5.5):</strong> al pasar un array por valor se copia su <em>referencia</em>, por lo que modificar sus elementos internos (<code>datos[i] = ...</code>) sí persiste fuera de la función. Sin embargo, reasignar el parámetro a un array nuevo (<code>datos = new int[...]</code>) <strong>no</strong> afecta al original salvo que se pase con <code>ref</code>.</p>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-5-7-2">5.7.2. Paso de parámetros por referencia (<code>ref</code>)</h3>
+    <p>Si deseamos que los cambios sobre el parámetro persistan fuera de la función, lo pasamos <strong>por referencia</strong> añadiendo la palabra clave <code>ref</code> tanto en la declaración de la función como en la llamada:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_07_02a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_07_02a.cs</span>
+<span class="cm">// Modificar una variable recibida por referencia (ref)</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_07_02a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Duplicar(<span class="kw">ref</span> <span class="kw">int</span> x)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  El valor recibido vale {0}&quot;</span>, x);
+        x = x * <span class="nu">2</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  y ahora vale {0}&quot;</span>, x);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span> n = <span class="nu">5</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;n vale {0}&quot;</span>, n);
+        Duplicar(<span class="kw">ref</span> n);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ahora n vale {0}&quot;</span>, n);
+    }
+}</code></pre>
+    </div>
+    <div class="sample-output rounded-3 p-3 my-3">n vale 5
+  El valor recibido vale 5
+  y ahora vale 10
+Ahora n vale 10</div>
+    <p>Esto permite además devolver <strong>más de un resultado</strong> desde una función (ya que <code>return</code> solo devuelve un valor), como en una función de intercambio:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Cabecera de una función de intercambio</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">static</span> <span class="kw">void</span> Intercambiar(<span class="kw">ref</span> <span class="kw">int</span> x, <span class="kw">ref</span> <span class="kw">int</span> y)</code></pre>
+    </div>
+
+    <div id="ej-5-7-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos — Parámetros por referencia</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.7.2.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>Intercambiar</code> que intercambie el valor de dos enteros pasados como parámetros <code>ref</code>. Incluye un <code>Main</code> para probarla.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.7.2.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>Iniciales</code> que reciba una cadena como <code>"Nacho Cabanes"</code> y devuelva las letras <code>'N'</code> y <code>'C'</code> (primera letra y letra situada tras el primer espacio) usando parámetros <code>ref</code>. Pruébala desde <code>Main</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.7.2.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>MaxMinArray</code> que reciba un array de <code>double</code> y devuelva el mayor y el menor valor del array mediante parámetros <code>ref</code>.</div>
+      </div>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-5-7-3">5.7.3. Parámetros de salida (<code>out</code>)</h3>
+    <p>Con <code>ref</code>, las variables pasadas deben estar inicializadas antes de la llamada. Cuando un parámetro solo se utiliza para <strong>devolver un valor</strong> (no para leer un valor previo), C# ofrece los <strong>parámetros de salida (<code>out</code>)</strong>: no exigen inicialización previa, pero la función está obligada a asignarles un valor antes de terminar:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_07_03a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_07_03a.cs</span>
+<span class="cm">// Parámetros de salida (out)</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_07_03a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> ObtenerDosPrimerasLetras(<span class="kw">string</span> cadena,
+        <span class="kw">out</span> <span class="kw">char</span> l1, <span class="kw">out</span> <span class="kw">char</span> l2)
+    {
+        l1 = cadena[<span class="nu">0</span>];
+        l2 = cadena[<span class="nu">1</span>];
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">char</span> letra1, letra2;
+        ObtenerDosPrimerasLetras(<span class="st">&quot;Nacho&quot;</span>, <span class="kw">out</span> letra1, <span class="kw">out</span> letra2);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Las dos primeras letras son {0} y {1}&quot;</span>,
+            letra1, letra2);
+    }
+}</code></pre>
+    </div>
+    <p>En C# moderno (<strong>C# 7+</strong>) es aún más cómodo declarar las variables <code>out</code> directamente en la propia llamada (si usas Geany con un compilador clásico de C# 5, utiliza la forma anterior de <code>Ejemplo_05_07_03a.cs</code> declarando antes las variables):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_07_03b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_07_03b.cs</span>
+<span class="cm">// Parámetros &quot;out&quot; declarados directamente en la llamada</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_07_03b</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> ObtenerDosPrimerasLetras(<span class="kw">string</span> cadena,
+        <span class="kw">out</span> <span class="kw">char</span> l1, <span class="kw">out</span> <span class="kw">char</span> l2)
+    {
+        l1 = cadena[<span class="nu">0</span>];
+        l2 = cadena[<span class="nu">1</span>];
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        ObtenerDosPrimerasLetras(<span class="st">&quot;Nacho&quot;</span>, <span class="kw">out</span> <span class="kw">char</span> letra1, <span class="kw">out</span> <span class="kw">char</span> letra2);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Las dos primeras letras son {0} y {1}&quot;</span>,
+            letra1, letra2);
+    }
+}</code></pre>
+    </div>
+
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Modo</th>
+            <th>¿Requiere valor inicial antes de llamar?</th>
+            <th>¿Los cambios persisten fuera?</th>
+            <th>¿Debe asignarse dentro de la función?</th>
+            <th>Uso típico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Por valor</strong> (por defecto)</td>
+            <td>Sí</td>
+            <td>No (salvo elementos internos de objetos/arrays)</td>
+            <td>No</td>
+            <td>Datos de entrada</td>
+          </tr>
+          <tr>
+            <td><strong><code>ref</code></strong></td>
+            <td>Sí</td>
+            <td>Sí</td>
+            <td>Opcional</td>
+            <td>Leer y modificar una variable existente</td>
+          </tr>
+          <tr>
+            <td><strong><code>out</code></strong></td>
+            <td>No (se puede declarar en la llamada)</td>
+            <td>Sí</td>
+            <td><strong>Sí, obligatorio</strong></td>
+            <td>Devolver resultados adicionales (p. ej., <code>TryParse</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><em>Buena práctica:</em> si una función necesita devolver varios resultados, suele ser <code>void</code> con parámetros <code>out</code>/<code>ref</code> (o devolver un <code>bool</code> indicando si la operación tuvo éxito junto a parámetros <code>out</code>, exactamente como hace <code>TryParse</code>).</p>
+
+    <div id="ej-5-7-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos — Parámetros de salida (<code>out</code>)</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.7.3.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>Iniciales</code>, similar a la del ejercicio 5.7.2.2, que devuelva la primera letra y la letra tras el primer espacio utilizando parámetros <code>out</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.7.3.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>MaxMinArray</code>, similar a la del ejercicio 5.7.2.3, que devuelva el máximo y el mínimo de un array de <code>double</code> utilizando parámetros <code>out</code>.</div>
+      </div>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-5-7-4">5.7.4. Una aplicación de los parámetros de salida: <code>TryParse</code></h3>
+    <p>La biblioteca estándar de C# usa parámetros <code>out</code> en métodos muy prácticos como <code>int.TryParse</code> (o <code>double.TryParse</code>), que intentan convertir una cadena a número devolviendo <code>true</code> si tuvieron éxito y <code>false</code> si el formato es inválido, evitando tener que usar un bloque <code>try-catch</code> para validaciones rutinarias:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_07_04a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_07_04a.cs</span>
+<span class="cm">// Comparación entre try-catch e int.TryParse</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">ParseNums</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="cm">// Planteamiento con try-catch</span>
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduce un entero: &quot;</span>);
+        <span class="cf">try</span>
+        {
+            <span class="kw">int</span> a = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Su valor es {0}&quot;</span>, a);
+        }
+        <span class="cf">catch</span> (<span class="ty">Exception</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;No es un número válido&quot;</span>);
+        }
+
+        <span class="cm">// Alternativa más limpia con TryParse (declarando &quot;b&quot; en la llamada)</span>
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduce otro entero: &quot;</span>);
+        <span class="cf">if</span> (<span class="kw">int</span>.TryParse(<span class="ty">Console</span>.ReadLine(), <span class="kw">out</span> <span class="kw">int</span> b))
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Su valor es {0}&quot;</span>, b);
+        <span class="cf">else</span>
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;No es un número válido&quot;</span>);
+    }
+}</code></pre>
+    </div>
+    <p>El formato con <code>TryParse</code> es más compacto, más rápido y encaja de forma muy natural dentro de bucles <code>while</code> o <code>do-while</code> para validar entradas de usuario.</p>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p class="mb-0"><strong>Compatibilidad con Geany (1ª Evaluación):</strong> declarar <code>out int b</code> dentro de la llamada requiere <strong>C# 7+</strong>. Si compilas con <code>csc.exe</code> clásico (C# 5), declara la variable en la línea anterior (<code>int b;</code>) y llama con <code>if (int.TryParse(Console.ReadLine(), out b))</code>.</p>
+    </div>
+
+    <div id="ej-5-7-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.7.4.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida tu edad tantas veces como sea necesario hasta que introduzcas un valor numérico aceptable, usando <code>int.TryParse</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.8 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-8">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.8.</span> El orden no importa</h2>
+    <p>En algunos lenguajes (como C o Pascal), una función debe declararse antes de la primera línea que la invoca. En C# el orden dentro de la clase no importa: podemos escribir <code>Main</code> primero y las funciones auxiliares después (como en esta variante del ejemplo <code>05_07_02a</code>):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_08a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_08a.cs</span>
+<span class="cm">// Función declarada después de Main</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_08a</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span> n = <span class="nu">5</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;n vale {0}&quot;</span>, n);
+        Duplicar(<span class="kw">ref</span> n);
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ahora n vale {0}&quot;</span>, n);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Duplicar(<span class="kw">ref</span> <span class="kw">int</span> x)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  El valor recibido vale {0}&quot;</span>, x);
+        x = x * <span class="nu">2</span>;
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;  y ahora vale {0}&quot;</span>, x);
+    }
+}</code></pre>
+    </div>
+
+    <div id="ej-5-8-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.8.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión del ejercicio 5.7.2.1 en la que la función <code>Intercambiar</code> esté declarada después de <code>Main</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.9 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-9">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.9.</span> Recursividad</h2>
+    <p>La <strong>recursividad</strong> consiste en resolver un problema reduciéndolo a casos más simples del mismo problema. Una función recursiva se llama a sí misma acercándose paso a paso a un <strong>caso base</strong> trivial que detiene las llamadas.</p>
+    <p>El ejemplo clásico en matemáticas es el <strong>factorial</strong> de un número natural:</p>
+    <div class="formula-box bg-body-tertiary border-start border-4 border-primary rounded-3 p-3 my-3">0! = 1 &nbsp;&nbsp;|&nbsp;&nbsp; 1! = 1 &nbsp;&nbsp;|&nbsp;&nbsp; n! = n &middot; (n &minus; 1)! &nbsp;&nbsp;(por ejemplo, 4! = 4 &middot; 3 &middot; 2 &middot; 1 = 24)</div>
+    <p>Traducido directamente a una función recursiva en C#:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_09a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_09a.cs</span>
+<span class="cm">// Funciones recursivas: factorial</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_09a</span>
+{
+    <span class="kw">static</span> <span class="kw">long</span> Factorial(<span class="kw">int</span> n)
+    {
+        <span class="cf">if</span> (n &lt;= <span class="nu">1</span>)                 <span class="cm">// Caso base: asegura que la recursión termine (0! = 1! = 1)</span>
+            <span class="cf">return</span> <span class="nu">1</span>;
+        <span class="cf">return</span> n * Factorial(n - <span class="nu">1</span>); <span class="cm">// Llamada recursiva reduciendo el problema</span>
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduzca un número entero (0 a 20): &quot;</span>);
+        <span class="kw">int</span> num = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Su factorial es: {0}&quot;</span>, Factorial(num));
+    }
+}</code></pre>
+    </div>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>Dos precauciones clave con la recursividad:</strong></p>
+      <ul>
+        <li><strong>Caso base obligatorio:</strong> toda función recursiva debe tener una condición de salida alcanzable (<code>if (n &lt;= 1) return 1;</code>) y avanzar hacia ella en cada llamada. Si nunca se alcanza el caso base, la pila de llamadas se agota y el programa aborta con una <code>StackOverflowException</code>.</li>
+        <li><strong>Crecimiento rápido / desbordamiento:</strong> el factorial crece muy deprisa. Con <code>int</code> (32 bits) desborda a partir de <strong>13!</strong> (<code>12! = 479.001.600</code>); con <code>long</code> (64 bits, como en el ejemplo) funciona correctamente hasta <strong>20!</strong> (<code>2.432.902.008.176.640.000</code>) y desborda a partir de <strong>21!</strong>.</li>
+      </ul>
+    </div>
+
+    <p>La recursividad resulta muy natural para recorrer estructuras jerárquicas (árboles, carpetas y subcarpetas), algoritmos de «divide y vencerás» (como Quicksort) o búsqueda de jugadas en juegos por turnos.</p>
+
+    <div id="ej-5-9-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función recursiva que calcule la potencia de un entero elevado a otro entero no negativo (por ejemplo, 5<sup>3</sup> = 5 &middot; 5 &middot; 5 = 125). Piensa cuál es el caso base (5<sup>0</sup> = 1) y cómo pasar del caso <code>n &minus; 1</code> al caso <code>n</code> (por ejemplo, si sabes 5<sup>7</sup>, cómo calcular 5<sup>8</sup> a partir de él).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Como alternativa, crea la misma función de potencia de forma <em>iterativa</em> (no recursiva), usando un bucle <code>for</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que emplee recursividad para calcular el término <em>n</em> de la serie de Fibonacci (los dos primeros elementos valen 1 y cada elemento siguiente es la suma de los dos anteriores).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.4)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función recursiva <code>SumaVector(v, desde, hasta)</code> que calcule la suma de los elementos de un array de enteros entre las posiciones indicadas.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.5)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función recursiva que calcule el mayor de los elementos de un array de enteros.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.6)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función recursiva <code>Invertir(cadena)</code> que devuelva una cadena del revés (por ejemplo, de <code>"Hola"</code> devolvería <code>"aloH"</code>).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.7)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea, tanto de forma recursiva como iterativa, una función que diga si una cadena es simétrica (un palíndromo), como <code>"OSO"</code>, <code>"RADAR"</code> o <code>"DABALEARROZALAZORRAELABAD"</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.8)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función recursiva que calcule el máximo común divisor (MCD) de dos enteros positivos mediante el algoritmo de Euclides: si <code>r = m % n</code> es 0, el MCD es <code>n</code>; en caso contrario, el MCD es <code>MCD(n, r)</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.9)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea dos funciones (una iterativa y otra recursiva) que indiquen si un texto es subcadena de otro, analizando letra a letra sin usar <code>Contains</code> ni <code>IndexOf</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.10)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función recursiva que reciba una cadena y una subcadena y devuelva cuántas veces aparece la subcadena como <em>subsecuencia</em> respetando el orden de sus letras (por ejemplo, <code>"hola"</code> en <code>"Hhoola"</code> aparece 4 veces; en <code>"hobla"</code>, 1 vez; en <code>"ohla"</code>, 0 veces).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.9.11)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Implementa el algoritmo recursivo de ordenación <strong>Quicksort</strong>: elige un pivote, recoloca los menores a su izquierda y los mayores a su derecha, y ordena recursivamente ambas mitades (caso base: subarrays de tamaño 0 o 1).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.10 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-10">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.10.</span> Parámetros y valor de retorno de <code>Main</code></h2>
+    <p>Las herramientas de línea de comandos suelen recibir argumentos al invocarse (por ejemplo, <code>ls -l *.cs</code> en Linux/macOS o <code>dir *.cs</code> en Windows). En C# podemos leer esos argumentos declarando <code>Main</code> con un parámetro <code>string[] args</code>.</p>
+    <p>Además, podemos devolver un <strong>código de salida</strong> al sistema operativo (por convenio, <code>0</code> indica ejecución correcta y cualquier valor distinto de cero indica error), bien declarando <code>static int Main(string[] args)</code> y usando <code>return</code>, o bien terminando inmediatamente con <code>Environment.Exit(codigo)</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejecución con argumentos y comprobación del código de salida</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code># Pasar argumentos al ejecutable compilado (Geany / Mono en Linux/LliureX):
+mono Ejemplo_05_10a.exe hola 123
+
+# Pasar argumentos al ejecutable compilado (Windows CMD):
+Ejemplo_05_10a.exe hola 123
+
+# Pasar argumentos si ejecutas un proyecto con .NET CLI:
+dotnet run -- hola 123
+
+# Comprobar el código de salida en Linux / macOS:
+echo $?
+
+# Comprobar el código de salida en Windows (CMD / .bat):
+IF ERRORLEVEL 1 ECHO Ha habido un error en el programa</code></pre>
+    </div>
+    <p class="small text-body-secondary"><strong>Nota para Geany:</strong> puedes probar argumentos directamente desde el editor añadiéndolos al final del comando <em>Ejecutar</em> en <em>Construir &rarr; Establecer comandos de construcción</em>, o bien abriendo una terminal en la carpeta del <code>.exe</code>.</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_10a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_10a.cs</span>
+<span class="cm">// Parámetros y valor de retorno de &quot;Main&quot; (con Environment.Exit)</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_10a</span>
+{
+    <span class="kw">static</span> <span class="kw">int</span> Main(<span class="kw">string</span>[] args)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Parámetros: {0}&quot;</span>, args.Length);
+
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; args.Length; i++)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;El parámetro {0} es: {1}&quot;</span>, i, args[i]);
+        }
+
+        <span class="cf">if</span> (args.Length == <span class="nu">0</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡No ha indicado ningún parámetro!&quot;</span>);
+            <span class="ty">Environment</span>.Exit(<span class="nu">1</span>);
+        }
+
+        <span class="cf">return</span> <span class="nu">0</span>;
+    }
+}</code></pre>
+    </div>
+    <p>De forma alternativa y más estructurada, usando únicamente <code>return</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_10b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_10b.cs</span>
+<span class="cm">// Parámetros y valor de retorno de &quot;Main&quot; (con return)</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_10b</span>
+{
+    <span class="kw">static</span> <span class="kw">int</span> Main(<span class="kw">string</span>[] args)
+    {
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Parámetros: {0}&quot;</span>, args.Length);
+
+        <span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; args.Length; i++)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;El parámetro {0} es: {1}&quot;</span>, i, args[i]);
+        }
+
+        <span class="cf">if</span> (args.Length == <span class="nu">0</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡No ha indicado ningún parámetro!&quot;</span>);
+            <span class="cf">return</span> <span class="nu">1</span>;
+        }
+        <span class="cf">else</span>
+            <span class="cf">return</span> <span class="nu">0</span>;
+    }
+}</code></pre>
+    </div>
+
+    <div id="ej-5-10-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.10.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un programa llamado <code>suma</code> que sume los números pasados como argumentos en línea de comandos: con <code>suma 2 3</code> responderá <code>5</code>, con <code>suma 2</code> responderá <code>2</code>, y sin argumentos mostrará <code>"No hay suficientes datos"</code> y devolverá el código de error <code>1</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.10.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una calculadora de consola llamada <code>calcula</code> que sume, reste, multiplique o divida los dos números recibidos como argumentos (por ejemplo, <code>calcula 2 + 3</code> o <code>calcula 5 * 60</code>).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.10.3)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una variante del ejercicio 5.10.2 en la que <code>Main</code> devuelva <code>1</code> si el operador no es válido o <code>0</code> si es correcto.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.10.4)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una variante del ejercicio 5.10.3 en la que <code>Main</code> devuelva además el código <code>2</code> si alguno de los dos operandos no es un número válido.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.11 ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-11">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.11.</span> Parámetros con valores por defecto y con nombre</h2>
+    <p>En C# podemos asignar un <strong>valor por defecto</strong> a uno o varios parámetros de una función, haciéndolos opcionales en la llamada. Los parámetros opcionales deben situarse siempre al final de la lista de parámetros:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_11a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_11a.cs</span>
+<span class="cm">// Parámetros con valor por defecto</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_11a</span>
+{
+    <span class="kw">static</span> <span class="kw">string</span> Linea(<span class="kw">int</span> veces, <span class="kw">char</span> letra = <span class="st">&#x27;*&#x27;</span>)
+    {
+        <span class="cf">return</span> <span class="kw">new</span> <span class="kw">string</span>(letra, veces);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(Linea(<span class="nu">10</span>, <span class="st">&#x27;-&#x27;</span>));
+        <span class="ty">Console</span>.WriteLine(Linea(<span class="nu">12</span>));
+    }
+}</code></pre>
+    </div>
+    <p>También podemos pasar <strong>argumentos con nombre</strong> indicando <code>nombreParametro: valor</code>, lo que mejora la legibilidad y permite escribirlos en cualquier orden:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_11b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_11b.cs</span>
+<span class="cm">// Parámetros con nombre</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_11b</span>
+{
+    <span class="kw">static</span> <span class="kw">string</span> Linea(<span class="kw">int</span> veces, <span class="kw">char</span> letra = <span class="st">&#x27;*&#x27;</span>)
+    {
+        <span class="cf">return</span> <span class="kw">new</span> <span class="kw">string</span>(letra, veces);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(Linea(letra: <span class="st">&#x27;=&#x27;</span>, veces: <span class="nu">8</span>));
+    }
+}</code></pre>
+    </div>
+
+    <div id="ej-5-11-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.11.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea una función <code>DibujarRecuadro</code> que dibuje un recuadro del ancho, alto y carácter indicados. El carácter será opcional (por defecto <code>'#'</code>) y el alto también será opcional (por defecto <code>3</code>). Pruébala desde <code>Main</code> con 1, 2 y 3 argumentos.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.11.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un segundo programa que invoque <code>DibujarRecuadro</code> pasando los argumentos con nombre en orden inverso (primero el carácter, luego el alto y finalmente el ancho).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5.12 (AMPLIACIÓN) ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-5-12">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">5.12.</span> Contacto con las expresiones lambda <span class="badge-optional badge rounded-pill text-bg-warning ms-2 align-middle">Ampliación</span></h2>
+    <p>En C# también existe una sintaxis abreviada para definir funciones breves sin nombre: las <strong>expresiones lambda</strong> (<code>parámetros =&gt; expresión</code>). Resultan especialmente útiles cuando necesitamos pasar una pequeña operación como argumento a otro método.</p>
+    <p>Por ejemplo, una función sencilla como <code>Doble(int n)</code> puede expresarse también mediante una variable de tipo <code>Func&lt;int, int&gt;</code> y una expresión lambda:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_12a.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_12a.cs</span>
+<span class="cm">// Contacto con las expresiones lambda</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_12a</span>
+{
+    <span class="kw">static</span> <span class="kw">int</span> Doble(<span class="kw">int</span> n)
+    {
+        <span class="cf">return</span> n * <span class="nu">2</span>;
+    }
+
+    <span class="kw">static</span> <span class="ty">Func</span>&lt;<span class="kw">int</span>, <span class="kw">int</span>&gt; Doble2 = n =&gt; n * <span class="nu">2</span>;
+
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.WriteLine(Doble(<span class="nu">5</span>));
+        <span class="ty">Console</span>.WriteLine(Doble2(<span class="nu">5</span>));
+    }
+}</code></pre>
+    </div>
+    <p>Un caso más práctico consiste en transformar todos los elementos de un array con <code>Array.ConvertAll</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_12b.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_12b.cs</span>
+<span class="cm">// Aplicación de lambdas a un array con Array.ConvertAll</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_12b</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">int</span>[] datos = { <span class="nu">10</span>, <span class="nu">20</span>, <span class="nu">30</span>, <span class="nu">40</span>, <span class="nu">50</span> };
+        <span class="kw">int</span>[] datosDuplicados = <span class="ty">Array</span>.ConvertAll(datos, n =&gt; n * <span class="nu">2</span>);
+
+        <span class="cf">foreach</span> (<span class="kw">int</span> n <span class="kw">in</span> datosDuplicados)
+            <span class="ty">Console</span>.Write(n + <span class="st">&quot; &quot;</span>);
+    }
+}</code></pre>
+    </div>
+    <p>De forma similar, <code>Array.ForEach</code> aplica una acción a cada elemento de un array. Por ejemplo, para sumar una serie de números introducidos separados por espacios:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_12c.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_12c.cs</span>
+<span class="cm">// Sumar números separados por espacios usando Array.ConvertAll y Array.ForEach</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_12c</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduce números separados por espacios: &quot;</span>);
+        <span class="kw">string</span>[] datos = <span class="ty">Console</span>.ReadLine().Split();
+        <span class="kw">int</span>[] valores = <span class="ty">Array</span>.ConvertAll(datos, t =&gt; <span class="ty">Convert</span>.ToInt32(t));
+
+        <span class="kw">int</span> suma = <span class="nu">0</span>;
+        <span class="ty">Array</span>.ForEach(valores, n =&gt; suma += n);
+        <span class="ty">Console</span>.WriteLine(suma);
+    }
+}</code></pre>
+    </div>
+    <p>Incluso podemos simplificarlo realizando la conversión directamente dentro de <code>Array.ForEach</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Ejemplo_05_12d.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_05_12d.cs</span>
+<span class="cm">// Versión simplificada haciendo la conversión dentro de Array.ForEach</span>
+
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="ty">Ejemplo_05_12d</span>
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduce números separados por espacios: &quot;</span>);
+        <span class="kw">string</span>[] datos = <span class="ty">Console</span>.ReadLine().Split();
+
+        <span class="kw">int</span> suma = <span class="nu">0</span>;
+        <span class="ty">Array</span>.ForEach(datos, n =&gt; suma += <span class="ty">Convert</span>.ToInt32(n));
+        <span class="ty">Console</span>.WriteLine(suma);
+    }
+}</code></pre>
+    </div>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>Para profundizar:</strong> las expresiones lambda, los tipos <code>Action</code> / <code>Func</code> / <code>Predicate</code> y las consultas LINQ se estudian en detalle en el complemento del Tema 7: <a class="ext-link" href="../07_estructuras_dinamicas/programacion_funcional.html">Programación funcional en C# (Expresiones Lambda y LINQ)</a>.</p>
+    </div>
+
+    <div id="ej-5-12-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.12.1)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Calcula la suma de los elementos positivos de un array de enteros (ignorando los negativos) usando una expresión lambda y <code>Array.ForEach</code>.</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">(5.12.2)</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea un array con las raíces cuadradas de los números contenidos en otro array de números reales, empleando <code>Array.ConvertAll</code> y una expresión lambda.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
+    Introducción a la programación con C#, por Nacho Cabanes &middot; Tema 5: Introducción a las funciones
+  </footer>
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-block').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  }
+</script>
+
+<!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/nav.js"></script>
+<!-- /site-nav-scripts -->
+</body>
+</html>

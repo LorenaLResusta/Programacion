@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Taller guiado ConsoleInvaders (Tema 6 · POO en C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./06_poo.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 6</span>
+        </a>
+        <a href="./06_poo_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-md-inline-flex align-items-center gap-1">
+          <i class="bi bi-easel2" aria-hidden="true"></i>Teoría T6
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">Taller guiado</span>Ejercicios ConsoleInvaders
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 20</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Taller guiado ConsoleInvaders">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; Taller práctico de POO</span>
+        <span class="small opacity-75 font-monospace">Consola 80&times;24 &middot; C#</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3"><i class="bi bi-controller me-3" aria-hidden="true"></i>Construye ConsoleInvaders</h1>
+        <p class="fs-4 hero-subtitle mb-4">Guía de ejercicios paso a paso con pistas e indicaciones (sin solución cerrada) para programar el juego desde cero</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 1 · Esqueleto y Nave</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 2 · Herencia y Polimorfismo</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 3 · Bloque, Disparo y Ovni</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">Fase 4 · Marcador, Vidas y Torres</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Ejercicios 6.2.2 &rarr; 6.19.15 &middot; Lee el reto, sigue las pistas y compruébalo</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: FASE 1 ANÁLISIS -->
+    <section class="deck-slide p-4 p-md-5" data-title="Análisis · Descubrir clases y acciones (6.1)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Fase 1 · Análisis inicial (6.1)</span>
+        <span class="small text-body-secondary font-monospace">02 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Antes de programar: analiza el problema</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="bg-body-tertiary border rounded-3 p-3 small mb-2">
+              Controlamos una <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">Nave</strong> que se <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">mueve</strong> y <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">dispara</strong> detrás de <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">TorresDefensivas</strong>. Un <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">BloqueDeEnemigos</strong> (3 tipos de <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">Enemigo</strong>) se <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">mueve</strong> y <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">dispara</strong>. Un <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">Ovni</strong> cruza arriba. El <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">Marcador</strong> <strong class="text-primary-emphasis bg-primary-subtle px-1 rounded-1">muestra</strong> puntos y vidas entre <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">Bienvenida</strong> y <strong class="text-danger-emphasis bg-danger-subtle px-1 rounded-1">Partida</strong>.
+            </div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-2 px-3 small">
+              <strong>Regla de oro del diseño POO:</strong> los <span class="badge text-bg-danger">sustantivos</span> te sugieren <strong>clases</strong> y los <span class="badge text-bg-primary">verbos</span> te sugieren <strong>métodos</strong>.
+            </div>
+          </div>
+          <div class="col-md-5 d-flex flex-column gap-2 align-items-center">
+            <img src="./06_poo_img/01_space_invaders_bienvenida.png" alt="Pantalla de bienvenida Space Invaders" class="img-fluid rounded border shadow-sm deck-img">
+            <img src="./06_poo_img/02_space_invaders_partida.png" alt="Pantalla de partida Space Invaders" class="img-fluid rounded border shadow-sm deck-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: UML Y MAPA CONSOLA -->
+    <section class="deck-slide p-4 p-md-5" data-title="Referencia · Diagrama UML y coordenadas 80×24">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Referencia del taller</span>
+        <span class="small text-body-secondary font-monospace">03 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Mapa de clases UML y rejilla de consola (80&times;24)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./06_poo_img/03_diagrama_clases_space_invaders.png" alt="Diagrama de clases UML Space Invaders" class="img-fluid rounded deck-img-lg">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="sample-output rounded-3 p-3 small mb-2">y=0  PUNTOS: 0000          VIDAS: 3       &lt;- Marcador
+y=2     &lt;==&gt;                               &lt;- Ovni (aleatorio)
+y=4    }{  }{  }{  }{  }{  }{  }{  }{ ...  &lt;- Enemigo1 (30 pts)
+y=6    XX  XX  XX  XX  XX  XX  XX  XX ...  &lt;- Enemigo2 (20 pts)
+y=8    []  []  []  []  []  []  []  [] ...  &lt;- Enemigo3 (10 pts)
+y=14                 |                     &lt;- Disparo
+y=17     ####      ####      ####          &lt;- Torres defensivas
+y=20                 /\                    &lt;- Nave (39, 20)
+     x=0 --------------------------- x=78</div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-2 px-3 small">
+              <strong>Ten siempre presente:</strong> la consola tiene 80 columnas (<code>x</code> de <code>0</code> a <code>78</code> para textos de 2 caracteres) y 24 filas (<code>y</code> de <code>0</code> a <code>23</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PASO 1 (6.2.2) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.2.2 · Primera clase Juego">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 1 · Ejercicio 6.2.2</span>
+        <span class="small text-body-secondary font-monospace">04 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 1: crear el esqueleto mínimo con la clase <code>Juego</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado</h3>
+                <p class="small mb-2">Crea una clase <code>Juego</code> que contenga:</p>
+                <ul class="small mb-2">
+                  <li>Un método <code>Lanzar()</code> (<code>void</code>, sin parámetros) que muestre <em>&laquo;Bienvenido a Console Invaders. Pulse Intro para salir&raquo;</em> y espere a que el usuario pulse Intro.</li>
+                  <li>Un método <code>Main</code> dentro de la misma clase que cree un objeto de tipo <code>Juego</code> y llame a su método <code>Lanzar()</code>.</li>
+                </ul>
+                <div class="border-top pt-2 small text-body-secondary">
+                  <strong>Comprobación:</strong> el programa muestra el mensaje y no se cierra hasta pulsar <kbd>Intro</kbd>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones para empezar</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><code>Lanzar()</code> debe ser <strong>público</strong> y <strong>no estático</strong> (<code>public void Lanzar()</code>).</li>
+                <li class="mb-1">Para pausar hasta pulsar Intro te basta con <code>Console.ReadLine();</code>.</li>
+                <li>Dentro de <code>Main</code> necesitarás instanciar con <code>new Juego()</code> antes de invocar <code>Lanzar()</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PASO 2 (6.3.3 - 6.3.4) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.3.3–6.3.4 · Bienvenida, Partida y menú">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 2 · Ejercicios 6.3.3 y 6.3.4</span>
+        <span class="small text-body-secondary font-monospace">05 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 2: separar en ficheros y controlar <code>Bienvenida</code> y <code>Partida</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.3.3:</strong> Crea un proyecto con 3 archivos: <code>Juego.cs</code>, <code>Bienvenida.cs</code> y <code>Partida.cs</code>. <code>Juego.Lanzar()</code> crea y lanza primero <code>Bienvenida</code> y después <code>Partida</code> (cada una muestra un mensaje y espera <kbd>Intro</kbd>).</li>
+                  <li><strong>6.3.4:</strong> En <code>Bienvenida.Lanzar()</code> ofrece <em>&laquo;Intro para jugar o ESC para salir&raquo;</em>, ignora cualquier otra tecla y guarda la elección. Añade <code>bool GetSalir()</code>. En <code>Juego.Lanzar()</code>, repite <code>Bienvenida</code> &rarr; <code>Partida</code> hasta que el usuario elija salir.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> pulsar <kbd>Intro</kbd> entra en <code>Partida</code> y vuelve al menú; pulsar <kbd>ESC</kbd> cierra sin entrar en <code>Partida</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Lee una tecla sin mostrarla con <code>ConsoleKeyInfo tecla = Console.ReadKey(true);</code>.</li>
+                <li class="mb-1">Compara <code>tecla.Key</code> con <code>ConsoleKey.Enter</code> y <code>ConsoleKey.Escape</code> dentro de un <code>do-while</code>.</li>
+                <li class="mb-1">Usa <code>Console.Clear();</code> al entrar en cada pantalla.</li>
+                <li><strong>¡Ojo!</strong> En <code>Juego.Lanzar()</code> comprueba <code>if (!b.GetSalir())</code> antes de lanzar <code>Partida</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PASO 3 (6.3.5) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.3.5 · Primeros sprites Nave y Enemigo">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 3 · Ejercicio 6.3.5</span>
+        <span class="small text-body-secondary font-monospace">06 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 3: dibujar la <code>Nave</code> y un <code>Enemigo</code> en consola</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.3.5)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea la clase <code>Nave</code> con atributos enteros <code>x</code>, <code>y</code> (coordenadas directas de consola) e <code>imagen</code> (<code>string</code> de 2 caracteres, ej. <code>/\</code>).</li>
+                  <li class="mb-1">Añade los métodos <code>MoverA(int nuevaX, int nuevaY)</code> y <code>Dibujar()</code>.</li>
+                  <li class="mb-1">Crea la clase <code>Enemigo</code> con la misma estructura e imagen <code>][</code>.</li>
+                  <li>En <code>Partida.Lanzar()</code>: coloca y dibuja la nave en <code>(39, 20)</code>, el enemigo en <code>(10, 4)</code> y espera <kbd>Intro</kbd>.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> ves el enemigo arriba a la izquierda y la nave centrada abajo.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><code>MoverA(nuevaX, nuevaY)</code> <strong>solo actualiza <code>x</code> e <code>y</code> en memoria</strong> (no borra ni dibuja en pantalla); el dibujado lo hace <code>Dibujar()</code>.</li>
+                <li class="mb-1">La barra invertida es carácter de escape en C#: escribe <code>"/\\"</code> o la cadena literal <code>@"/\"</code>.</li>
+                <li class="mb-1">En <code>Dibujar()</code>, coloca el cursor con <code>Console.SetCursorPosition(x, y);</code> y luego llama a <code>Console.Write(imagen);</code>.</li>
+                <li><strong>Reflexión:</strong> fíjate en que <code>Nave</code> y <code>Enemigo</code> repiten casi el mismo código; lo resolverás en el paso siguiente.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PASO 4 (6.4.3 - 6.5.3) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.4.3–6.5.3 · Sprite, protected y movimiento">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 4 · Ejercicios 6.4.3 y 6.5.3</span>
+        <span class="small text-body-secondary font-monospace">07 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 4: clase base <code>Sprite</code> (<code>protected</code>) y mover la nave</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.4.3:</strong> Crea la clase <code>Sprite</code> con los atributos y métodos comunes (<code>x</code>, <code>y</code>, <code>imagen</code>, <code>MoverA</code>, <code>Dibujar</code>) y haz que <code>Nave</code> y <code>Enemigo</code> hereden de ella.</li>
+                  <li class="mb-1"><strong>6.5.3:</strong> Añade a <code>Nave</code> los métodos <code>MoverDerecha()</code> (<code>+1</code> sin pasar de <code>78</code>) y <code>MoverIzquierda()</code> (<code>-1</code> sin bajar de <code>0</code>).</li>
+                  <li>En <code>Partida.Lanzar()</code>, crea un bucle <code>do-while</code> que borre pantalla, dibuje, lea tecla y mueva la nave con <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> hasta pulsar <kbd>ESC</kbd>.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> la nave se desplaza sin salirse de los bordes ni lanzar excepciones.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Cambia <code>x</code>, <code>y</code> e <code>imagen</code> a <code>protected</code> en <code>Sprite</code> para que <code>Nave</code> pueda modificar <code>x</code>.</li>
+                <li class="mb-1">¿Por qué tope <code>78</code> y no <code>79</code>? Porque la nave mide 2 caracteres (ocupa columnas <code>78</code> y <code>79</code>).</li>
+                <li>Las teclas son <code>ConsoleKey.LeftArrow</code> y <code>ConsoleKey.RightArrow</code>. De momento usa <code>Console.Clear();</code> al inicio de cada vuelta para borrar el rastro (en el Paso 10 pasaremos a borrado selectivo).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PASO 5 (6.6.3 - 6.7.3) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.6.3–6.7.3 · Constructores y sobrecarga">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 5 · Ejercicios 6.6.3 y 6.7.3</span>
+        <span class="small text-body-secondary font-monospace">08 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 5: constructores y sobrecarga en <code>Nave</code> y <code>Enemigo</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.6.3:</strong> Añade un constructor sin parámetros a <code>Nave</code> que la sitúe en <code>(39, 20)</code> con su imagen, y un constructor <code>Enemigo(int nuevaX, int nuevaY)</code> que fije posición e imagen <code>][</code>.</li>
+                  <li><strong>6.7.3 (sobrecarga):</strong> Añade un segundo constructor sin parámetros a <code>Enemigo</code> —posición por defecto <code>(10, 4)</code>— y un segundo constructor <code>Nave(int nuevaX, int nuevaY)</code> para poder colocarla donde quieras desde <code>Partida</code>.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> en <code>Partida</code> ya no necesitas llamar a <code>MoverA</code> tras hacer <code>new Nave()</code> o <code>new Enemigo(10, 4)</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Un constructor tiene el <strong>mismo nombre que la clase</strong> y <strong>no lleva tipo de retorno</strong> (ni siquiera <code>void</code>).</li>
+                <li class="mb-1">Asegúrate de asignar <code>imagen</code> en <strong>ambos</strong> constructores de cada clase para que nunca quede <code>null</code>.</li>
+                <li>Verás código repetido entre constructores: lo limpiarás en el Paso 8 con <code>: this(...)</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PASO 6 (6.11.3 - 6.11.6) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.11.3–6.11.6 · Fila y matriz 3×10 de enemigos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 6 · Ejercicios 6.11.3 y 6.11.6</span>
+        <span class="small text-body-secondary font-monospace">09 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 6: de 10 enemigos en fila a una matriz 3&times;10 de 3 tipos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.11.3:</strong> Crea un array de 10 <code>Enemigo</code> en una misma fila (<code>y = 4</code>), separados en <code>x</code> de 5 en 5 columnas empezando en <code>x = 10</code>, y dibújalos con un bucle.</li>
+                  <li><strong>6.11.6:</strong> Crea tres subclases de <code>Enemigo</code> (<code>Enemigo1</code>, <code>Enemigo2</code>, <code>Enemigo3</code>) con imágenes distintas (<code>}{</code>, <code>XX</code>, <code>[]</code>) y guárdalas en un array <code>Enemigo[3, 10]</code> (una fila por tipo).</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> aparecen 3 filas ordenadas de 10 enemigos con tres aspectos distintos.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Para la columna <code>col</code> (de <code>0</code> a <code>9</code>), calcula <code>x = 10 + col * 5</code> (caben hasta <code>x = 55</code>).</li>
+                <li class="mb-1">Usa filas <code>y = 4</code>, <code>y = 6</code> e <code>y = 8</code> para dejar separación vertical.</li>
+                <li class="mb-1">Recuerda instanciar cada casilla del array con <code>new Enemigo1(...)</code>, si no tendrás <code>NullReferenceException</code>.</li>
+                <li>Si pruebas a redefinir <code>Dibujar()</code> con <code>new</code>, verás que desde <code>Enemigo[,]</code> no se llama al de la subclase.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PASO 7 (6.12.3) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.12.3 · Polimorfismo y colores en Dibujar()">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 7 · Ejercicio 6.12.3</span>
+        <span class="small text-body-secondary font-monospace">10 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 7: dar color a cada clase con <code>virtual</code> y <code>override</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.12.3)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Declara <code>Dibujar()</code> como <code>virtual</code> en la clase <code>Sprite</code>.</li>
+                  <li class="mb-1">Sobrescríbelo con <code>override</code> en <code>Enemigo1</code>, <code>Enemigo2</code>, <code>Enemigo3</code> y <code>Nave</code> para que cada tipo de enemigo se muestre de un color diferente y la nave del jugador sea blanca.</li>
+                  <li>Comprueba que el bucle de <code>Partida</code> sobre <code>Enemigo[,]</code> no necesita ningún <code>if</code> ni <code>is</code> para dibujar cada fila en su color.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> cada fila de enemigos luce un color distinto (p. ej. verde, cian, amarillo) y la nave aparece blanca.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Cambia el color con <code>Console.ForegroundColor = ConsoleColor.Green;</code> (o <code>Cyan</code>, <code>Yellow</code>, <code>White</code>).</li>
+                <li class="mb-1">No dupliques <code>SetCursorPosition</code> ni <code>Write</code>: reutiliza <code>base.Dibujar();</code> en medio.</li>
+                <li>Restaura siempre el color con <code>Console.ResetColor();</code> al terminar para no teñir el resto de la pantalla.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PASO 8 (6.15.5 - 6.16.4) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.15.5–6.16.4 · Refactorizar con base y this">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Paso 8 · Ejercicios 6.15.5 y 6.16.4</span>
+        <span class="small text-body-secondary font-monospace">11 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 8: eliminar duplicidad con <code>: base(...)</code> y <code>: this(...)</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.15.5:</strong> Deja en <code>Enemigo</code> un <strong>único constructor</strong> con parámetros <code>(int x, int y)</code> y haz que los constructores de <code>Enemigo1</code>, <code>Enemigo2</code> y <code>Enemigo3</code> se apoyen en él con <code>: base(...)</code>.</li>
+                  <li><strong>6.16.4:</strong> Haz que el constructor sin parámetros <code>Nave()</code> delegue en <code>Nave(int x, int y)</code> usando <code>: this(39, 20)</code>, evitando repetir la inicialización de atributos.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> el juego funciona exactamente igual que antes, pero con constructores más limpios y sin código repetido.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Si los parámetros se llaman <code>x</code> e <code>y</code> igual que los atributos heredados, usa <code>this.x = x;</code> y <code>this.y = y;</code>.</li>
+                <li class="mb-1">Al eliminar <code>Enemigo()</code> sin parámetros, C# te obligará a poner <code>: base(x, y)</code> en todas sus subclases: ¡es justo lo que buscamos!</li>
+                <li>En <code>Nave() : this(39, 20)</code>, el cuerpo entre llaves puede quedar vacío <code>{ }</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PASO 9 (6.19.5) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.5 · Clase BloqueDeEnemigos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 9 · Ejercicio 6.19.5</span>
+        <span class="small text-body-secondary font-monospace">12 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 9: encapsular la formación en <code>BloqueDeEnemigos</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.5)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea la clase <code>BloqueDeEnemigos</code> que contenga la matriz <code>Enemigo[3, 10]</code> y simplifique <code>Partida</code>.</li>
+                  <li class="mb-1">Añade <code>Dibujar()</code> (muestra todo el bloque) y <code>Mover()</code> (desplaza el bloque a derecha e izquierda alternativamente, invirtiendo el sentido al llegar a los bordes).</li>
+                  <li>Llama a <code>bloque.Mover()</code> en cada vuelta del bucle de <code>Partida</code> (de momento se moverán al pulsar tecla).</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> al pulsar teclas, el bloque avanza en grupo y rebota limpiamente en ambos extremos.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Guarda un atributo <code>int direccion = 1;</code> (<code>+1</code> derecha, <code>-1</code> izquierda).</li>
+                <li class="mb-1">En <code>Mover()</code>, recorre primero los enemigos para encontrar <code>minX</code> y <code>maxX</code> (puedes añadir <code>GetX()</code>/<code>SetX()</code> o <code>DesplazarX(int dx)</code> en <code>Sprite</code>).</li>
+                <li>Si <code>maxX &gt;= 78</code> y vas a la derecha, o <code>minX &lt;= 0</code> y vas a la izquierda, haz <code>direccion = -direccion;</code> antes de desplazarlos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: PASO 10 (6.19.6) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.6 · Movimiento autónomo (KeyAvailable)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 10 · Ejercicio 6.19.6</span>
+        <span class="small text-body-secondary font-monospace">13 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 10: hacer que los enemigos se muevan solos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.6)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Modifica el bucle de <code>Partida.Lanzar()</code> para que <strong>no se bloquee</strong> esperando <code>Console.ReadKey()</code>.</li>
+                  <li class="mb-1">Lee el teclado únicamente cuando haya una tecla pulsada pendiente y añade una pausa (p. ej. <code>100 ms</code>) al final de cada fotograma.</li>
+                  <li><strong>Borrado selectivo (anti-parpadeo):</strong> sustituye el <code>Console.Clear()</code> repetido por un método <code>Borrar()</code> en <code>Sprite</code> que borre solo su posición anterior antes de moverse.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> el bloque se desplaza de lado a lado aunque no toques el teclado, y la nave responde al instante.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Envuelve la lectura de tecla en <code>if (Console.KeyAvailable) { ... }</code>, importa <code>System.Threading</code> y añade <code>Thread.Sleep(100);</code>.</li>
+                <li class="mb-1"><code>Sprite.Borrar()</code> coloca el cursor en <code>(x, y)</code> y escribe <code>new string(' ', imagen.Length)</code> (haz <code>Console.Clear()</code> solo una vez al iniciar la partida).</li>
+                <li class="mb-1">Ciclo sin parpadeo: <strong>1) Borrar &rarr; 2) Teclado y Mover &rarr; 3) Dibujar &rarr; 4) Sleep</strong>.</li>
+                <li><em>Extra visual:</em> oculta el cursor con <code>Console.CursorVisible = false;</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: PASO 11 (6.19.7) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.7 · Estado activo en Sprite y Disparo">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 11 · Ejercicio 6.19.7</span>
+        <span class="small text-body-secondary font-monospace">14 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 11: propiedad <code>Activo</code> en <code>Sprite</code> y clase <code>Disparo</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.7)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Añade a <code>Sprite</code> un atributo <code>protected bool activo = true;</code> con su propiedad pública <code>Activo</code>, y haz que <code>Dibujar()</code> no dibuje si <code>!activo</code>.</li>
+                  <li class="mb-1">Crea la clase <code>Disparo</code> (hereda de <code>Sprite</code>), inicialmente inactiva (<code>activo = false</code>).</li>
+                  <li>Al pulsar <kbd>Espacio</kbd>, se activa encima de la nave y sube en cada fotograma hasta salir por arriba. Solo puede haber <strong>1 disparo activo</strong> a la vez.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> al pulsar <kbd>Espacio</kbd> sube un <code>|</code>; no puedes volver a disparar hasta que desaparezca arriba.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">En <code>Disparo</code> crea dos métodos claros: <code>Lanzar(int x, int y)</code> y <code>Mover()</code>.</li>
+                <li class="mb-1">Si <code>activo</code> ya es <code>true</code>, <code>Lanzar</code> no debe hacer nada.</li>
+                <li class="mb-1">En <code>Mover()</code>: si está activo, resta <code>1</code> a <code>y</code>; si llega a <code>y &lt;= 1</code>, pon <code>activo = false</code> (fila <code>0</code> es el futuro marcador).</li>
+                <li><strong>Con borrado selectivo:</strong> recuerda llamar a <code>Borrar()</code> antes de poner <code>activo = false</code> (tanto en bordes como en colisiones) y comprobar <code>if (!activo) return;</code> dentro de <code>Borrar()</code>. La tecla es <code>ConsoleKey.Spacebar</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: PASO 12 (6.19.8) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.8 · Detección de colisiones">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 12 · Ejercicio 6.19.8</span>
+        <span class="small text-body-secondary font-monospace">15 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 12: detectar choques con <code>Sprite.ColisionaCon(Sprite otro)</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.8)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Añade en <code>Sprite</code> el método <code>public bool ColisionaCon(Sprite otro)</code>.</li>
+                  <li class="mb-1">Debe devolver <code>true</code> solo si <strong>ambos sprites están activos</strong> y sus posiciones en consola se solapan, teniendo en cuenta el ancho en caracteres de cada imagen.</li>
+                  <li>Devuelve <code>false</code> si cualquiera de los dos está inactivo o no coinciden.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Piensa:</strong> un disparo de ancho <code>1</code> en <code>x=11</code> debe chocar con un enemigo de ancho <code>2</code> en <code>x=10</code> (que ocupa <code>10</code> y <code>11</code>).
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><strong>Primera línea obligatoria:</strong> si <code>!this.activo || !otro.activo</code> devuelve <code>false</code> (evita chocar con enemigos ya destruidos).</li>
+                <li class="mb-1">En consola cada sprite ocupa 1 fila: exige <code>this.y == otro.y</code>.</li>
+                <li>Dos intervalos horizontales <code>[x, x + imagen.Length - 1]</code> se solapan si el inicio de uno es menor que el final del otro y viceversa.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: PASO 13 (6.19.9) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.9 · Clase Ovni aleatoria">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">Paso 13 · Ejercicio 6.19.9</span>
+        <span class="small text-body-secondary font-monospace">16 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 13: añadir el <code>Ovni</code> con aparición aleatoria</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-info h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-info-emphasis mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.9)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Crea la clase <code>Ovni</code> heredando de <code>Sprite</code> (o de <code>Enemigo</code> usando <code>: base(...)</code>), inicialmente desactivada (<code>activo = false</code>) y con imagen propia (p. ej. <code>&lt;==&gt;</code>).</li>
+                  <li class="mb-1">Implementa <code>Mover()</code>: si está activo avanza hacia la derecha y se desactiva al salir del borde; si no está activo, sortea con <code>Random</code> si aparece en la parte superior izquierda (<code>x = 0, y = 2</code>).</li>
+                  <li>Intégralo en el bucle de <code>Partida</code> (<code>ovni.Mover()</code> y <code>ovni.Dibujar()</code>).</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> cada pocos segundos aparece el Ovni arriba, cruza la pantalla y desaparece.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Usa <code>Random.Shared.Next(0, 100) == 0</code> (~1% por fotograma, aprox. una vez cada 10 s a 100 ms/frame).</li>
+                <li class="mb-1">Si tu imagen mide 4 caracteres (<code>&lt;==&gt;</code>), desactívalo cuando <code>x &gt; 75</code> para no salirte de la columna <code>79</code>.</li>
+                <li>Opcional: sobrescribe <code>Dibujar()</code> con <code>ConsoleColor.Red</code> o <code>Magenta</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: PASO 14 (6.19.10 - 6.19.12) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.19.10–12 · Marcador y colisiones con puntos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Paso 14 · Ejercicios 6.19.10 a 6.19.12</span>
+        <span class="small text-body-secondary font-monospace">17 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 14: <code>Marcador</code> y destruir enemigos / <code>Ovni</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciados</h3>
+                <ul class="mb-2">
+                  <li class="mb-1"><strong>6.19.10:</strong> Crea la clase <code>Marcador</code> con puntos (inicio <code>0</code>), vidas (inicio <code>3</code>), <code>IncrementarPuntos(int)</code>, <code>RestarVida()</code> y <code>Dibujar()</code> en la fila <code>y = 0</code>.</li>
+                  <li class="mb-1"><strong>6.19.11:</strong> Si el disparo colisiona con el <code>Ovni</code>, desactiva ambos y suma <strong>50 puntos</strong>.</li>
+                  <li><strong>6.19.12:</strong> Si el disparo colisiona con un enemigo del bloque, desactiva ambos y suma <strong>10 puntos</strong> (o <code>10/20/30</code> según el tipo de enemigo).</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> los enemigos alcanzados desaparecen y el marcador sube al instante.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Indicaciones</h3>
+              <ul class="mb-0">
+                <li class="mb-1">Añade en <code>BloqueDeEnemigos</code> un método <code>int ComprobarColision(Disparo d)</code> que recorra la matriz, desactive ambos al primer choque y devuelva los puntos.</li>
+                <li class="mb-1">Actualiza <code>BloqueDeEnemigos.Mover()</code> para ignorar los enemigos con <code>!e.Activo</code> al calcular <code>minX</code>/<code>maxX</code>.</li>
+                <li>Si quieres 10/20/30 puntos, añade una propiedad <code>Puntos</code> en <code>Enemigo</code> fijada por cada subclase.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: PASO 15 (6.19.13) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicio 6.19.13 · Disparos enemigos y vidas">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Paso 15 · Ejercicio 6.19.13</span>
+        <span class="small text-body-secondary font-monospace">18 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto 15: disparos enemigos, pérdida de vidas y fin de partida</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Enunciado (6.19.13)</h3>
+                <ul class="mb-2">
+                  <li class="mb-1">Haz que algunos enemigos al azar puedan disparar hacia abajo con una frecuencia que mantenga el juego jugable.</li>
+                  <li class="mb-1">Si un disparo enemigo impacta con la <code>Nave</code>, desactiva el disparo y resta <code>1</code> vida en el <code>Marcador</code>.</li>
+                  <li>Cuando se pierdan las <strong>3 vidas</strong> (<code>Vidas == 0</code>), termina la partida y regresa a <code>Bienvenida</code>.</li>
+                </ul>
+                <div class="border-top pt-2 text-body-secondary">
+                  <strong>Comprobación:</strong> al recibir 3 impactos se acaba la partida y vuelves al menú principal.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100 small">
+              <h3 class="h6 fw-bold mb-2"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Decisiones de diseño</h3>
+              <ul class="mb-0">
+                <li class="mb-1"><strong>¿Reutilizar <code>Disparo</code>?</strong> Añade un atributo <code>velocidadY</code> (<code>-1</code> sube, <code>+1</code> baja) e imagen distinta (<code>|</code> vs <code>!</code>), y desactívalo si <code>y &lt;= 1 || y &gt;= 23</code>.</li>
+                <li class="mb-1">Para elegir quién dispara: pide a <code>BloqueDeEnemigos</code> un enemigo activo al azar (o un método <code>IntentarDisparar</code>).</li>
+                <li>Puedes empezar con 1 disparo enemigo (o un pequeño array de 2–3 disparos).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: PASO 16 (6.19.14 - 6.19.15) -->
+    <section class="deck-slide p-4 p-md-5" data-title="Ejercicios 6.19.14–15 · Récords y Torres defensivas">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Paso 16 · Ejercicios 6.19.14 y 6.19.15</span>
+        <span class="small text-body-secondary font-monospace">19 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reto final: mejores puntuaciones y <code>TorreDefensiva</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-6">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-trophy me-1" aria-hidden="true"></i>6.19.14 · Mejores puntuaciones</h3>
+                <p class="mb-2">Almacena las mejores puntuaciones al terminar cada partida y muéstralas en la pantalla de <code>Bienvenida</code>.</p>
+                <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-2 px-3">
+                  <strong>Pistas:</strong> haz que <code>Partida.Lanzar()</code> devuelva <code>int</code> (los puntos obtenidos). En <code>Juego</code>, guarda un array Top 5 (de <code>int</code> o un <code>struct</code> nombre + puntos) y pásalo a <code>Bienvenida</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body small">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-shield-shaded me-1" aria-hidden="true"></i>6.19.15 · Torres defensivas</h3>
+                <p class="mb-2">Añade torres defensivas entre la nave y los enemigos que se vayan rompiendo poco a poco con los disparos (tuyos y enemigos).</p>
+                <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-2 px-3">
+                  <strong>Pistas:</strong> coloca 4 torres en <code>y = 17</code>. Enfoque sencillo: cada <code>TorreDefensiva : Sprite</code> tiene <code>resistencia = 4</code> y al recibir impacto reduce su imagen (<code>####</code> &rarr; <code>###</code> &rarr; <code>##</code> &rarr; <code>#</code> &rarr; inactiva).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: CIERRE Y CHECKLIST -->
+    <section class="deck-slide p-4 p-md-5" data-title="Cierre · Checklist de comprobación final">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Autoevaluación final</span>
+        <span class="small text-body-secondary font-monospace">20 / 20</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Checklist: ¿qué debe tener tu ConsoleInvaders?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Bloque</th>
+                <th>Clases implicadas</th>
+                <th>Comprueba que funciona</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Flujo y menú</strong></td><td><code>Juego</code>, <code>Bienvenida</code>, <code>Partida</code></td><td>Menú Intro/ESC sin partida fantasma y ranking actualizado al volver</td></tr>
+              <tr><td><strong>Jerarquía POO</strong></td><td><code>Sprite</code> &rarr; <code>Nave</code>, <code>Enemigo1..3</code>, <code>Disparo</code>, <code>Ovni</code></td><td>Atributos <code>protected</code>, constructores con <code>: base</code> / <code>: this</code> y <code>override Dibujar()</code></td></tr>
+              <tr><td><strong>Tiempo real</strong></td><td><code>Partida</code>, <code>BloqueDeEnemigos</code></td><td>Enemigos rebotan solos (<code>KeyAvailable</code> + <code>Sleep</code>) sin salirse de <code>0..78</code></td></tr>
+              <tr><td><strong>Combate</strong></td><td><code>Disparo</code>, <code>Marcador</code>, <code>TorreDefensiva</code></td><td>Colisiones solo entre sprites activos, puntuación, vidas, derrota y escudos</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Consejo de trabajo:</strong> prueba, depura y guarda copia tras cada paso antes de empezar el siguiente.</span>
+          <div class="d-flex gap-2 deck-chrome">
+            <a href="./06_poo_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Diapositivas teoría T6</a>
+            <a href="./06_poo.html" class="btn btn-primary btn-sm rounded-pill px-3">Volver al Tema 6</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Taller guiado ConsoleInvaders</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-controller me-2" aria-hidden="true"></i>Índice — Taller guiado ConsoleInvaders</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

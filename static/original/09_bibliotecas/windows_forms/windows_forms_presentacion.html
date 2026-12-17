@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Windows Forms (Interfaces gráficas en C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./windows_forms.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver a WinForms</span>
+        </a>
+        <a href="../09_bibliotecas_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-easel2" aria-hidden="true"></i>Tema 9
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T9 · Compl.</span>Windows Forms (C#)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 13</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Windows Forms en C#">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 2ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">Visual Studio &middot; .NET 8+</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3"><i class="bi bi-window-desktop me-3" aria-hidden="true"></i>Windows Forms en C#</h1>
+        <p class="fs-4 hero-subtitle mb-4">Aplicaciones de escritorio dirigidas por eventos: diseñador visual, controles, contenedores, <code>Dock</code>/<code>Anchor</code>, <code>MessageBox</code> y proyectos guiados</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">1 · Introducción e IDE</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">2 · Controles, Dock y Anchor</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">3 · Eventos y MessageBox</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">4 · Calculadora y Contactos</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Tema 9 (Complemento) &middot; Interfaces gráficas</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 1 INTRODUCCIÓN -->
+    <section class="deck-slide p-4 p-md-5" data-title="1 · Programación dirigida por eventos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1 · Introducción</span>
+        <span class="small text-body-secondary font-monospace">02 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">De la consola secuencial a la programación por eventos</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-6">
+            <div class="card border-secondary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold">Aplicación de Consola</h3>
+                <ul class="mb-0">
+                  <li>El programa marca el orden: pide dato 1, luego dato 2, luego muestra resultado.</li>
+                  <li>Interacción por texto línea a línea.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-primary">Windows Forms (GUI)</h3>
+                <ul class="mb-0">
+                  <li>El <strong>usuario</strong> decide qué hacer y cuándo (clic en botón, escribir texto, cambiar selección).</li>
+                  <li>Tu código responde mediante <strong>manejadores de eventos</strong> (<em>event handlers</em>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 1.1 IDE -->
+    <section class="deck-slide p-4 p-md-5" data-title="1.1 · El entorno visual en Visual Studio">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">1.1 · Creación del proyecto</span>
+        <span class="small text-body-secondary font-monospace">03 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Anatomía del diseñador de Windows Forms</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./windows_forms_img/p04_ide_layout.png" alt="Entorno de diseño Windows Forms en Visual Studio" class="img-fluid rounded deck-img-lg">
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item bg-transparent"><strong>Cuadro de herramientas:</strong> arrastrar controles al formulario.</li>
+              <li class="list-group-item bg-transparent"><strong>Lienzo de diseño:</strong> vista previa del <code>Form1</code>.</li>
+              <li class="list-group-item bg-transparent"><strong>Propiedades (F4):</strong> apariencia, nombre y pestaña de eventos (⚡).</li>
+              <li class="list-group-item bg-transparent"><strong>Código:</strong> <code>Form1.cs</code> (tu lógica) + <code>Form1.Designer.cs</code> (generado automáticamente).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 2.1 PROPIEDADES FORMULARIO -->
+    <section class="deck-slide p-4 p-md-5" data-title="2.1 · Propiedades del formulario">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">2.1 · Formulario</span>
+        <span class="small text-body-secondary font-monospace">04 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Propiedades clave del formulario (<code>Form</code>)</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light"><tr><th>Propiedad</th><th>Para qué sirve</th><th>Valor típico</th></tr></thead>
+            <tbody>
+              <tr><td><code>(Name)</code></td><td>Nombre de la clase en C#</td><td><code>FrmCalculadora</code>, <code>FrmContactos</code></td></tr>
+              <tr><td><code>Text</code></td><td>Título en la barra superior de la ventana</td><td><code>"Calculadora básica"</code></td></tr>
+              <tr><td><code>StartPosition</code></td><td>Dónde aparece al abrirse</td><td><code>CenterScreen</code></td></tr>
+              <tr><td><code>FormBorderStyle</code></td><td>Permite o impide redimensionar</td><td><code>FixedSingle</code> / <code>Sizable</code></td></tr>
+              <tr><td><code>AcceptButton</code> / <code>CancelButton</code></td><td>Botones activados por <kbd>Enter</kbd> / <kbd>Esc</kbd></td><td><code>btnCalcular</code> / <code>btnSalir</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 2.2 CONTROLES HABITUALES -->
+    <section class="deck-slide p-4 p-md-5" data-title="2.2 · Controles más habituales y nomenclatura">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">2.2 · Controles</span>
+        <span class="small text-body-secondary font-monospace">05 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Controles esenciales y convención de nombres</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light"><tr><th>Control</th><th>Prefijo</th><th>Propiedad principal</th><th>Uso habitual</th></tr></thead>
+            <tbody>
+              <tr><td><code>Label</code></td><td><code>lbl</code></td><td><code>Text</code></td><td>Etiquetas fijas y resultados</td></tr>
+              <tr><td><code>TextBox</code></td><td><code>txt</code></td><td><code>Text</code></td><td>Entrada de texto del usuario</td></tr>
+              <tr><td><code>Button</code></td><td><code>btn</code></td><td><code>Text</code> / evento <code>Click</code></td><td>Lanzar acciones</td></tr>
+              <tr><td><code>ComboBox</code></td><td><code>cmb</code></td><td><code>Items</code>, <code>SelectedItem</code></td><td>Desplegable de opciones</td></tr>
+              <tr><td><code>CheckBox</code> / <code>RadioButton</code></td><td><code>chk</code> / <code>rdb</code></td><td><code>Checked</code></td><td>Opciones múltiples / excluyentes</td></tr>
+              <tr><td><code>ListBox</code> / <code>DataGridView</code></td><td><code>lst</code> / <code>dgv</code></td><td><code>Items</code> / <code>DataSource</code></td><td>Listas y tablas de registros</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 2.3 CONTENEDORES -->
+    <section class="deck-slide p-4 p-md-5" data-title="2.3 · Contenedores de diseño">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">2.3 · Contenedores</span>
+        <span class="small text-body-secondary font-monospace">06 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Organizar la interfaz con contenedores</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <div class="row g-3 small">
+          <div class="col-md-6"><div class="card border-primary h-100"><div class="card-body"><h3 class="h6 fw-bold text-primary"><code>GroupBox</code> y <code>Panel</code></h3><p class="mb-0">Agrupan controles relacionados (imprescindible para separar grupos independientes de <code>RadioButton</code>).</p></div></div></div>
+          <div class="col-md-6"><div class="card border-info h-100"><div class="card-body"><h3 class="h6 fw-bold text-info-emphasis"><code>TableLayoutPanel</code></h3><p class="mb-0">Rejilla de filas y columnas proporcionales para formularios limpios y alineados.</p></div></div></div>
+          <div class="col-md-6"><div class="card border-success h-100"><div class="card-body"><h3 class="h6 fw-bold text-success"><code>FlowLayoutPanel</code></h3><p class="mb-0">Coloca botones o tarjetas en flujo horizontal/vertical con salto automático de línea.</p></div></div></div>
+          <div class="col-md-6"><div class="card border-secondary h-100"><div class="card-body"><h3 class="h6 fw-bold"><code>SplitContainer</code> / <code>TabControl</code></h3><p class="mb-0">Paneles redimensionables y pestañas para organizar vistas complejas.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 2.4 DOCK Y ANCHOR -->
+    <section class="deck-slide p-4 p-md-5" data-title="2.4 · Diseño adaptable: Dock y Anchor">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">2.4 · Redimensionado</span>
+        <span class="small text-body-secondary font-monospace">07 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Interfaces que se adaptan al tamaño: <code>Dock</code> vs. <code>Anchor</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./windows_forms_img/p08_dock.png" alt="Propiedad Dock en Windows Forms" class="img-fluid rounded deck-img">
+              <div class="small mt-1"><strong><code>Dock</code>:</strong> acopla el control a un borde o rellena todo (<code>Fill</code>).</div>
+            </div>
+          </div>
+          <div class="col-md-6 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./windows_forms_img/p08_anchor.png" alt="Propiedad Anchor en Windows Forms" class="img-fluid rounded deck-img">
+              <div class="small mt-1"><strong><code>Anchor</code>:</strong> mantiene distancia fija a los bordes elegidos (p. ej. <code>Bottom, Right</code>).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 2.5 PROYECTO CALCULADORA DISEÑO -->
+    <section class="deck-slide p-4 p-md-5" data-title="2.5 · Proyecto guiado: Calculadora (diseño)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">2.5 · Práctica guiada</span>
+        <span class="small text-body-secondary font-monospace">08 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Diseño visual de la Calculadora</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./windows_forms_img/p09_calc_design.png" alt="Diseño de la Calculadora en Windows Forms" class="img-fluid rounded deck-img-lg">
+            </div>
+          </div>
+          <div class="col-md-6 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Controles y nombres claros:</strong>
+              <ul class="mb-0 mt-1">
+                <li><code>txtNum1</code> y <code>txtNum2</code> (<code>TextBox</code>) para los operandos.</li>
+                <li><code>cmbOperacion</code> (<code>ComboBox</code> con <code>DropDownStyle = DropDownList</code> e ítems <code>+, -, *, /</code>).</li>
+                <li><code>btnCalcular</code> (<code>Button</code>) y <code>lblResultado</code> (<code>Label</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 3.1 EVENTOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.1 · Eventos: suscripción y firma">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">3.1 · Eventos</span>
+        <span class="small text-body-secondary font-monospace">09 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Responder a acciones del usuario: manejadores de eventos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Firma estándar de un evento en WinForms</div>
+<pre class="mb-0 p-3"><code><span class="kw">private</span> <span class="kw">void</span> btnCalcular_Click(<span class="kw">object</span> sender, <span class="ty">EventArgs</span> e)
+{
+    <span class="cm">// sender -&gt; control que disparó el evento (btnCalcular)</span>
+    <span class="cm">// e      -&gt; datos extra del evento (tecla, coordenadas...)</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>Truco:</strong> pon primero un buen <code>(Name)</code> al control <strong>antes</strong> de hacer doble clic para generar el evento; así el método nacerá como <code>btnCalcular_Click</code> y no como <code>button1_Click</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 3.2 EVENTOS CALCULADORA -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2 · Lógica de eventos en la Calculadora">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">3.2 · Lógica de eventos</span>
+        <span class="small text-body-secondary font-monospace">10 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Leer controles, validar con <code>TryParse</code> y actualizar la vista</h2>
+      <div class="deck-slide-body">
+        <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+          <div class="code-header px-3 py-1">btnCalcular_Click con validación segura</div>
+<pre class="mb-0 p-3"><code><span class="cf">if</span> (!<span class="kw">double</span>.TryParse(txtNum1.Text, <span class="kw">out</span> <span class="kw">double</span> a) ||
+    !<span class="kw">double</span>.TryParse(txtNum2.Text, <span class="kw">out</span> <span class="kw">double</span> b))
+{
+    <span class="ty">MessageBox</span>.Show(<span class="st">&quot;Introduce dos números válidos.&quot;</span>, <span class="st">&quot;Error&quot;</span>,
+                    <span class="ty">MessageBoxButtons</span>.OK, <span class="ty">MessageBoxIcon</span>.Warning);
+    <span class="cf">return</span>;
+}
+
+<span class="kw">string</span> op = cmbOperacion.SelectedItem?.ToString() ?? <span class="st">&quot;+&quot;</span>;
+<span class="cm">// Calcular según op (vigilando b == 0 en &quot;/&quot;) y mostrar en lblResultado.Text</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 3.3 MESSAGEBOX -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.3 · Cuadros de diálogo (MessageBox y DialogResult)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">3.3 · MessageBox</span>
+        <span class="small text-body-secondary font-monospace">11 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Avisos y confirmaciones con <code>MessageBox.Show</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Pedir confirmación antes de borrar</div>
+<pre class="mb-0 p-3"><code><span class="ty">DialogResult</span> resp = <span class="ty">MessageBox</span>.Show(
+    <span class="st">&quot;¿Seguro que deseas eliminar este contacto?&quot;</span>,
+    <span class="st">&quot;Confirmar borrado&quot;</span>,
+    <span class="ty">MessageBoxButtons</span>.YesNo,
+    <span class="ty">MessageBoxIcon</span>.Question);
+
+<span class="cf">if</span> (resp == <span class="ty">DialogResult</span>.Yes)
+{
+    <span class="cm">// Ejecutar borrado</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              El valor devuelto por <code>MessageBox.Show(...)</code> es un <code>DialogResult</code> (<code>Yes</code>, <code>No</code>, <code>OK</code>, <code>Cancel</code>) que te permite decidir cómo continuar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 4 PROYECTO CONTACTOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="4 · Proyecto final: Agenda de Contactos">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">4 · Proyecto final</span>
+        <span class="small text-body-secondary font-monospace">12 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Proyecto final: Agenda de Contactos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./windows_forms_img/p14_contacts.png" alt="Interfaz del proyecto Agenda de Contactos" class="img-fluid rounded deck-img-lg">
+            </div>
+          </div>
+          <div class="col-md-6 small">
+            <div class="card border-success shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-success mb-2">Objetivos del proyecto</h3>
+                <ul class="mb-2">
+                  <li>Separar la clase modelo <code>Contacto</code> de la interfaz <code>FrmContactos</code>.</li>
+                  <li>Gestionar una <code>List&lt;Contacto&gt;</code> sincronizada con un <code>ListBox</code> (Añadir, Editar, Eliminar con confirmación).</li>
+                  <li><em>Ampliación (3ª Ev. tras Tema 8/10):</em> guardar y cargar la agenda en fichero/JSON.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Especificación:</span>
+        <a href="./windows_forms.html#ej-wf-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Proyecto Agenda de Contactos</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Buenas prácticas en Windows Forms">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen WinForms</span>
+        <span class="small text-body-secondary font-monospace">13 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Reglas de oro para interfaces limpias en WinForms</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <ul class="list-group list-group-flush small">
+          <li class="list-group-item bg-transparent"><strong>Nombra antes de programar:</strong> usa prefijos coherentes (<code>txt*</code>, <code>btn*</code>, <code>lbl*</code>, <code>cmb*</code>, <code>lst*</code>) antes de crear eventos.</li>
+          <li class="list-group-item bg-transparent"><strong>No toques <code>*.Designer.cs</code> a mano:</strong> deja que Visual Studio lo gestione desde el diseñador visual.</li>
+          <li class="list-group-item bg-transparent"><strong>Separa modelo e interfaz:</strong> las clases de negocio (<code>Contacto</code>, <code>Alumno</code>) no deben depender de controles gráficos.</li>
+          <li class="list-group-item bg-transparent"><strong>Valida siempre:</strong> usa <code>TryParse</code> y <code>MessageBox</code> con confirmación antes de acciones destructivas.</li>
+        </ul>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary">Base visual que volverás a usar en el <strong>Tema 11 (Bases de Datos)</strong>.</span>
+          <a href="./windows_forms.html" class="btn btn-primary btn-sm rounded-pill px-3 deck-chrome">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes de WinForms
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Windows Forms en C#</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-window-desktop me-2" aria-hidden="true"></i>Índice — Windows Forms</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 7: Gestión dinámica de memoria (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./07_estructuras_dinamicas.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 7</span>
+        </a>
+        <a href="./programacion_funcional_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-braces" aria-hidden="true"></i>Lambdas y LINQ
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T7</span>Gestión dinámica de memoria (C#)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 15</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 7: Estructuras dinámicas">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 2ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">System.Collections.Generic &middot; .NET 8+</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 7: Gestión dinámica de memoria</h1>
+        <p class="fs-4 hero-subtitle mb-4">Pilas (<code>Stack&lt;T&gt;</code>), colas (<code>Queue&lt;T&gt;</code>), listas (<code>List&lt;T&gt;</code>), diccionarios (<code>SortedList</code>, <code>Dictionary</code>), conjuntos (<code>HashSet</code>, <code>SortedSet</code>) e iteradores</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">7.1–7.3 · Stack y Queue</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">7.4 · List&lt;T&gt;</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">7.5–7.6 · Diccionarios</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">7.7–7.9 · Sets y Complejidad</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 7</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 7.1 POR QUÉ DINÁMICAS -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.1 · ¿Por qué usar estructuras dinámicas?">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">7.1 · Motivación</span>
+        <span class="small text-body-secondary font-monospace">02 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Del array de tamaño fijo a las colecciones genéricas</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-6">
+            <div class="card border-secondary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold">Limitaciones de los arrays</h3>
+                <ul class="mb-0">
+                  <li>Tamaño fijo al crearlos (<code>new T[1000]</code>).</li>
+                  <li>O desperdician memoria o se quedan pequeños.</li>
+                  <li>Insertar o borrar en medio exige desplazar elementos a mano y mantener un contador <code>cantidad</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-primary"><code>System.Collections.Generic</code></h3>
+                <ul class="mb-0">
+                  <li>Crecen y menguan <strong>automáticamente</strong>.</li>
+                  <li><strong>Tipado seguro en compilación</strong> gracias a genéricos (<code>&lt;T&gt;</code>).</li>
+                  <li>Operaciones optimizadas de búsqueda, inserción, ordenación y unicidad ya implementadas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 7.2 STACK -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.2 · Pilas: Stack<T> (LIFO)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">7.2 · Pilas (LIFO)</span>
+        <span class="small text-body-secondary font-monospace">03 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>Stack&lt;T&gt;</code>: el último en entrar es el primero en salir (LIFO)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Push, Pop y Peek</div>
+<pre class="mb-0 p-3"><code><span class="ty">Stack</span>&lt;<span class="kw">string</span>&gt; pila = <span class="kw">new</span> <span class="ty">Stack</span>&lt;<span class="kw">string</span>&gt;();
+pila.Push(<span class="st">&quot;Primero&quot;</span>);
+pila.Push(<span class="st">&quot;Segundo&quot;</span>);
+pila.Push(<span class="st">&quot;Tercero&quot;</span>);
+
+<span class="kw">string</span> cima = pila.Peek();   <span class="cm">// &quot;Tercero&quot; (no extrae)</span>
+<span class="cf">while</span> (pila.Count &gt; <span class="nu">0</span>)
+    <span class="ty">Console</span>.WriteLine(pila.Pop()); <span class="cm">// Tercero, Segundo, Primero</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Usos clásicos:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Historial de <em>Deshacer</em> (<kbd>Ctrl+Z</kbd>).</li>
+                <li>Botón <em>Atrás</em> del navegador.</li>
+                <li>Pila de llamadas de funciones y evaluación de paréntesis.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.2.1–7.2.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 7.3 QUEUE -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.3 · Colas: Queue<T> (FIFO)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">7.3 · Colas (FIFO)</span>
+        <span class="small text-body-secondary font-monospace">04 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>Queue&lt;T&gt;</code>: el primero en entrar es el primero en salir (FIFO)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Enqueue, Dequeue y Peek</div>
+<pre class="mb-0 p-3"><code><span class="ty">Queue</span>&lt;<span class="kw">string</span>&gt; cola = <span class="kw">new</span> <span class="ty">Queue</span>&lt;<span class="kw">string</span>&gt;();
+cola.Enqueue(<span class="st">&quot;Cliente 1&quot;</span>);
+cola.Enqueue(<span class="st">&quot;Cliente 2&quot;</span>);
+cola.Enqueue(<span class="st">&quot;Cliente 3&quot;</span>);
+
+<span class="cf">while</span> (cola.Count &gt; <span class="nu">0</span>)
+    <span class="ty">Console</span>.WriteLine(cola.Dequeue()); <span class="cm">// 1, 2, 3</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Usos clásicos:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Colas de impresión y peticiones de servidor.</li>
+                <li>Turnos de atención por orden de llegada.</li>
+                <li>Búsqueda en anchura (BFS) en grafos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.3.1–7.3.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 7.4 LIST<T> -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.4 · Listas dinámicas: List<T>">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">7.4 · List&lt;T&gt; (1/2)</span>
+        <span class="small text-body-secondary font-monospace">05 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>List&lt;T&gt;</code>: la colección todoterreno de C#</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Operaciones esenciales de List&lt;T&gt;</div>
+<pre class="mb-0 p-3"><code><span class="ty">List</span>&lt;<span class="kw">string</span>&gt; nombres = <span class="kw">new</span> <span class="ty">List</span>&lt;<span class="kw">string</span>&gt;();
+nombres.Add(<span class="st">&quot;Ana&quot;</span>);
+nombres.Add(<span class="st">&quot;Carlos&quot;</span>);
+nombres.Insert(<span class="nu">1</span>, <span class="st">&quot;Bea&quot;</span>);       <span class="cm">// Ana, Bea, Carlos</span>
+
+nombres.Sort();                  <span class="cm">// Ordena in-place</span>
+<span class="kw">int</span> pos = nombres.IndexOf(<span class="st">&quot;Bea&quot;</span>);
+nombres.Remove(<span class="st">&quot;Carlos&quot;</span>);        <span class="cm">// o RemoveAt(0)</span>
+<span class="ty">Console</span>.WriteLine(nombres.Count);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Acceso directo por índice:</strong> <code>nombres[i]</code> funciona igual que en un array (<code>O(1)</code>), pero con tamaño dinámico (<code>.Count</code> en vez de <code>.Length</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.4.1–7.4.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 7.4 FOREACH + REMOVE -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.4 · Trampa común: borrar durante un foreach">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">7.4 · List&lt;T&gt; (2/2)</span>
+        <span class="small text-body-secondary font-monospace">06 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¡Cuidado! No llames a <code>Remove</code> dentro de un <code>foreach</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-danger">Lanza <code>InvalidOperationException</code></h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="cf">foreach</span> (<span class="kw">int</span> n <span class="cf">in</span> lista)
+{
+    <span class="cf">if</span> (n &lt; <span class="nu">0</span>)
+        lista.Remove(n); <span class="cm">// ¡ERROR en ejecución!</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-success">Soluciones seguras</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="cm">// 1. Recorrer al revés con for:</span>
+<span class="cf">for</span> (<span class="kw">int</span> i = lista.Count - <span class="nu">1</span>; i &gt;= <span class="nu">0</span>; i--)
+    <span class="cf">if</span> (lista[i] &lt; <span class="nu">0</span>) lista.RemoveAt(i);
+
+<span class="cm">// 2. Aún mejor con lambda (RemoveAll):</span>
+lista.RemoveAll(n =&gt; n &lt; <span class="nu">0</span>);</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-braces me-1 text-primary" aria-hidden="true"></i>Complemento:</span>
+        <a href="./programacion_funcional_presentacion.html#slide-8" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-easel2 me-1" aria-hidden="true"></i>Ver métodos de List&lt;T&gt; con lambdas</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 7.5 SORTEDLIST -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.5 · Diccionarios ordenados: SortedList<K, V>">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">7.5 · Clave &rarr; Valor ordenado</span>
+        <span class="small text-body-secondary font-monospace">07 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>SortedList&lt;TKey, TValue&gt;</code>: pares ordenados por clave</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Diccionario español-inglés ordenado</div>
+<pre class="mb-0 p-3"><code><span class="ty">SortedList</span>&lt;<span class="kw">string</span>, <span class="kw">string</span>&gt; dic = <span class="kw">new</span>();
+dic.Add(<span class="st">&quot;perro&quot;</span>, <span class="st">&quot;dog&quot;</span>);
+dic.Add(<span class="st">&quot;casa&quot;</span>, <span class="st">&quot;house&quot;</span>);
+dic[<span class="st">&quot;gato&quot;</span>] = <span class="st">&quot;cat&quot;</span>; <span class="cm">// Inserta o sobrescribe</span>
+
+<span class="cf">if</span> (dic.ContainsKey(<span class="st">&quot;casa&quot;</span>))
+    <span class="ty">Console</span>.WriteLine(dic[<span class="st">&quot;casa&quot;</span>]); <span class="cm">// &quot;house&quot;</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Características:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Mantiene las claves <strong>siempre ordenadas</strong> automáticamente.</li>
+                <li>Las claves no pueden repetirse (<code>Add</code> lanza excepción si ya existe; <code>dic[k] = v</code> sobrescribe).</li>
+                <li>Búsqueda por clave en <code>O(log n)</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.5.1–7.5.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 7.6 DICTIONARY -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.6 · Tablas hash: Dictionary<K, V>">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">7.6 · Acceso O(1)</span>
+        <span class="small text-body-secondary font-monospace">08 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>Dictionary&lt;TKey, TValue&gt;</code>: búsqueda ultrarrápida</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">TryGetValue y recorrido con KeyValuePair</div>
+<pre class="mb-0 p-3"><code><span class="ty">Dictionary</span>&lt;<span class="kw">string</span>, <span class="kw">int</span>&gt; edades = <span class="kw">new</span>();
+edades[<span class="st">&quot;Ana&quot;</span>] = <span class="nu">21</span>;
+edades[<span class="st">&quot;Luis&quot;</span>] = <span class="nu">19</span>;
+
+<span class="cf">if</span> (edades.TryGetValue(<span class="st">&quot;Ana&quot;</span>, <span class="kw">out</span> <span class="kw">int</span> edad))
+    <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;Ana tiene {edad}&quot;</span>);
+
+<span class="cf">foreach</span> (<span class="ty">KeyValuePair</span>&lt;<span class="kw">string</span>, <span class="kw">int</span>&gt; par <span class="cf">in</span> edades)
+    <span class="ty">Console</span>.WriteLine(<span class="st">$&quot;{par.Key}: {par.Value}&quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-success bg-success-subtle rounded-3 p-3">
+              <strong>¿<code>Dictionary</code> o <code>SortedList</code>?</strong> Usa <code>Dictionary&lt;K,V&gt;</code> por defecto (búsqueda e inserción en <strong><code>O(1)</code></strong> medio). Elige <code>SortedList</code> solo si necesitas las claves ordenadas.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-6-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.6.1–7.6.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 7.7 ENUMERADORES -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.7 · Recorrido y enumeradores (Ampliación)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">7.7 · Ampliación</span>
+        <span class="small text-body-secondary font-monospace">09 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Cómo recorre <code>foreach</code> cualquier colección: <code>IEnumerator&lt;T&gt;</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Uso directo del enumerador</div>
+<pre class="mb-0 p-3"><code><span class="ty">IEnumerator</span>&lt;<span class="kw">string</span>&gt; it = lista.GetEnumerator();
+<span class="cf">while</span> (it.MoveNext())
+{
+    <span class="ty">Console</span>.WriteLine(it.Current);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Todas las colecciones de <code>System.Collections.Generic</code> implementan <code>IEnumerable&lt;T&gt;</code>, por lo que comparten la misma interfaz de recorrido uniforme (y son compatibles con LINQ).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-journal-text me-1 text-primary" aria-hidden="true"></i>Apuntes:</span>
+        <a href="./07_estructuras_dinamicas.html#sec-7-7" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.7. Recorrido y enumeradores</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 7.8 CONJUNTOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.8 · Conjuntos: HashSet<T> y SortedSet<T>">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">7.8 · Conjuntos (1/2)</span>
+        <span class="small text-body-secondary font-monospace">10 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>HashSet&lt;T&gt;</code> y <code>SortedSet&lt;T&gt;</code>: elementos sin duplicados</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Unicidad automática</div>
+<pre class="mb-0 p-3"><code><span class="ty">HashSet</span>&lt;<span class="kw">string</span>&gt; etiquetas = <span class="kw">new</span>();
+etiquetas.Add(<span class="st">&quot;C#&quot;</span>);      <span class="cm">// true</span>
+etiquetas.Add(<span class="st">&quot;SQL&quot;</span>);     <span class="cm">// true</span>
+etiquetas.Add(<span class="st">&quot;C#&quot;</span>);      <span class="cm">// false (duplicado ignorado)</span>
+
+<span class="ty">SortedSet</span>&lt;<span class="kw">int</span>&gt; ordenados = <span class="kw">new</span>() { <span class="nu">9</span>, <span class="nu">2</span>, <span class="nu">5</span>, <span class="nu">2</span> };
+<span class="cm">// Contiene: 2, 5, 9</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Diferencia rápida:</strong>
+              <ul class="mb-0 mt-1">
+                <li><code>HashSet&lt;T&gt;</code>: sin orden, pertenencia en <code>O(1)</code>.</li>
+                <li><code>SortedSet&lt;T&gt;</code>: siempre ordenado, operaciones en <code>O(log n)</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-8-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.8.1–7.8.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 7.8 OPERACIONES DE CONJUNTOS Y EQUALS -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.8 · Operaciones de conjuntos y Equals/GetHashCode">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">7.8 · Conjuntos (2/2)</span>
+        <span class="small text-body-secondary font-monospace">11 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Operaciones matemáticas y objetos propios en conjuntos</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Unión, intersección y diferencia</div>
+<pre class="mb-0 p-3"><code>a.UnionWith(b);       <span class="cm">// A &cup; B</span>
+a.IntersectWith(b);   <span class="cm">// A &cap; B</span>
+a.ExceptWith(b);      <span class="cm">// A - B</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 h-100">
+              <strong>Con clases propias (<code>Alumno</code>, <code>Producto</code>):</strong> para que <code>HashSet&lt;T&gt;</code> o las claves de <code>Dictionary</code> detecten dos objetos como «iguales» por su contenido (ej. mismo <code>Dni</code>), debes sobrescribir <strong><code>Equals</code> y <code>GetHashCode</code></strong> (o usar <code>record</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-8-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.8.1–7.8.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 7.9 IMITAR PILA CON ARRAYS -->
+    <section class="deck-slide p-4 p-md-5" data-title="7.9 · Imitar una pila con arrays (Ampliación)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">7.9 · Ampliación</span>
+        <span class="small text-body-secondary font-monospace">12 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Entender el interior: implementar una pila con un array</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Idea interna de Stack&lt;T&gt;</div>
+<pre class="mb-0 p-3"><code><span class="kw">class</span> <span class="ty">MiPila</span>
+{
+    <span class="kw">private</span> <span class="kw">string</span>[] datos = <span class="kw">new</span> <span class="kw">string</span>[<span class="nu">100</span>];
+    <span class="kw">private</span> <span class="kw">int</span> cima = <span class="nu">0</span>;
+
+    <span class="kw">public</span> <span class="kw">void</span> Apilar(<span class="kw">string</span> s) =&gt; datos[cima++] = s;
+    <span class="kw">public</span> <span class="kw">string</span> Desapilar()    =&gt; datos[--cima];
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Internamente, tanto <code>List&lt;T&gt;</code> como <code>Stack&lt;T&gt;</code> usan un <strong>array redimensionable</strong> que duplica su capacidad automáticamente cuando se llena.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./07_estructuras_dinamicas.html#ej-7-9-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>7.9.1–7.9.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: COMPLEMENTO LAMBDAS Y LINQ -->
+    <section class="deck-slide p-4 p-md-5" data-title="Complemento T7 · Programación funcional (Lambdas y LINQ)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">Complemento del Tema 7</span>
+        <span class="small text-body-secondary font-monospace">13 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Exprimir las colecciones con Lambdas y LINQ</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+          <div class="code-header px-3 py-1">De bucles largos a consultas declarativas</div>
+<pre class="mb-0 p-3"><code><span class="kw">var</span> aprobados = alumnos
+    .Where(a =&gt; a.Nota &gt;= <span class="nu">5</span>)
+    .OrderByDescending(a =&gt; a.Nota)
+    .Select(a =&gt; a.Nombre)
+    .ToList();</code></pre>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="./programacion_funcional_presentacion.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm rounded-pill px-3">
+            <i class="bi bi-easel2 me-1" aria-hidden="true"></i>Abrir diapositivas de Lambdas y LINQ (16 diap.)
+          </a>
+          <a href="./programacion_funcional.html" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ver apuntes de Programación Funcional
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: TABLA COMPARATIVA -->
+    <section class="deck-slide p-4 p-md-5" data-title="Comparativa · Qué colección elegir">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Guía de selección</span>
+        <span class="small text-body-secondary font-monospace">14 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué colección genérica elegir en cada problema?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small text-center">
+            <thead class="table-light">
+              <tr><th>Colección</th><th>¿Duplicados?</th><th>¿Ordenada?</th><th>Búsqueda</th><th>Caso de uso ideal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>List&lt;T&gt;</code></td><td>Sí</td><td>Por inserción</td><td><code>O(1)</code> índice / <code>O(n)</code> valor</td><td>Lista general con acceso posicional</td></tr>
+              <tr><td><code>Stack&lt;T&gt;</code></td><td>Sí</td><td>LIFO</td><td>Solo cima</td><td>Deshacer, historial, recursión</td></tr>
+              <tr><td><code>Queue&lt;T&gt;</code></td><td>Sí</td><td>FIFO</td><td>Solo frente</td><td>Turnos, tareas pendientes</td></tr>
+              <tr><td><code>Dictionary&lt;K,V&gt;</code></td><td>Claves únicas</td><td>No</td><td><strong><code>O(1)</code></strong> por clave</td><td>Buscar rápido por DNI / ID</td></tr>
+              <tr><td><code>SortedList&lt;K,V&gt;</code></td><td>Claves únicas</td><td>Por clave</td><td><code>O(log n)</code></td><td>Diccionario ordenado</td></tr>
+              <tr><td><code>HashSet&lt;T&gt;</code> / <code>SortedSet&lt;T&gt;</code></td><td><strong>No</strong></td><td>No / Sí</td><td><code>O(1)</code> / <code>O(log n)</code></td><td>Eliminar duplicados y teoría de conjuntos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Cierre del Tema 7">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 7</span>
+        <span class="small text-body-secondary font-monospace">15 / 15</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Ideas clave para dominar las colecciones</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <ul class="list-group list-group-flush small">
+          <li class="list-group-item bg-transparent">Usa siempre el espacio de nombres <code>System.Collections.Generic</code> (evita las colecciones antiguas no genéricas como <code>ArrayList</code> o <code>Hashtable</code>).</li>
+          <li class="list-group-item bg-transparent">Nunca elimines elementos con <code>Remove</code> dentro de un <code>foreach</code>: usa bucle inverso o <code>RemoveAll</code>.</li>
+          <li class="list-group-item bg-transparent">En <code>Dictionary</code>, prefiere <code>TryGetValue</code> para leer de forma segura sin excepciones ni doble búsqueda.</li>
+          <li class="list-group-item bg-transparent">Combina las colecciones del Tema 7 con <strong>Lambdas y LINQ</strong> para filtrar, ordenar y agrupar con código limpio.</li>
+        </ul>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 22 ejercicios de estructuras dinámicas + 7 de Lambdas/LINQ.</span>
+          <div class="d-flex gap-2 deck-chrome">
+            <a href="./programacion_funcional_presentacion.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Diap. Lambdas/LINQ</a>
+            <a href="./07_estructuras_dinamicas.html" class="btn btn-primary btn-sm rounded-pill px-3">Volver al Tema 7</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 7: Estructuras dinámicas</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 7)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

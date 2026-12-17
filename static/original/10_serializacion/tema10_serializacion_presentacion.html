@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 10: Serialización y Persistencia de Objetos (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./tema10_serializacion.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 10</span>
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T10</span>Serialización: Texto, XML y JSON
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 13</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 10: Serialización">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 3ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">XML &middot; System.Text.Json &middot; .NET 8+</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 10: Serialización de objetos</h1>
+        <p class="fs-4 hero-subtitle mb-4">Guardar y recuperar el estado de objetos y colecciones en disco: texto manual, <code>XmlSerializer</code>, <code>JsonSerializer</code> y herencia polimórfica</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">10.1–10.2 · Persistencia</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">10.3 · Texto manual</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">10.4 · XML y XmlInclude</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">10.5 · JSON y Polimorfismo</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 10</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 10.1 - 10.2 PERSISTENCIA -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.1–10.2 · Persistencia y serialización">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">10.1–10.2 · Conceptos</span>
+        <span class="small text-body-secondary font-monospace">02 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué es serializar y deserializar?</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-6">
+            <div class="card border-primary h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-primary"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Serialización</h3>
+                <p class="mb-0">Convertir un objeto o colección en memoria RAM a una secuencia de texto o bytes (XML, JSON...) para <strong>guardarlo en disco</strong> o <strong>enviarlo por red</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-success h-100 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-success"><i class="bi bi-box-arrow-in-left me-1" aria-hidden="true"></i>Deserialización</h3>
+                <p class="mb-0">Proceso inverso: leer ese fichero/cadena y <strong>reconstruir automáticamente</strong> los objetos en memoria con el mismo estado que tenían.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 10.3 TEXTO MANUAL -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.3 · Serialización manual en texto plano">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">10.3 · Texto manual</span>
+        <span class="small text-body-secondary font-monospace">03 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Guardar «a mano» en texto plano (CSV / delimitadores)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="sample-output rounded-3 p-3 small">Alumno;Ana;20;1º DAM
+Profesor;Luis;42;Programación</div>
+          </div>
+          <div class="col-md-6 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>Limitaciones del enfoque manual:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Debes escribir tú mismo el formateo y el <code>Split(';')</code> + conversiones.</li>
+                <li>Se rompe si un texto contiene el separador o saltos de línea.</li>
+                <li>Escala mal con objetos anidados o jerarquías de herencia.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicio:</span>
+        <a href="./tema10_serializacion.html#sec-10-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>10.3.1 · Serializar «a mano»</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 10.4 XML REQUISITOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.4 · Requisitos de XmlSerializer">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">10.4 · XML (1/3)</span>
+        <span class="small text-body-secondary font-monospace">04 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Serializar a XML con <code>System.Xml.Serialization</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Clase compatible con XmlSerializer</div>
+<pre class="mb-0 p-3"><code><span class="kw">public</span> <span class="kw">class</span> <span class="ty">Persona</span>
+{
+    <span class="kw">public</span> <span class="kw">string</span> Nombre { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public</span> <span class="kw">int</span> Edad { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="kw">public</span> Persona() { } <span class="cm">// ¡Obligatorio sin parámetros!</span>
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>3 requisitos obligatorios de <code>XmlSerializer</code>:</strong>
+              <ol class="mb-0 mt-1">
+                <li>La clase debe ser <strong><code>public</code></strong>.</li>
+                <li>Debe tener un <strong>constructor público sin parámetros</strong>.</li>
+                <li>Solo serializa propiedades/campos <strong>públicos con <code>get</code> y <code>set</code></strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 10.4.1 EJEMPLO XML -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.4.1 · Guardar y leer XML con XmlSerializer">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">10.4 · XML (2/3)</span>
+        <span class="small text-body-secondary font-monospace">05 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Serializar y deserializar en XML</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">Guardar (Serialize)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="ty">XmlSerializer</span> xs = <span class="kw">new</span>(<span class="kw">typeof</span>(<span class="ty">Persona</span>));
+<span class="kw">using</span> (<span class="ty">StreamWriter</span> sw = <span class="kw">new</span>(<span class="st">&quot;persona.xml&quot;</span>))
+{
+    xs.Serialize(sw, p);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-success">Recuperar (Deserialize)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="ty">XmlSerializer</span> xs = <span class="kw">new</span>(<span class="kw">typeof</span>(<span class="ty">Persona</span>));
+<span class="kw">using</span> (<span class="ty">StreamReader</span> sr = <span class="kw">new</span>(<span class="st">&quot;persona.xml&quot;</span>))
+{
+    <span class="ty">Persona</span> rec = (<span class="ty">Persona</span>)xs.Deserialize(sr);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicio:</span>
+        <a href="./tema10_serializacion.html#sec-10-4-2" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>10.4.2 · Ejercicio XML</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 10.4.3 HERENCIA EN XML -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.4.3 · Herencia y listas en XML (XmlInclude)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">10.4 · XML (3/3)</span>
+        <span class="small text-body-secondary font-monospace">06 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Polimorfismo en XML: el atributo <code>[XmlInclude]</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Declarar subclases conocidas en la clase base</div>
+<pre class="mb-0 p-3"><code>[<span class="ty">XmlInclude</span>(<span class="kw">typeof</span>(<span class="ty">Alumno</span>))]
+[<span class="ty">XmlInclude</span>(<span class="kw">typeof</span>(<span class="ty">Profesor</span>))]
+<span class="kw">public</span> <span class="kw">class</span> <span class="ty">Persona</span> { ... }
+
+<span class="cm">// Ahora XmlSerializer(typeof(List&lt;Persona&gt;)) guarda ambos tipos</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Sin <code>[XmlInclude]</code>, al serializar una <code>List&lt;Persona&gt;</code> que contiene objetos <code>Alumno</code> se produce <code>InvalidOperationException</code> porque el serializador no conoce las subclases.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./tema10_serializacion.html#sec-10-4-4" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>10.4.4 · Herencia y listas en XML</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 10.5 JSON INTRODUCCIÓN -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.5 · Serialización JSON (System.Text.Json)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">10.5 · JSON (1/4)</span>
+        <span class="small text-body-secondary font-monospace">07 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">El estándar moderno: <code>System.Text.Json</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Serializar y deserializar en 2 líneas</div>
+<pre class="mb-0 p-3"><code><span class="kw">using</span> System.Text.Json;
+
+<span class="kw">string</span> json = <span class="ty">JsonSerializer</span>.Serialize(alumno);
+<span class="ty">File</span>.WriteAllText(<span class="st">&quot;alumno.json&quot;</span>, json);
+
+<span class="kw">string</span> leido = <span class="ty">File</span>.ReadAllText(<span class="st">&quot;alumno.json&quot;</span>);
+<span class="ty">Alumno</span> a = <span class="ty">JsonSerializer</span>.Deserialize&lt;<span class="ty">Alumno</span>&gt;(leido);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="sample-output rounded-3 p-3">{
+  "Nombre": "Ana",
+  "Edad": 20,
+  "Curso": "1º DAM"
+}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 10.5.1 OPCIONES JSON -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.5.1 · JsonSerializerOptions (formato y tildes)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">10.5 · JSON (2/4)</span>
+        <span class="small text-body-secondary font-monospace">08 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">JSON legible: sangrado y caracteres en español</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">using System.Text.Encodings.Web;</div>
+<pre class="mb-0 p-3"><code><span class="kw">var</span> opciones = <span class="kw">new</span> <span class="ty">JsonSerializerOptions</span>
+{
+    WriteIndented = <span class="kw">true</span>,
+    Encoder = <span class="ty">JavaScriptEncoder</span>.UnsafeRelaxedJsonEscaping
+};
+
+<span class="kw">string</span> json = <span class="ty">JsonSerializer</span>.Serialize(lista, opciones);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>¿Por qué el <code>Encoder</code>?</strong> Por defecto, <code>System.Text.Json</code> escapa tildes y <code>ñ</code> como <code>\u00E9</code>. Con <code>UnsafeRelaxedJsonEscaping</code> se guardan directamente como <code>é</code> y <code>ñ</code> en UTF-8.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 10.5.1 LISTAS JSON -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.5.1 · Serializar colecciones List<T> en JSON">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">10.5 · JSON (3/4)</span>
+        <span class="small text-body-secondary font-monospace">09 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Guardar y recuperar <code>List&lt;T&gt;</code> completas en JSON</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">List&lt;Animal&gt; &harr; animales.json</div>
+<pre class="mb-0 p-3"><code><span class="ty">File</span>.WriteAllText(<span class="st">&quot;animales.json&quot;</span>,
+    <span class="ty">JsonSerializer</span>.Serialize(animales, opciones));
+
+<span class="ty">List</span>&lt;<span class="ty">Animal</span>&gt; cargados = <span class="ty">JsonSerializer</span>.Deserialize&lt;<span class="ty">List</span>&lt;<span class="ty">Animal</span>&gt;&gt;(
+    <span class="ty">File</span>.ReadAllText(<span class="st">&quot;animales.json&quot;</span>)) ?? <span class="kw">new</span>();</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              El operador <code>?? new()</code> protege frente a ficheros vacíos o <code>null</code> garantizando que siempre recibes una lista lista para usar.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicio:</span>
+        <a href="./tema10_serializacion.html#sec-10-5-2" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>10.5.2 · Lista de Animales en JSON</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 10.5.3 POLIMORFISMO JSON -->
+    <section class="deck-slide p-4 p-md-5" data-title="10.5.3 · Herencia y polimorfismo en JSON">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">10.5 · JSON (4/4)</span>
+        <span class="small text-body-secondary font-monospace">10 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Polimorfismo en JSON (.NET 7+): <code>[JsonDerivedType]</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Discriminador $type automático</div>
+<pre class="mb-0 p-3"><code>[<span class="ty">JsonPolymorphic</span>(TypeDiscriminatorPropertyName = <span class="st">&quot;$type&quot;</span>)]
+[<span class="ty">JsonDerivedType</span>(<span class="kw">typeof</span>(<span class="ty">Perro</span>), <span class="st">&quot;perro&quot;</span>)]
+[<span class="ty">JsonDerivedType</span>(<span class="kw">typeof</span>(<span class="ty">Gato</span>), <span class="st">&quot;gato&quot;</span>)]
+<span class="kw">public</span> <span class="kw">class</span> <span class="ty">Animal</span> { ... }</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 text-center">
+            <div class="bg-body-tertiary border rounded-3 p-2">
+              <img src="./tema10_serializacion_img/json_polimorfismo.png" alt="Polimorfismo en JSON con discriminador de tipo" class="img-fluid rounded deck-img">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicio:</span>
+        <a href="./tema10_serializacion.html#sec-10-5-4" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>10.5.4 · Animales con herencia en JSON</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: ERRORES FRECUENTES -->
+    <section class="deck-slide p-4 p-md-5" data-title="Errores frecuentes al serializar">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-warning">Resolución de problemas</span>
+        <span class="small text-body-secondary font-monospace">11 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Errores típicos en XML y JSON</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <ul class="list-group list-group-flush small">
+          <li class="list-group-item bg-transparent"><strong>Campos privados sin propiedades públicas:</strong> tanto XML como JSON ignoran campos <code>private</code> por defecto; expón propiedades <code>{ get; set; }</code>.</li>
+          <li class="list-group-item bg-transparent"><strong>Olvidar constructor vacío en XML:</strong> <code>XmlSerializer</code> siempre exige <code>public MiClase() { }</code>.</li>
+          <li class="list-group-item bg-transparent"><strong>Perder propiedades de subclases en JSON:</strong> sin <code>[JsonDerivedType]</code>, al serializar <code>List&lt;Animal&gt;</code> solo se guardan las propiedades de <code>Animal</code>.</li>
+          <li class="list-group-item bg-transparent"><strong>No comprobar <code>File.Exists</code>:</strong> al cargar por primera vez, el archivo aún no existirá.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: COMPARATIVA -->
+    <section class="deck-slide p-4 p-md-5" data-title="Comparativa · Texto manual vs. XML vs. JSON">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Comparativa</span>
+        <span class="small text-body-secondary font-monospace">12 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué formato elegir? Texto manual vs. XML vs. JSON</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small text-center">
+            <thead class="table-light">
+              <tr><th>Criterio</th><th>Texto manual</th><th>XML</th><th>JSON</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tamaño y verbosidad</td><td>Muy compacto</td><td>Alto (etiquetas)</td><td><strong>Compacto y legible</strong></td></tr>
+              <tr><td>Objetos anidados / listas</td><td>Costoso a mano</td><td>Automático</td><td><strong>Automático</strong></td></tr>
+              <tr><td>Polimorfismo</td><td>Manual (etiqueta tipo)</td><td><code>[XmlInclude]</code></td><td><code>[JsonDerivedType]</code></td></tr>
+              <tr><td>Uso en la industria</td><td>Logs / CSV sencillos</td><td>Facturación, configs, legacy</td><td><strong>APIs REST, web, apps modernas</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Cierre del Tema 10">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 10</span>
+        <span class="small text-body-secondary font-monospace">13 / 13</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Resumen rápido del Tema 10</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="bg-body-tertiary border rounded-3 p-3 small">
+          <strong>Regla práctica:</strong> para persistir colecciones locales o intercambiar datos en proyectos nuevos en C#, elige <strong><code>System.Text.Json</code></strong> con <code>WriteIndented = true</code>. Cuando necesites consultas complejas, relaciones entre tablas y concurrencia, da el salto a <strong>Bases de Datos (Tema 11)</strong>.
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 5 ejercicios progresivos (Texto, XML y JSON).</span>
+          <a href="./tema10_serializacion.html" class="btn btn-primary btn-sm rounded-pill px-3 deck-chrome">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes del Tema 10
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 10: Serialización</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 10)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

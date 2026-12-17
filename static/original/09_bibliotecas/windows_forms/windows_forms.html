@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Forms — Tutorial introductorio (C#)</title>
+  <!-- site-nav-assets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <!-- /site-nav-assets -->
+</head>
+<body data-page-id="tema-09-winforms" data-site-root="../..">
+
+<div class="container">
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Tema 9 (Complemento) &middot; Interfaces gráficas en C#</div>
+    <h1>Windows Forms</h1>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Tutorial introductorio: creación de proyectos, controles, contenedores, diseño adaptable y eventos</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./windows_forms_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
+  </header>
+
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
+    <h2>Índice de apartados</h2>
+    <ul>
+      <li class="toc-l2"><a href="#sec-1"><span class="sec-num">1.</span> Introducción</a></li>
+      <li class="toc-l3"><a href="#sec-1-1"><span class="sec-num">1.1.</span> Creación del proyecto</a></li>
+      <li class="toc-l2"><a href="#sec-2"><span class="sec-num">2.</span> Controles y propiedades</a></li>
+      <li class="toc-l3"><a href="#sec-2-1"><span class="sec-num">2.1.</span> Propiedades del formulario</a></li>
+      <li class="toc-l3"><a href="#sec-2-2"><span class="sec-num">2.2.</span> Controles más habituales y nomenclatura</a></li>
+      <li class="toc-l3"><a href="#sec-2-3"><span class="sec-num">2.3.</span> Contenedores de diseño</a></li>
+      <li class="toc-l3"><a href="#sec-2-4"><span class="sec-num">2.4.</span> Dock y Anchor</a></li>
+      <li class="toc-l3"><a href="#sec-2-5"><span class="sec-num">2.5.</span> Proyecto guiado: Calculadora (diseño)</a></li>
+      <li class="toc-l2"><a href="#sec-3"><span class="sec-num">3.</span> Eventos</a></li>
+      <li class="toc-l3"><a href="#sec-3-1"><span class="sec-num">3.1.</span> Elegir un evento: vista de diseño y código</a></li>
+      <li class="toc-l3"><a href="#sec-3-2"><span class="sec-num">3.2.</span> Eventos en nuestra Calculadora</a></li>
+      <li class="toc-l3"><a href="#sec-3-3"><span class="sec-num">3.3.</span> Mostrar mensajes con MessageBox</a></li>
+      <li class="toc-l2"><a href="#sec-4"><span class="sec-num">4.</span> Proyecto final: Contactos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 1. INTRODUCCIÓN ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-1">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">1.</span> Introducción</h2>
+    <p>Una vez dominados los fundamentos del lenguaje C# (estructuras de control, arrays, colecciones, entrada/salida y programación orientada a objetos), damos un paso más: dejar atrás la consola para crear aplicaciones gráficas basadas en ventanas.</p>
+    <p>La programación gráfica consiste en desarrollar <strong>interfaces gráficas de usuario</strong> (<em>GUI</em>). En C# estas aplicaciones se construyen a partir de <strong>formularios</strong> (<em>forms</em>), es decir, ventanas que contienen distintos controles (menús, botones, cuadros de texto, listas...). Para desarrollarlas en Visual Studio utilizaremos <strong>Windows Forms</strong>, una biblioteca integrada en el propio entorno con diseñador visual.</p>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-1-1"><span class="sec-num">1.1.</span> Creación del proyecto</h3>
+    <p>Para crear una aplicación de escritorio en Visual Studio, vamos al menú <strong>Archivo &rarr; Nuevo &rarr; Proyecto</strong> (<em>File &gt; New &gt; Project</em>) y elegimos la plantilla <strong>Aplicación de Windows Forms</strong> (<em>Windows Forms App</em>) en C#.</p>
+
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>Plantilla en Visual Studio moderno:</strong> al buscar <em>Windows Forms</em> verás dos plantillas parecidas. Elige siempre <strong>Aplicación de Windows Forms</strong> (basada en <strong>.NET 8 / .NET moderno</strong>) y no la versión clásica <em>(.NET Framework)</em>, salvo que un proyecto antiguo lo requiera explícitamente.</p>
+    </div>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p03_new_project.png" alt="Diálogo de creación de un proyecto Windows Forms Application en Visual Studio">
+      <figcaption class="figure-caption mt-2 small">Selección de la plantilla Windows Forms Application al crear el proyecto en Visual Studio.</figcaption>
+    </figure>
+
+    <p>Al crear el proyecto se generan automáticamente un punto de entrada (<code>Program.cs</code>) y un formulario principal gestionado por la clase <code>Form1.cs</code> (puedes renombrar cualquier archivo o clase haciendo clic derecho sobre él en el Explorador de soluciones y eligiendo <em>Cambiar nombre</em>).</p>
+    <p>En el área principal del entorno (centro-izquierda) aparece la vista de diseño visual del formulario, que editaremos arrastrando controles y ajustando propiedades:</p>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p04_ide_layout.png" alt="Entorno de trabajo de Visual Studio con Form1 en vista de diseño, Solution Explorer y Properties">
+      <figcaption class="figure-caption mt-2 small">Área de trabajo en Visual Studio: diseñador visual (<code>Form1.cs [Design]</code>), Explorador de soluciones y panel de Propiedades.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ==================== 2. CONTROLES Y PROPIEDADES ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-2">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">2.</span> Controles y propiedades</h2>
+    <p>Una vez creado el formulario principal, podemos personalizarlo añadiendo controles (botones, etiquetas, cajas de texto, desplegables...) y modificando sus propiedades (colores, tipografía, tamaños, comportamiento).</p>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-1"><span class="sec-num">2.1.</span> Propiedades del formulario</h3>
+    <p>Si hacemos clic sobre el formulario principal en la vista de diseño, veremos todas sus propiedades en el panel <strong>Propiedades</strong> (esquina inferior derecha):</p>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p05_form_props.png" alt="Panel de propiedades del formulario principal mostrando Size, StartPosition y Text">
+      <figcaption class="figure-caption mt-2 small">Propiedades del formulario principal (<code>System.Windows.Forms.Form</code>) en el panel inferior derecho.</figcaption>
+    </figure>
+
+    <p>Algunas de las propiedades más interesantes de un formulario son:</p>
+    <ul>
+      <li><strong><code>Text</code>:</strong> título que aparece en la barra superior de la ventana.</li>
+      <li><strong><code>BackColor</code>:</strong> color de fondo del formulario.</li>
+      <li><strong><code>BackgroundImage</code>:</strong> imagen de fondo (opcional).</li>
+      <li><strong><code>ForeColor</code>:</strong> color de primer plano (texto) por defecto.</li>
+      <li><strong><code>MinimumSize</code> y <code>MaximumSize</code>:</strong> tamaño mínimo y máximo permitido al redimensionar la ventana.</li>
+      <li><strong><code>Size</code>:</strong> tamaño inicial de la ventana (debe estar comprendido entre <code>MinimumSize</code> y <code>MaximumSize</code>).</li>
+      <li><strong><code>StartPosition</code>:</strong> posición inicial en la pantalla (por ejemplo, <code>CenterScreen</code> para centrarla).</li>
+      <li><strong><code>WindowState</code>:</strong> estado inicial de la ventana (<code>Normal</code>, <code>Minimized</code> o <code>Maximized</code>).</li>
+    </ul>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-2"><span class="sec-num">2.2.</span> Controles más habituales</h3>
+    <p>Para ver los controles disponibles debemos abrir el <strong>Cuadro de herramientas</strong> (<em>Toolbox</em>), situado normalmente en la pestaña lateral izquierda:</p>
+
+    <div class="figure-grid">
+      <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+        <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p06_toolbox_1.png" alt="Pestaña Toolbox en el lateral izquierdo de Visual Studio">
+        <figcaption class="figure-caption mt-2 small">Acceso a la pestaña <em>Toolbox</em> (Cuadro de herramientas).</figcaption>
+      </figure>
+      <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+        <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p06_toolbox_2.png" alt="Lista de controles de Windows Forms en el Cuadro de herramientas">
+        <figcaption class="figure-caption mt-2 small">Controles disponibles dentro de <em>All Windows Forms</em>.</figcaption>
+      </figure>
+    </div>
+
+    <p>Entre los controles más utilizados en Windows Forms destacan:</p>
+    <ul>
+      <li><strong><code>Button</code>:</strong> botones de acción (<em>Aceptar</em>, <em>Cancelar</em>, <em>Guardar</em>...).</li>
+      <li><strong><code>CheckBox</code>:</strong> casillas de verificación para activar o desactivar opciones independientes.</li>
+      <li><strong><code>ComboBox</code>:</strong> listas desplegables para elegir una opción entre varias.</li>
+      <li><strong><code>Label</code>:</strong> etiquetas de texto fijo o explicativo junto a otros controles.</li>
+      <li><strong><code>ListBox</code>:</strong> cuadro de lista visible que muestra una colección de elementos.</li>
+      <li><strong><code>PictureBox</code>:</strong> contenedor para mostrar imágenes en el formulario.</li>
+      <li><strong><code>RadioButton</code>:</strong> botones de opción excluyentes (solo puede estar marcado uno dentro de un mismo contenedor).</li>
+      <li><strong><code>TextBox</code>:</strong> cuadros de entrada de texto de una sola línea o multilínea.</li>
+    </ul>
+    <p>Para añadir cualquiera de estos controles basta con seleccionarlo en el Cuadro de herramientas y arrastrarlo al formulario. Cuando ya hay otros controles colocados, Visual Studio muestra guías visuales de alineación para distribuirlos con precisión.</p>
+
+    <h4 class="section-h4 h5 fw-bold">2.2.1. Propiedades comunes de los controles</h4>
+    <p>Cada control comparte muchas propiedades con el formulario (<code>BackColor</code>, <code>ForeColor</code>, <code>Font</code>, <code>Text</code>, <code>Size</code>...) e incorpora otras específicas muy útiles, como <code>Visible</code> (muestra u oculta el control) o <code>Enabled</code> (habilita o deshabilita la interacción del usuario).</p>
+
+    <h4 class="section-h4 h5 fw-bold">2.2.2. La propiedad <code>(Name)</code> y convenciones de nomenclatura</h4>
+    <p>Entre todas las propiedades hay una fundamental: <strong><code>(Name)</code></strong> (aparece al principio del panel de propiedades). Define el <strong>identificador de variable</strong> con el que nos referiremos a ese control desde nuestro código C#.</p>
+
+    <figure class="doc-figure compact figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p07_name_prop.png" alt="Propiedad (Name) de un botón en el panel de propiedades">
+      <figcaption class="figure-caption mt-2 small">Propiedad <code>(Name)</code> seleccionada para asignar un identificador descriptivo al control.</figcaption>
+    </figure>
+
+    <p>Aunque podemos usar cualquier identificador válido en C#, conviene seguir una convención con prefijos cortos según el tipo de control para localizarlos fácilmente en IntelliSense:</p>
+
+    <div class="table-wrap table-responsive my-3">
+      <table class="data-table table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Prefijo</th>
+            <th>Tipo de control</th>
+            <th>Ejemplo de <code>(Name)</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>btn</code></td><td><code>Button</code></td><td><code>btnAceptar</code>, <code>btnGo</code></td></tr>
+          <tr><td><code>txt</code></td><td><code>TextBox</code></td><td><code>txtNombre</code>, <code>txtNumber1</code></td></tr>
+          <tr><td><code>lbl</code></td><td><code>Label</code></td><td><code>lblResultado</code>, <code>lblResult</code></td></tr>
+          <tr><td><code>chk</code></td><td><code>CheckBox</code></td><td><code>chkRecordar</code></td></tr>
+          <tr><td><code>rdo</code></td><td><code>RadioButton</code></td><td><code>rdoTarjeta</code></td></tr>
+          <tr><td><code>cmb</code></td><td><code>ComboBox</code></td><td><code>cmbOperador</code>, <code>cmbOperator</code></td></tr>
+          <tr><td><code>lst</code></td><td><code>ListBox</code></td><td><code>lstContactos</code></td></tr>
+          <tr><td><code>pic</code></td><td><code>PictureBox</code></td><td><code>picLogo</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-3"><span class="sec-num">2.3.</span> Contenedores de diseño</h3>
+    <p>Los <strong>contenedores</strong> (<em>containers</em>) son controles especiales que permiten agrupar otros controles y tratarlos como una unidad (moverlos juntos, mostrar un borde común o distribuirlos automáticamente):</p>
+    <ul>
+      <li><strong><code>FlowLayoutPanel</code>:</strong> organiza los controles internos automáticamente de izquierda a derecha y de arriba abajo, saltando de línea si falta espacio.</li>
+      <li><strong><code>GroupBox</code>:</strong> agrupa controles visualmente bajo un borde y un título común (muy útil también para aislar grupos de <code>RadioButton</code>).</li>
+      <li><strong><code>Panel</code>:</strong> panel sencillo (sin título) para agrupar controles, desplazarlos como bloque o añadir barras de desplazamiento.</li>
+      <li><strong><code>SplitContainer</code>:</strong> divide un área en dos paneles separados por una barra redimensionable.</li>
+      <li><strong><code>TabControl</code>:</strong> crea interfaces organizadas en pestañas.</li>
+      <li><strong><code>TableLayoutPanel</code>:</strong> distribuye los controles en una rejilla de filas y columnas con anchos/altos fijos, porcentuales o automáticos. <em>(Si necesitas mostrar tablas de datos con encabezados de columna editables, el control adecuado es <code>DataGridView</code> o <code>ListView</code>.)</em></li>
+    </ul>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-4"><span class="sec-num">2.4.</span> <code>Dock</code> y <code>Anchor</code></h3>
+    <p>Si simplemente colocamos controles en posiciones fijas dentro del formulario, al redimensionar la ventana quedarán descolocados o dejarán huecos vacíos. Para que la interfaz se adapte correctamente al tamaño de la ventana, todos los controles y contenedores disponen de dos propiedades clave:</p>
+    <ul>
+      <li><strong><code>Dock</code> (acoplar):</strong> pega el control a uno de los bordes de su contenedor (<code>Top</code>, <code>Bottom</code>, <code>Left</code>, <code>Right</code>) o hace que ocupe todo el espacio disponible (<code>Fill</code>). Al cambiar el tamaño de la ventana, el control se estira automáticamente con esa zona.</li>
+      <li><strong><code>Anchor</code> (anclar):</strong> fija a qué bordes del contenedor mantiene una distancia constante el control. Si se ancla simultáneamente a bordes opuestos (por ejemplo <code>Left</code> y <code>Right</code>), el control crecerá o encogerá horizontalmente al redimensionar la ventana.</li>
+    </ul>
+
+    <div class="figure-grid">
+      <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+        <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p08_dock.png" alt="Selector gráfico de la propiedad Dock en Visual Studio">
+        <figcaption class="figure-caption mt-2 small">Selector visual de la propiedad <code>Dock</code>.</figcaption>
+      </figure>
+      <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+        <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p08_anchor.png" alt="Selector gráfico de la propiedad Anchor en Visual Studio">
+        <figcaption class="figure-caption mt-2 small">Selector visual de la propiedad <code>Anchor</code>.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-2-5"><span class="sec-num">2.5.</span> Proyecto guiado: Calculadora (diseño)</h3>
+    <p>Vamos a crear una pequeña aplicación Windows Forms llamada <strong>Calculator</strong>. Añade al formulario dos <code>TextBox</code>, un <code>ComboBox</code>, un <code>Button</code> y una <code>Label</code> distribuidos de forma similar a esta imagen:</p>
+
+    <figure class="doc-figure compact figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p09_calc_design.png" alt="Diseño visual del formulario de la Calculadora con dos TextBox, ComboBox, botón Go y etiqueta Result">
+      <figcaption class="figure-caption mt-2 small">Aspecto inicial del formulario <em>Calculator</em> en la vista de diseño.</figcaption>
+    </figure>
+
+    <p><strong>1. Configura las propiedades visuales:</strong></p>
+    <ul>
+      <li>Establece el título (<code>Text</code>) del formulario a <code>Calculator</code> y su color de fondo (<code>BackColor</code>) a un gris oscuro suave.</li>
+      <li>Cambia el texto (<code>Text</code>) del botón a <code>Go</code>.</li>
+      <li>Cambia el texto de la etiqueta a <code>Result</code> y ajusta su fuente (<code>Font</code>) para que el resultado se lea con claridad.</li>
+      <li>Abre la propiedad <code>Items</code> del <code>ComboBox</code> e introduce los cuatro operadores, uno por línea: <code>+</code>, <code>-</code>, <code>*</code> y <code>/</code> (opcionalmente fija <code>DropDownStyle = DropDownList</code> para impedir que el usuario escriba texto libre).</li>
+    </ul>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p09_combo_items.png" alt="Editor de colección de cadenas del ComboBox con +, -, *, /">
+      <figcaption class="figure-caption mt-2 small">Edición de la propiedad <code>Items</code> del <code>ComboBox</code> con los cuatro operadores aritméticos.</figcaption>
+    </figure>
+
+    <p><strong>2. Asigna un <code>(Name)</code> descriptivo a cada control:</strong></p>
+    <ul>
+      <li>Cuadro de texto izquierdo: <code>txtNumber1</code></li>
+      <li>Cuadro de texto derecho: <code>txtNumber2</code></li>
+      <li>Desplegable de operador: <code>cmbOperator</code></li>
+      <li>Botón de cálculo: <code>btnGo</code></li>
+      <li>Etiqueta de resultado: <code>lblResult</code></li>
+    </ul>
+
+    <p><strong>3. Configura el anclaje (<code>Anchor</code>) y límites de tamaño:</strong></p>
+    <ul>
+      <li><code>txtNumber1</code>: anclado a <code>Top, Left</code>.</li>
+      <li><code>txtNumber2</code>: anclado a <code>Top, Right</code>.</li>
+      <li><code>cmbOperator</code> y <code>btnGo</code>: anclados a <code>Top, Left, Right</code>.</li>
+      <li><code>lblResult</code>: anclada a <code>Bottom, Left, Right</code>.</li>
+      <li>En el formulario, establece <code>Size = 400; 300</code>, <code>MinimumSize = 300; 200</code> y <code>MaximumSize = 500; 500</code>.</li>
+    </ul>
+    <p>Ejecuta ya la aplicación (<strong>F5</strong>) y comprueba cómo se recolocan los controles al redimensionar la ventana. Todavía no calculará nada hasta que programemos los eventos en el siguiente apartado.</p>
+  </section>
+
+  <!-- ==================== 3. EVENTOS ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-3">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">3.</span> Eventos</h2>
+    <p>Los <strong>eventos</strong> son lo que da vida a una aplicación gráfica: bloques de código (métodos manejadores) que se ejecutan automáticamente cuando ocurre una acción del usuario o del sistema (hacer clic en un botón, pulsar una tecla, modificar un texto, cerrar una ventana...).</p>
+    <p>Para ver los eventos disponibles de cualquier control o formulario, pulsa el icono del <strong>rayo</strong> en la barra superior del panel de Propiedades:</p>
+
+    <figure class="doc-figure compact figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p11_events_tab.png" alt="Icono del rayo seleccionado en la pestaña de Eventos del panel de propiedades">
+      <figcaption class="figure-caption mt-2 small">Pestaña de Eventos (icono del rayo) en el panel de propiedades de <code>btnGo</code>.</figcaption>
+    </figure>
+
+    <p>Entre los eventos más utilizados se encuentran <code>Click</code> (al hacer clic en el control), <code>KeyPress</code> / <code>KeyDown</code> (al pulsar una tecla), <code>TextChanged</code> (cuando cambia el texto de un <code>TextBox</code>), <code>SelectedIndexChanged</code> (al cambiar la selección de un <code>ComboBox</code> o <code>ListBox</code>) y <code>Load</code> (al cargar el formulario).</p>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-1"><span class="sec-num">3.1.</span> Elegir un evento: vista de diseño y vista de código</h3>
+    <p>Al hacer doble clic sobre cualquier evento de la lista (por ejemplo, <code>Click</code> en <code>btnGo</code>), Visual Studio abre la vista de código del formulario (<code>Form1.cs</code>, sin el sufijo <code>[Design]</code>) y genera automáticamente el método manejador vacío:</p>
+
+    <figure class="doc-figure figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p11_code_view.png" alt="Vista de código Form1.cs con el constructor y el método btnGo_Click generado automáticamente">
+      <figcaption class="figure-caption mt-2 small">Vista de código con el método <code>btnGo_Click(object sender, EventArgs e)</code> listo para programar.</figcaption>
+    </figure>
+
+    <p>Dentro de ese método podemos acceder a todos los controles del formulario mediante su propiedad <code>(Name)</code>. Toda la configuración visual (controles, propiedades y enlaces a eventos) la mantiene automáticamente Visual Studio dentro del archivo parcial <code>Form1.Designer.cs</code> (en el método <code>InitializeComponent</code>). Por ejemplo, al crear el evento <code>Click</code> de <code>btnGo</code>, Visual Studio añade automáticamente esta línea en <code>Form1.Designer.cs</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Form1.Designer.cs (generado automáticamente)</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">this</span>.btnGo.Click += <span class="kw">new</span> <span class="ty">System</span>.<span class="ty">EventHandler</span>(<span class="kw">this</span>.btnGo_Click);</code></pre>
+    </div>
+
+    <h4 class="section-h4 h5 fw-bold">3.1.1. Evento por defecto</h4>
+    <p>Cada control tiene un <strong>evento predeterminado</strong> (en un <code>Button</code> es <code>Click</code>; en un <code>TextBox</code> es <code>TextChanged</code>; en un <code>Form</code> es <code>Load</code>). Si haces doble clic directamente sobre el control en la vista de diseño, Visual Studio crea o abre automáticamente ese evento por defecto.</p>
+
+    <h4 class="section-h4 h5 fw-bold">3.1.2. Cómo eliminar un evento correctamente</h4>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <p><strong>No borres solo el método en <code>Form1.cs</code>:</strong> si lo haces, <code>Form1.Designer.cs</code> seguirá referenciándolo y el diseñador dará error de compilación. La forma más segura es:</p>
+      <ol>
+        <li>En la vista de diseño, selecciona el control, abre la pestaña de <strong>Eventos</strong> (icono del rayo), borra el nombre del método en el evento correspondiente y pulsa <strong>Intro</strong> (o clic derecho &rarr; <em>Restablecer</em>).</li>
+        <li>Si el método quedó vacío en <code>Form1.cs</code>, Visual Studio suele eliminarlo automáticamente; si contenía código, ya podrás borrarlo de <code>Form1.cs</code> sin romper el diseñador.</li>
+      </ol>
+    </div>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-2"><span class="sec-num">3.2.</span> Eventos en nuestra Calculadora</h3>
+    <p>Volviendo al proyecto <em>Calculator</em>, crea el evento <code>Click</code> sobre <code>btnGo</code>. En su interior validaremos las entradas (usando <code>double.TryParse</code> para admitir decimales y evitar excepciones por texto vacío o no numérico), comprobaremos que haya un operador elegido y que no se divida entre cero, y mostraremos el resultado en <code>lblResult</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Evento btnGo_Click en Form1.cs</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="kw">private</span> <span class="kw">void</span> btnGo_Click(<span class="kw">object</span> sender, <span class="ty">EventArgs</span> e)
+{
+    <span class="cm">// 1. Validar que los dos cuadros de texto contengan números válidos</span>
+    <span class="cf">if</span> (!<span class="kw">double</span>.TryParse(txtNumber1.Text, <span class="kw">out</span> <span class="kw">double</span> number1) ||
+        !<span class="kw">double</span>.TryParse(txtNumber2.Text, <span class="kw">out</span> <span class="kw">double</span> number2))
+    {
+        <span class="ty">MessageBox</span>.Show(<span class="st">&quot;Introduce dos números válidos.&quot;</span>, <span class="st">&quot;Error de entrada&quot;</span>,
+            <span class="ty">MessageBoxButtons</span>.OK, <span class="ty">MessageBoxIcon</span>.Warning);
+        <span class="cf">return</span>;
+    }
+
+    <span class="cm">// 2. Comprobar que se ha elegido un operador en el ComboBox</span>
+    <span class="cf">if</span> (cmbOperator.SelectedItem == <span class="kw">null</span>)
+    {
+        <span class="ty">MessageBox</span>.Show(<span class="st">&quot;No se ha seleccionado ningún operador.&quot;</span>, <span class="st">&quot;Aviso&quot;</span>,
+            <span class="ty">MessageBoxButtons</span>.OK, <span class="ty">MessageBoxIcon</span>.Warning);
+        <span class="cf">return</span>;
+    }
+
+    <span class="kw">string</span> selOperator = cmbOperator.SelectedItem.ToString();
+    <span class="kw">double</span> resultado;
+
+    <span class="cf">switch</span> (selOperator)
+    {
+        <span class="cf">case</span> <span class="st">&quot;+&quot;</span>:
+            resultado = number1 + number2;
+            <span class="cf">break</span>;
+        <span class="cf">case</span> <span class="st">&quot;-&quot;</span>:
+            resultado = number1 - number2;
+            <span class="cf">break</span>;
+        <span class="cf">case</span> <span class="st">&quot;*&quot;</span>:
+            resultado = number1 * number2;
+            <span class="cf">break</span>;
+        <span class="cf">case</span> <span class="st">&quot;/&quot;</span>:
+            <span class="cf">if</span> (number2 == <span class="nu">0</span>)
+            {
+                <span class="ty">MessageBox</span>.Show(<span class="st">&quot;No se puede dividir entre cero.&quot;</span>, <span class="st">&quot;Error matemático&quot;</span>,
+                    <span class="ty">MessageBoxButtons</span>.OK, <span class="ty">MessageBoxIcon</span>.Error);
+                <span class="cf">return</span>;
+            }
+            resultado = number1 / number2;
+            <span class="cf">break</span>;
+        <span class="kw">default</span>:
+            <span class="cf">return</span>;
+    }
+
+    lblResult.Text = resultado.ToString();
+}</code></pre>
+    </div>
+    <p>Ejecuta de nuevo la aplicación y comprueba tanto las cuatro operaciones como los casos de error (campos vacíos, texto no numérico, operador sin seleccionar o división entre cero).</p>
+
+    <h3 class="section-h3 h4 fw-bold" id="sec-3-3"><span class="sec-num">3.3.</span> Mostrar mensajes con <code>MessageBox</code></h3>
+    <p>En una aplicación de escritorio ya no podemos avisar al usuario mediante <code>Console.WriteLine</code>. Para mostrar alertas, errores o preguntas de confirmación en una ventana emergente utilizamos el método estático <code>MessageBox.Show</code>, que cuenta con múltiples sobrecargas para personalizar título, botones e icono:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+      <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+        <span>Uso de MessageBox.Show</span>
+        <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+      </div>
+      <pre class="mb-0 p-3"><code><span class="cm">// Mensaje sencillo</span>
+<span class="ty">MessageBox</span>.Show(<span class="st">&quot;No se ha seleccionado ningún operador.&quot;</span>);
+
+<span class="cm">// Sobrecarga con título, botones, icono y comprobación de la respuesta</span>
+<span class="ty">DialogResult</span> respuesta = <span class="ty">MessageBox</span>.Show(
+    <span class="st">&quot;¿Deseas eliminar el contacto seleccionado?&quot;</span>,
+    <span class="st">&quot;Confirmar borrado&quot;</span>,
+    <span class="ty">MessageBoxButtons</span>.YesNo,
+    <span class="ty">MessageBoxIcon</span>.Question);
+
+<span class="cf">if</span> (respuesta == <span class="ty">DialogResult</span>.Yes)
+{
+    <span class="cm">// Ejecutar el borrado</span>
+}</code></pre>
+    </div>
+    <p>Puedes consultar todas las sobrecargas y opciones (<code>MessageBoxButtons</code>, <code>MessageBoxIcon</code> y <code>DialogResult</code>) en la <a class="ext-link" href="https://learn.microsoft.com/es-es/dotnet/api/system.windows.forms.messagebox.show" target="_blank" rel="noopener noreferrer">documentación oficial de MessageBox.Show en Microsoft Learn</a>.</p>
+  </section>
+
+  <!-- ==================== 4. PROYECTO FINAL ==================== -->
+  <section class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4" id="sec-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">4.</span> Proyecto final: Contactos</h2>
+    <p>Para poner en práctica todo lo visto en este tutorial, crea una aplicación Windows Forms llamada <strong>Contactos</strong> con un aspecto similar al siguiente:</p>
+
+    <figure class="doc-figure compact figure d-block text-center bg-body-tertiary border rounded-3 p-3 my-3">
+      <img class="img-fluid rounded mx-auto d-block" src="windows_forms_img/p14_contacts.png" alt="Captura del proyecto final Contacts con campos Nombre, Edad, Teléfono, botón Add, ListBox y botón Remove">
+      <figcaption class="figure-caption mt-2 small">Diseño orientativo de la aplicación <em>Contactos</em>.</figcaption>
+    </figure>
+
+    <div id="ej-wf-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+      <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Especificación del proyecto — Agenda de Contactos</div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Diseño</span>
+        <div class="exercise-body flex-grow-1 min-w-0">
+          La interfaz debe incluir:
+          <ul>
+            <li>Tres etiquetas (<code>Label</code>) y tres cuadros de texto (<code>TextBox</code>) en la parte superior para <em>Nombre</em>, <em>Edad</em> y <em>Teléfono</em>.</li>
+            <li>Un botón <strong>Añadir</strong> (<code>btnAnadir</code>) debajo de los campos de entrada.</li>
+            <li>Un cuadro de lista (<code>ListBox</code>) debajo del botón Añadir.</li>
+            <li>Un botón <strong>Eliminar</strong> (<code>btnEliminar</code>) debajo del <code>ListBox</code>.</li>
+            <li>Configura correctamente <code>Anchor</code> y <code>MinimumSize</code> para que la ventana sea redimensionable sin descolocar los controles.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Modelo</span>
+        <div class="exercise-body flex-grow-1 min-w-0">Crea en el proyecto tu propia clase <code>Contacto</code> con tres propiedades: <code>Nombre</code> (<code>string</code>), <code>Edad</code> (<code>int</code>) y <code>Telefono</code> (<code>string</code>). Sobrescribe su método <code>ToString()</code> para que cada elemento se muestre en el <code>ListBox</code> con el formato <code>Nombre (Edad): Teléfono</code> (por ejemplo, <code>Juan Ramírez (44): 615123456</code>).</div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Eventos</span>
+        <div class="exercise-body flex-grow-1 min-w-0">
+          <ul>
+            <li><strong>Botón Añadir:</strong> comprueba que ningún campo esté vacío y que la edad sea un entero válido (<code>int.TryParse</code>); si hay algún error, avisa con <code>MessageBox.Show</code>. Si todo es correcto, crea un objeto <code>Contacto</code>, añádelo a <code>lstContactos.Items</code> y limpia los cuadros de texto.</li>
+            <li><strong>Botón Eliminar:</strong> si hay algún elemento seleccionado en el <code>ListBox</code> (<code>SelectedIndex != -1</code>), elimínalo de la lista.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+        <span class="exercise-id">Persistencia</span>
+        <div class="exercise-body flex-grow-1 min-w-0"><em>(Ampliación — tras ver el <a href="../../08_ficheros/08_ficheros.html">Tema 8: Ficheros</a>)</em>: guarda los contactos en un fichero de texto (por ejemplo, una línea por contacto con los campos separados por <code>;</code>) cada vez que se añada o elimine un contacto, y carga automáticamente los contactos existentes al arrancar la aplicación (evento <code>Load</code> del formulario).</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
+    Windows Forms (Tutorial introductorio) &middot; Adaptado del material de IES San Vicente (CC BY-NC-SA 4.0)
+  </footer>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-hint">Haz clic en cualquier lugar o pulsa Esc para cerrar</div>
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-block').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('figure.doc-figure img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
+
+<!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/site-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<!-- /site-nav-scripts -->
+</body>
+</html>

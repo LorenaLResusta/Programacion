@@ -1,0 +1,111 @@
+﻿@model IEnumerable<MvcAcademia.Models.Alumno>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Dni)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Apellidos)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Poblacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Telefono)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Dni)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Apellidos)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Poblacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Telefono)
+            </td>
+            <td>
+                <!--
+    <a id="editar_encuesta" asp-action="Edit" asp-route-id="@item.Id">Edit</a> 
+    -->
+                <!-- <a asp-action="EditJson" asp-route-id="@item.Id" >Edit</a> -->
+                <a href="" id="editar_encuesta_@item.Id" data-id=@item.Id value=@item.Id>Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<div id="result">
+
+</div>
+
+
+<script type="text/javascript">
+
+    //-----------------
+    $(document).ready(function () {
+        //alert("hola")
+        $("[id^=editar_encuesta_").click(function (e) {
+            e.preventDefault();
+          //  if (confirm("seguro?")) {
+                var objeto = $(this);
+                var id = objeto.attr("data-id");
+                $.ajax({
+                    url: "@Url.Action("EditJson", "Alumnos")",
+                    data: { id: id },
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    type: "get"
+                })
+                .done(function (result) {
+                    if (result != null) {
+                        $('#result').text(result.Nombre + " " + result.Apellidos + " <br> datos guardados");
+                    }
+                    else {
+                        alert("kk");
+                    }
+                })
+                // Se ejecuta si se produjo un error.
+                .fail(function (xhr, status, error) {
+                    alert("Error:"+error);
+                })
+                // Hacer algo siempre, haya sido exitosa o no.
+                .always(function () {
+                    //alert("val");
+                });
+           // }
+        });
+
+
+
+    });
+
+
+
+</script>

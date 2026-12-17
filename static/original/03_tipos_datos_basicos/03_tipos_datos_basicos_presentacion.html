@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 3: Tipos de datos básicos (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./03_tipos_datos_basicos.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 3</span>
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T3</span>Tipos de datos básicos (C#)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 17</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="17" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 3: Tipos de datos básicos">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 1ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">C# &middot; Geany</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 3: Tipos de datos básicos</h1>
+        <p class="fs-4 hero-subtitle mb-4">Enteros, reales, <em>typecast</em>, formato, bases numéricas, <code>Math</code>, <code>char</code>, <code>string</code>, <code>bool</code>, <code>const</code>, <code>enum</code> y <code>var</code></p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">3.1 · Enteros y ++ / +=</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">3.2 · Reales, Bases y Math</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">3.3–3.5 · char, string y bool</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">3.6–3.7 · const, enum y var</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 3</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 3.1.1 TIPOS ENTEROS -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.1.1 · Tipos de datos enteros">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.1.1 · Enteros</span>
+        <span class="small text-body-secondary font-monospace">02 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Familia de tipos enteros: tamaño y signo</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small text-center">
+            <thead class="table-light">
+              <tr><th>Tamaño</th><th>Con signo</th><th>Rango aproximado</th><th>Sin signo (0..+)</th><th>Rango aproximado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>8 bits</td><td><code>sbyte</code></td><td>-128 .. 127</td><td><code>byte</code></td><td>0 .. 255</td></tr>
+              <tr><td>16 bits</td><td><code>short</code></td><td>-32.768 .. 32.767</td><td><code>ushort</code></td><td>0 .. 65.535</td></tr>
+              <tr><td><strong>32 bits</strong></td><td><strong><code>int</code></strong></td><td>&plusmn;2.147 millones</td><td><code>uint</code></td><td>0 .. 4.294 millones</td></tr>
+              <tr><td>64 bits</td><td><code>long</code></td><td>&plusmn;9&times;10<sup>18</sup></td><td><code>ulong</code></td><td>0 .. 1,8&times;10<sup>19</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-1-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.1.1.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 3.1.2 CONVERSIONES A ENTERO -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.1.2 · Conversiones de cadena a entero">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.1.2 · Lectura de enteros</span>
+        <span class="small text-body-secondary font-monospace">03 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Convertir texto del teclado al tipo entero adecuado</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Convert vs. Parse</div>
+<pre class="mb-0 p-3"><code><span class="kw">byte</span> edad    = <span class="ty">Convert</span>.ToByte(<span class="ty">Console</span>.ReadLine());
+<span class="kw">short</span> anyo   = <span class="ty">Convert</span>.ToInt16(<span class="ty">Console</span>.ReadLine());
+<span class="kw">int</span> cantidad = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+<span class="kw">long</span> poblac  = <span class="ty">Convert</span>.ToInt64(<span class="ty">Console</span>.ReadLine());
+
+<span class="cm">// Alternativa directa con .Parse():</span>
+<span class="kw">uint</span> puntos  = <span class="kw">uint</span>.Parse(<span class="ty">Console</span>.ReadLine());</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>¡Ojo con los desbordamientos!</strong> Si el usuario teclea <code>300</code> para un <code>byte</code> (máx. 255), se lanzará <code>OverflowException</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-1-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.1.2.1–3.1.2.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 3.1.3 INCREMENTO Y DECREMENTO -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.1.3 · Incremento y decremento (++ / --)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.1.3 · Pre y post-incremento</span>
+        <span class="small text-body-secondary font-monospace">04 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>++a</code> vs. <code>a++</code> (prefijo y sufijo)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Pre-incremento (++a)</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> a = <span class="nu">5</span>;
+<span class="kw">int</span> b = ++a; <span class="cm">// 1º suma, 2º asigna</span>
+<span class="cm">// Resultado: a = 6, b = 6</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Post-incremento (a++)</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> a = <span class="nu">5</span>;
+<span class="kw">int</span> b = a++; <span class="cm">// 1º asigna, 2º suma</span>
+<span class="cm">// Resultado: a = 6, b = 5</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <p class="small text-body-secondary mt-3 mb-0">Si aparecen solos como instrucción independiente (<code>a++;</code> o <code>++a;</code>), el efecto es idéntico. Lo mismo aplica a <code>--a</code> y <code>a--</code>.</p>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-1-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.1.3.1–3.1.3.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 3.1.4 - 3.1.5 OPERACIONES ABREVIADAS -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.1.4–3.1.5 · Operaciones abreviadas y múltiples">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.1.4–3.1.5 · Atajos de asignación</span>
+        <span class="small text-body-secondary font-monospace">05 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Operaciones abreviadas (<code>+=</code>) y asignaciones múltiples</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm align-middle mb-0 small text-center">
+                <thead class="table-light"><tr><th>Abreviado</th><th>Equivale a</th></tr></thead>
+                <tbody>
+                  <tr><td><code>x += 5;</code></td><td><code>x = x + 5;</code></td></tr>
+                  <tr><td><code>x -= 3;</code></td><td><code>x = x - 3;</code></td></tr>
+                  <tr><td><code>x *= 2;</code></td><td><code>x = x * 2;</code></td></tr>
+                  <tr><td><code>x /= 4;</code></td><td><code>x = x / 4;</code></td></tr>
+                  <tr><td><code>x %= 10;</code></td><td><code>x = x % 10;</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Asignación múltiple (derecha &rarr; izquierda)</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> a, b, c;
+a = b = c = <span class="nu">0</span>; <span class="cm">// Las tres valen 0</span></code></pre>
+            </div>
+            <p class="small text-body-secondary mt-2 mb-0">Muy útil para inicializar contadores o acumuladores al mismo valor.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-1-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.1.4.1–3.1.4.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 3.2.1 - 3.2.2 REALES -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2.1–3.2.2 · Números reales: float, double y decimal">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">3.2.1–3.2.2 · Coma flotante</span>
+        <span class="small text-body-secondary font-monospace">06 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Tipos reales: <code>float</code>, <code>double</code> y <code>decimal</code></h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small text-center">
+            <thead class="table-light">
+              <tr><th>Tipo</th><th>Tamaño</th><th>Precisión</th><th>Sufijo literal</th><th>Uso habitual</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>float</code></td><td>4 bytes</td><td>~7 dígitos</td><td><code>3.14f</code></td><td>Gráficos, memoria ajustada</td></tr>
+              <tr><td><strong><code>double</code></strong></td><td>8 bytes</td><td>~15–16 dígitos</td><td><code>3.14</code> (por defecto)</td><td>Cálculo científico y uso general</td></tr>
+              <tr><td><code>decimal</code></td><td>16 bytes</td><td>28–29 dígitos</td><td><code>19.95m</code></td><td>Dinero y cálculos financieros exactos</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-2 px-3 small">
+          <strong>Importante:</strong> en el código C#, el separador decimal es siempre el <strong>punto</strong> (<code>3.14</code>). Para asignar un literal a <code>float</code> es obligatorio añadir <code>f</code>.
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.1.1–3.2.1.2</a>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.2.1–3.2.2.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 3.2.3 PEDIR REALES -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2.3 · Pedir números reales al usuario">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">3.2.3 · Lectura de decimales</span>
+        <span class="small text-body-secondary font-monospace">07 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Leer números reales desde consola</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Convert.ToSingle / ToDouble</div>
+<pre class="mb-0 p-3"><code><span class="ty">Console</span>.Write(<span class="st">&quot;Radio del círculo: &quot;</span>);
+<span class="kw">double</span> radio = <span class="ty">Convert</span>.ToDouble(<span class="ty">Console</span>.ReadLine());
+<span class="kw">float</span> nota   = <span class="ty">Convert</span>.ToSingle(<span class="ty">Console</span>.ReadLine());
+
+<span class="kw">double</span> area = <span class="nu">3.14159265</span> * radio * radio;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>Atención al idioma del sistema:</strong> al teclear en ejecución en español (ES), <code>Convert.ToDouble</code> suele esperar <strong>coma</strong> (<code>3,5</code>), mientras que en el código fuente siempre se escribe <strong>punto</strong> (<code>3.5</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.3.1–3.2.3.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 3.2.4 TYPECAST -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2.4 · Conversión explícita (typecast)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">3.2.4 · Typecast</span>
+        <span class="small text-body-secondary font-monospace">08 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Conversión de tipos: implícita vs. explícita (<em>typecast</em>)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Evitar la división entera con (double)</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> a = <span class="nu">5</span>, b = <span class="nu">2</span>;
+
+<span class="kw">double</span> r1 = a / b;           <span class="cm">// 2.0 (¡primero divide enteros!)</span>
+<span class="kw">double</span> r2 = (<span class="kw">double</span>)a / b;   <span class="cm">// 2.5 (división real)</span>
+
+<span class="kw">double</span> precio = <span class="nu">9.85</span>;
+<span class="kw">int</span> euros = (<span class="kw">int</span>)precio;     <span class="cm">// 9 (trunca, NO redondea)</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Regla práctica:</strong>
+              <ul class="mb-0 mt-1">
+                <li><strong>Implícita:</strong> de tipo pequeño a grande (<code>int &rarr; double</code>) sin pérdida.</li>
+                <li><strong>Explícita <code>(tipo)</code>:</strong> cuando puede haber pérdida de precisión (<code>double &rarr; int</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.4.1–3.2.4.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 3.2.5 FORMATEAR NÚMEROS -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2.5 · Formatear números (ToString)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">3.2.5 · Formato de salida</span>
+        <span class="small text-body-secondary font-monospace">09 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Formatear decimales y alineación en consola</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Especificadores de formato</div>
+<pre class="mb-0 p-3"><code><span class="kw">double</span> x = <span class="nu">1234.5678</span>;
+
+<span class="ty">Console</span>.WriteLine(x.ToString(<span class="st">&quot;N2&quot;</span>));       <span class="cm">// 1.234,57</span>
+<span class="ty">Console</span>.WriteLine(x.ToString(<span class="st">&quot;0.00&quot;</span>));     <span class="cm">// 1234,57</span>
+<span class="ty">Console</span>.WriteLine(x.ToString(<span class="st">&quot;0.##&quot;</span>));     <span class="cm">// hasta 2 decimales</span>
+<span class="ty">Console</span>.WriteLine(<span class="st">&quot;{0:F3}&quot;</span>, x);            <span class="cm">// 1234,568</span>
+<span class="ty">Console</span>.WriteLine(<span class="st">$&quot;{x:00000.00}&quot;</span>);       <span class="cm">// 01234,57</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong><code>0</code> vs. <code>#</code>:</strong>
+              <ul class="mb-0 mt-1">
+                <li><code>0</code> obliga a mostrar la cifra (rellena con cero si falta).</li>
+                <li><code>#</code> solo muestra la cifra si es significativa.</li>
+                <li>El formato <strong>redondea</strong> automáticamente al mostrar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.5.1–3.2.5.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 3.2.6 CAMBIOS DE BASE -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2.6 · Cambios de base (binario y hexadecimal)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">3.2.6 · Sistemas numéricos</span>
+        <span class="small text-body-secondary font-monospace">10 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Decimal, binario (base 2) y hexadecimal (base 16)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Convertir entre bases en C#</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> n = <span class="nu">255</span>;
+<span class="kw">int</span> hex = <span class="nu">0xFF</span>; <span class="cm">// Literal hexadecimal (255)</span>
+
+<span class="cm">// Decimal -&gt; Binario y Hexadecimal</span>
+<span class="ty">Console</span>.WriteLine(<span class="ty">Convert</span>.ToString(n, <span class="nu">2</span>));  <span class="cm">// 11111111</span>
+<span class="ty">Console</span>.WriteLine(<span class="ty">Convert</span>.ToString(n, <span class="nu">16</span>)); <span class="cm">// ff</span>
+
+<span class="cm">// Binario / Hexadecimal -&gt; Decimal</span>
+<span class="kw">int</span> dec = <span class="ty">Convert</span>.ToInt32(<span class="st">&quot;1010&quot;</span>, <span class="nu">2</span>);       <span class="cm">// 10</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Bases habituales:</strong>
+              <ul class="mb-0 mt-1">
+                <li><strong>Base 2:</strong> dígitos <code>0–1</code>.</li>
+                <li><strong>Base 8 (octal):</strong> dígitos <code>0–7</code>.</li>
+                <li><strong>Base 16 (hex):</strong> <code>0–9</code> y <code>A–F</code> (colores RGB, direcciones de memoria).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-6-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.6.1–3.2.6.3</a>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-6-4" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.6.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 3.2.7 MATH -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.2.7 · Funciones matemáticas (Math)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">3.2.7 · Clase Math</span>
+        <span class="small text-body-secondary font-monospace">11 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Funciones matemáticas habituales en <code>System.Math</code></h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr><th>Método / Constante</th><th>Qué devuelve</th><th>Ejemplo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Math.Sqrt(x)</code></td><td>Raíz cuadrada (<code>double</code>)</td><td><code>Math.Sqrt(25) &rarr; 5</code></td></tr>
+              <tr><td><code>Math.Pow(a, b)</code></td><td>Potencia <em>a<sup>b</sup></em></td><td><code>Math.Pow(2, 8) &rarr; 256</code></td></tr>
+              <tr><td><code>Math.Abs(x)</code></td><td>Valor absoluto</td><td><code>Math.Abs(-7) &rarr; 7</code></td></tr>
+              <tr><td><code>Math.Round / Floor / Ceiling</code></td><td>Redondeo, suelo y techo</td><td><code>Math.Round(3.6) &rarr; 4</code></td></tr>
+              <tr><td><code>Math.Sin / Cos / Math.PI</code></td><td>Trigonometría (¡en <strong>radianes</strong>!)</td><td><code>rad = grados * Math.PI / 180</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-2-7-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.2.7.1–3.2.7.4</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 3.3.1 CHAR -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.3.1 · Tipo de datos carácter (char)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.3.1 · Caracteres</span>
+        <span class="small text-body-secondary font-monospace">12 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">El tipo <code>char</code>: un único carácter Unicode</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Declarar y leer caracteres</div>
+<pre class="mb-0 p-3"><code><span class="kw">char</span> letra = <span class="st">&apos;A&apos;</span>;   <span class="cm">// Comillas SIMPLES</span>
+<span class="kw">char</span> digito = <span class="st">&apos;7&apos;</span>;  <span class="cm">// Es el carácter &apos;7&apos;, no el número 7</span>
+
+<span class="ty">Console</span>.Write(<span class="st">&quot;Pulsa una letra y Enter: &quot;</span>);
+<span class="kw">char</span> c = <span class="ty">Convert</span>.ToChar(<span class="ty">Console</span>.ReadLine());</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Detalles clave:</strong>
+              <ul class="mb-0 mt-1">
+                <li><code>'a'</code> es <code>char</code>; <code>"a"</code> es <code>string</code>.</li>
+                <li>Internamente se guarda como código numérico Unicode (2 bytes), por eso se puede comparar (<code>c &gt;= '0' &amp;&amp; c &lt;= '9'</code>) o incrementar (<code>letra++</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-3-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.3.1.1–3.3.1.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 3.3.2 SECUENCIAS DE ESCAPE -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.3.2 · Secuencias de escape">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.3.2 · Caracteres especiales</span>
+        <span class="small text-body-secondary font-monospace">13 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Secuencias de escape: <code>\n</code>, <code>\t</code> y compañía</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm align-middle mb-0 small text-center">
+                <thead class="table-light"><tr><th>Secuencia</th><th>Significado</th></tr></thead>
+                <tbody>
+                  <tr><td><code>\n</code></td><td>Salto de línea</td></tr>
+                  <tr><td><code>\t</code></td><td>Tabulador horizontal</td></tr>
+                  <tr><td><code>\"</code></td><td>Comilla doble literal</td></tr>
+                  <tr><td><code>\'</code></td><td>Comilla simple literal</td></tr>
+                  <tr><td><code>\\</code></td><td>Barra invertida <code>\</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Ejemplo en consola</div>
+<pre class="mb-0 p-3"><code><span class="ty">Console</span>.WriteLine(<span class="st">&quot;Línea 1\n\t\&quot;Con comillas\&quot;&quot;</span>);
+<span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ruta: C:\\datos\\ej.cs&quot;</span>);</code></pre>
+            </div>
+            <div class="sample-output rounded-3 p-2 mt-2 small">Línea 1
+    "Con comillas"
+Ruta: C:\datos\ej.cs</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-3-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.3.2.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 3.4 CADENAS -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.4 · Toma de contacto con string">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">3.4 · Cadenas de texto</span>
+        <span class="small text-body-secondary font-monospace">14 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Primer contacto con <code>string</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Lectura, comparación y cadena literal @</div>
+<pre class="mb-0 p-3"><code><span class="ty">Console</span>.Write(<span class="st">&quot;Tu nombre: &quot;</span>);
+<span class="kw">string</span> nombre = <span class="ty">Console</span>.ReadLine();
+
+<span class="cf">if</span> (nombre == <span class="st">&quot;Ana&quot;</span>)
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Hola, Ana!&quot;</span>);
+
+<span class="cm">// Cadena verbatim (@) sin escapar barras:</span>
+<span class="kw">string</span> ruta = <span class="st">@&quot;C:\proyectos\tema3&quot;</span>;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              En C# puedes comparar textos directamente con <code>==</code> y <code>!=</code> (sensible a mayúsculas). En el <strong>Tema 4</strong> veremos todos los métodos avanzados de <code>string</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.4.1–3.4.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 3.5 BOOLEANOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.5 · Los valores booleanos (bool)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">3.5 · Tipo lógico</span>
+        <span class="small text-body-secondary font-monospace">15 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Variables bandera con <code>bool</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Guardar el resultado de una condición</div>
+<pre class="mb-0 p-3"><code><span class="kw">bool</span> esPar = (n % <span class="nu">2</span> == <span class="nu">0</span>);
+<span class="kw">bool</span> encontrado = <span class="kw">false</span>;
+
+<span class="cf">if</span> (esPar)          <span class="cm">// Más limpio que (esPar == true)</span>
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Es par&quot;</span>);
+
+<span class="cf">if</span> (!encontrado)    <span class="cm">// Más limpio que (encontrado == false)</span>
+    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;No encontrado&quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-success bg-success-subtle rounded-3 p-3">
+              <strong>Solo dos valores posibles:</strong> <code>true</code> o <code>false</code>. Ponles nombres que respondan sí/no (<code>esPrimo</code>, <code>hayError</code>, <code>terminado</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.5.1–3.5.6</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 3.6 - 3.7 CONST, ENUM Y VAR -->
+    <section class="deck-slide p-4 p-md-5" data-title="3.6–3.7 · Constantes, enumeraciones y var">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">3.6–3.7 · Claridad y expresividad</span>
+        <span class="small text-body-secondary font-monospace">16 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>const</code>, <code>enum</code> y tipo implícito (<code>var</code>)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">const y enum</div>
+<pre class="mb-0 p-3"><code><span class="kw">const</span> <span class="kw">double</span> IVA = <span class="nu">0.21</span>; <span class="cm">// Inmutable</span>
+
+<span class="kw">enum</span> <span class="ty">Dia</span> { Lunes, Martes, Miercoles, Jueves, Viernes }
+
+<span class="ty">Dia</span> hoy = <span class="ty">Dia</span>.Martes;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Tipo implícito: var</div>
+<pre class="mb-0 p-3"><code><span class="kw">var</span> edad = <span class="nu">20</span>;       <span class="cm">// El compilador deduce int</span>
+<span class="kw">var</span> nombre = <span class="st">&quot;Luis&quot;</span>; <span class="cm">// Deduce string</span>
+<span class="cm">// edad = &quot;hola&quot;; -&gt; ERROR: sigue siendo tipado fuerte</span></code></pre>
+            </div>
+            <p class="small text-body-secondary mt-2 mb-0"><code>var</code> exige inicialización y fija el tipo en compilación (no cambia después).</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./03_tipos_datos_basicos.html#ej-3-6-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.6.1–3.6.2 (const/enum)</a>
+        <a href="./03_tipos_datos_basicos.html#ej-3-7-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>3.7.1 (var)</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Tabla maestra de tipos en C#">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 3</span>
+        <span class="small text-body-secondary font-monospace">17 / 17</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Tabla maestra de tipos básicos en C#</h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr><th>Categoría</th><th>Tipo principal</th><th>Ejemplo</th><th>Lectura rápida</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Enteros</td><td><code>int</code> (<code>byte</code>, <code>long</code>)</td><td><code>int n = 42;</code></td><td><code>Convert.ToInt32(Console.ReadLine())</code></td></tr>
+              <tr><td>Reales</td><td><code>double</code> (<code>float</code>, <code>decimal</code>)</td><td><code>double x = 3.14;</code></td><td><code>Convert.ToDouble(Console.ReadLine())</code></td></tr>
+              <tr><td>Carácter</td><td><code>char</code></td><td><code>char c = 'A';</code></td><td><code>Convert.ToChar(Console.ReadLine())</code></td></tr>
+              <tr><td>Texto</td><td><code>string</code></td><td><code>string s = "Hola";</code></td><td><code>Console.ReadLine()</code></td></tr>
+              <tr><td>Lógico</td><td><code>bool</code></td><td><code>bool ok = true;</code></td><td>Resultado de comparaciones (<code>==</code>, <code>&gt;</code>...)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 48 ejercicios de tipos, conversiones y formato.</span>
+          <a href="./03_tipos_datos_basicos.html" class="btn btn-primary btn-sm rounded-pill px-3 deck-chrome">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes del Tema 3
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 3: Tipos de datos básicos</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 3)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

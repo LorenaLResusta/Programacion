@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diapositivas — Tema 4: Arrays, estructuras y cadenas de texto (C#)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="deck-page">
+
+  <!-- Barra superior -->
+  <header class="deck-chrome bg-body border-bottom shadow-sm">
+    <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <a href="./04_arrays.html" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span class="d-none d-sm-inline">Volver al Tema 4</span>
+        </a>
+        <span class="fw-semibold text-truncate small text-body-secondary">
+          <span class="badge text-bg-primary me-1">T4</span>Arrays, estructuras y cadenas (C#)
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-1 gap-sm-2">
+        <span id="deckCounter" class="badge text-bg-secondary font-monospace px-2 py-2">1 / 18</span>
+        <button id="btnOverview" type="button" class="btn btn-outline-secondary btn-sm" title="Vista en cuadrícula (G)" aria-label="Vista en cuadrícula">
+          <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        </button>
+        <button id="btnTheme" type="button" class="btn btn-outline-secondary btn-sm" title="Cambiar tema claro/oscuro (D)" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button id="btnFullscreen" type="button" class="btn btn-outline-secondary btn-sm d-none d-md-inline-flex" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <i class="bi bi-fullscreen" aria-hidden="true"></i>
+        </button>
+        <button id="btnPrint" type="button" class="btn btn-outline-primary btn-sm" title="Imprimir o guardar como PDF" aria-label="Imprimir o exportar PDF">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i><span class="d-none d-md-inline">PDF</span>
+        </button>
+      </div>
+    </div>
+    <div id="deckProgress" class="deck-progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+      <div id="deckProgressFill" class="deck-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Escenario 16:9 -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="deck-slide deck-slide-cover is-active p-4 p-md-5 justify-content-between" data-title="Portada — Tema 4: Arrays, struct y string">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2">1º DAM / DAW &middot; 1ª Evaluación</span>
+        <span class="small opacity-75 font-monospace">C# &middot; Geany</span>
+      </div>
+      <div class="my-auto py-3">
+        <h1 class="display-4 fw-bold mb-3">Tema 4: Arrays, estructuras y cadenas</h1>
+        <p class="fs-4 hero-subtitle mb-4">Tablas 1D y 2D, operaciones de inserción/borrado, registros (<code>struct</code>), manipulación de <code>string</code>, <code>StringBuilder</code>, <code>foreach</code> y ordenación</p>
+        <div class="row g-2 small">
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">4.1–4.2 · Arrays 1D y 2D</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">4.3 · Registros (struct)</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">4.4–4.5 · string y foreach</div></div>
+          <div class="col-6 col-md-3"><div class="hero-badge rounded-3 p-2 text-center fw-semibold">4.6–4.7 · Gestor y Ordenación</div></div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small hero-meta">
+        <span>Programación (1º DAM / DAW) &middot; Tema 4</span>
+        <span class="font-monospace">Usa &larr; &rarr; o Espacio para avanzar</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 4.1.1 DEFINICIÓN ARRAY -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.1.1 · Definición de un array e índices">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.1.1 · Arrays 1D</span>
+        <span class="small text-body-secondary font-monospace">02 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">¿Qué es un array? Declaración y acceso por índice</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Reservar espacio con new</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span>[] notas = <span class="kw">new</span> <span class="kw">int</span>[<span class="nu">5</span>];
+
+notas[<span class="nu">0</span>] = <span class="nu">8</span>;   <span class="cm">// Primer elemento (índice 0)</span>
+notas[<span class="nu">4</span>] = <span class="nu">9</span>;   <span class="cm">// Último elemento (índice N-1)</span>
+
+<span class="ty">Console</span>.WriteLine(notas[<span class="nu">0</span>]);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 small d-flex flex-column gap-2">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Estructura homogénea de tamaño fijo:</strong> guarda <code>N</code> elementos del <strong>mismo tipo</strong> en posiciones contiguas numeradas de <code>0</code> a <code>N - 1</code>.
+            </div>
+            <div class="border-start border-4 border-danger bg-danger-subtle rounded-3 p-2 px-3">
+              <strong>¡Cuidado!</strong> Acceder a <code>notas[5]</code> o <code>notas[-1]</code> lanza <code>IndexOutOfRangeException</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-1-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.1.1.1–4.1.1.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 4.1.2 VALOR INICIAL -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.1.2 · Inicialización directa de un array">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.1.2 · Valores iniciales</span>
+        <span class="small text-body-secondary font-monospace">03 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Dar valores iniciales al declarar el array</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Lista de inicialización entre llaves</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span>[] diasMes = { <span class="nu">31</span>, <span class="nu">28</span>, <span class="nu">31</span>, <span class="nu">30</span>, <span class="nu">31</span>, <span class="nu">30</span>,
+                  <span class="nu">31</span>, <span class="nu">31</span>, <span class="nu">30</span>, <span class="nu">31</span>, <span class="nu">30</span>, <span class="nu">31</span> };
+
+<span class="kw">string</span>[] meses = { <span class="st">&quot;Enero&quot;</span>, <span class="st">&quot;Febrero&quot;</span>, <span class="st">&quot;Marzo&quot;</span> };</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Valores por defecto si usas <code>new T[n]</code>:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Números: <code>0</code> &middot; <code>bool</code>: <code>false</code></li>
+                <li><code>char</code>: <code>'\0'</code> &middot; <code>string</code>: <code>null</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-1-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.1.2.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 4.1.3 RECORRER CON FOR -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.1.3 · Recorrer arrays con for">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.1.3 · Recorridos</span>
+        <span class="small text-body-secondary font-monospace">04 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Recorrer un array con <code>for</code> (pedir, calcular y mostrar)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Lectura, suma y recorrido inverso</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span>[] datos = <span class="kw">new</span> <span class="kw">int</span>[<span class="nu">5</span>];
+<span class="kw">int</span> suma = <span class="nu">0</span>;
+
+<span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; datos.Length; i++)
+{
+    datos[i] = <span class="ty">Convert</span>.ToInt32(<span class="ty">Console</span>.ReadLine());
+    suma += datos[i];
+}
+
+<span class="cm">// Mostrar al revés (desde Length - 1 hasta 0):</span>
+<span class="cf">for</span> (<span class="kw">int</span> i = datos.Length - <span class="nu">1</span>; i &gt;= <span class="nu">0</span>; i--)
+    <span class="ty">Console</span>.Write(datos[i] + <span class="st">&quot; &quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>Patrón universal:</strong> usa <code>i &lt; datos.Length</code> (nunca <code>&lt;=</code>) para recorrer del índice <code>0</code> al último elemento válido.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-1-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.1.3.1–4.1.3.11</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 4.1.4 BUSCAR Y MÁXIMO -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.1.4 · Buscar, máximo y arrays sobredimensionados">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.1.4 · Operaciones habituales</span>
+        <span class="small text-body-secondary font-monospace">05 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Buscar un valor, hallar el máximo y usar <code>cantidad</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Máximo (¡nunca inicialices a 0!)</div>
+<pre class="mb-0 p-3"><code><span class="kw">int</span> maximo = datos[<span class="nu">0</span>];
+<span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt; cantidad; i++)
+{
+    <span class="cf">if</span> (datos[i] &gt; maximo)
+        maximo = datos[i];
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Búsqueda secuencial</div>
+<pre class="mb-0 p-3"><code><span class="kw">bool</span> encontrado = <span class="kw">false</span>;
+<span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; cantidad; i++)
+{
+    <span class="cf">if</span> (datos[i] == buscado)
+        encontrado = <span class="kw">true</span>;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-2 px-3 mt-3 small">
+          <strong>Array sobredimensionado:</strong> reserva capacidad máxima (p. ej. <code>1000</code>) y controla cuántos datos reales hay con una variable <code>int cantidad = 0;</code>.
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-1-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.1.4.1–4.1.4.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 4.1.4 INSERTAR Y BORRAR -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.1.4 · Insertar y borrar en un array">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.1.4 · Desplazamientos</span>
+        <span class="small text-body-secondary font-monospace">06 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Insertar y borrar en medio de un array</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-success">Insertar en <code>pos</code> (desplazar hacia la derecha &rarr;)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="cf">if</span> (cantidad &lt; capacidad)
+{
+    <span class="cm">// ¡De atrás hacia delante para no machacar!</span>
+    <span class="cf">for</span> (<span class="kw">int</span> i = cantidad; i &gt; pos; i--)
+        datos[i] = datos[i - <span class="nu">1</span>];
+    datos[pos] = nuevoDato;
+    cantidad++;
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-danger">Borrar en <code>pos</code> (desplazar hacia la izquierda &larr;)</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="cf">if</span> (pos &gt;= <span class="nu">0</span> &amp;&amp; pos &lt; cantidad)
+{
+    <span class="cm">// De delante hacia atrás</span>
+    <span class="cf">for</span> (<span class="kw">int</span> i = pos; i &lt; cantidad - <span class="nu">1</span>; i++)
+        datos[i] = datos[i + <span class="nu">1</span>];
+    cantidad--;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-1-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.1.4.1–4.1.4.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 4.1.5 CONSTANTES Y LENGTH -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.1.5 · Constantes de capacidad y .Length">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.1.5 · Mantenibilidad</span>
+        <span class="small text-body-secondary font-monospace">07 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Evitar «números mágicos» con <code>const</code> y <code>.Length</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Código fácil de ampliar</div>
+<pre class="mb-0 p-3"><code><span class="kw">const</span> <span class="kw">int</span> MAX_ALUMNOS = <span class="nu">30</span>;
+<span class="kw">string</span>[] nombres = <span class="kw">new</span> <span class="kw">string</span>[MAX_ALUMNOS];
+
+<span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; nombres.Length; i++)
+{
+    ...
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Si mañana el tamaño pasa de <code>30</code> a <code>100</code>, solo cambias una línea (<code>MAX_ALUMNOS</code>) y todos los bucles con <code>.Length</code> siguen funcionando sin tocarlos.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-1-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.1.5.1–4.1.5.2</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 4.2 ARRAYS 2D -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.2 · Arrays bidimensionales (matrices y escalonados)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">4.2 · Dos dimensiones</span>
+        <span class="small text-body-secondary font-monospace">08 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Matrices rectangulares (<code>[,]</code>) vs. arrays de arrays (<code>[][]</code>)</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-primary">Rectangular: todas las filas mismo ancho</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">int</span>[,] tabla = <span class="kw">new</span> <span class="kw">int</span>[<span class="nu">2</span>, <span class="nu">3</span>]; <span class="cm">// 2 filas, 3 cols</span>
+tabla[<span class="nu">0</span>, <span class="nu">2</span>] = <span class="nu">15</span>;
+
+<span class="cf">for</span> (<span class="kw">int</span> f = <span class="nu">0</span>; f &lt; tabla.GetLength(<span class="nu">0</span>); f++)
+    <span class="cf">for</span> (<span class="kw">int</span> c = <span class="nu">0</span>; c &lt; tabla.GetLength(<span class="nu">1</span>); c++)
+        <span class="ty">Console</span>.Write(tabla[f, c] + <span class="st">&quot; &quot;</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="h6 fw-bold text-info-emphasis">Escalonado (<em>jagged</em>): filas de distinto tamaño</h3>
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+<pre class="mb-0 p-3"><code><span class="kw">int</span>[][] grupos = <span class="kw">new</span> <span class="kw">int</span>[<span class="nu">2</span>][];
+grupos[<span class="nu">0</span>] = <span class="kw">new</span> <span class="kw">int</span>[<span class="nu">10</span>]; <span class="cm">// Grupo A: 10</span>
+grupos[<span class="nu">1</span>] = <span class="kw">new</span> <span class="kw">int</span>[<span class="nu">15</span>]; <span class="cm">// Grupo B: 15</span>
+
+grupos[<span class="nu">1</span>][<span class="nu">0</span>] = <span class="nu">7</span>;
+<span class="cm">// Filas: grupos.Length | Cols: grupos[f].Length</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.2.1–4.2.7</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 4.3.1 STRUCT -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.3.1 · Estructuras o registros (struct)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">4.3.1 · Registros (struct)</span>
+        <span class="small text-body-secondary font-monospace">09 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Agrupar datos de distinto tipo con <code>struct</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Definir y usar un struct</div>
+<pre class="mb-0 p-3"><code><span class="kw">struct</span> <span class="ty">Cancion</span>
+{
+    <span class="kw">public</span> <span class="kw">string</span> artista;
+    <span class="kw">public</span> <span class="kw">string</span> titulo;
+    <span class="kw">public</span> <span class="kw">int</span> duracionSeg;
+}
+
+<span class="cm">// En Main:</span>
+<span class="ty">Cancion</span> c;
+c.artista = <span class="st">&quot;Queen&quot;</span>;
+c.titulo = <span class="st">&quot;Bohemian Rhapsody&quot;</span>;
+c.duracionSeg = <span class="nu">354</span>;</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Array vs. <code>struct</code>:</strong>
+              <ul class="mb-0 mt-1">
+                <li>Un <strong>array</strong> agrupa muchos datos del <strong>mismo tipo</strong> (acceso con <code>[i]</code>).</li>
+                <li>Un <strong><code>struct</code></strong> agrupa campos de <strong>distintos tipos</strong> (acceso con <code>.campo</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-3-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.3.1.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 4.3.2 - 4.3.3 ARRAYS DE STRUCTS Y ANIDADOS -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.3.2–4.3.3 · Arrays de structs y structs anidados">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-info">4.3.2–4.3.3 · Estructuras compuestas</span>
+        <span class="small text-body-secondary font-monospace">10 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Arrays de <code>struct</code> y <code>struct</code> anidados</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Struct anidado</div>
+<pre class="mb-0 p-3"><code><span class="kw">struct</span> <span class="ty">Fecha</span> { <span class="kw">public</span> <span class="kw">int</span> dia, mes, anyo; }
+
+<span class="kw">struct</span> <span class="ty">Persona</span>
+{
+    <span class="kw">public</span> <span class="kw">string</span> nombre;
+    <span class="kw">public</span> <span class="ty">Fecha</span> nacimiento;
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Array de structs</div>
+<pre class="mb-0 p-3"><code><span class="ty">Persona</span>[] agenda = <span class="kw">new</span> <span class="ty">Persona</span>[<span class="nu">100</span>];
+
+agenda[<span class="nu">0</span>].nombre = <span class="st">&quot;Lucía&quot;</span>;
+agenda[<span class="nu">0</span>].nacimiento.dia = <span class="nu">14</span>;
+agenda[<span class="nu">0</span>].nacimiento.mes = <span class="nu">5</span>;</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-3-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.3.2.1–4.3.2.2</a>
+        <a href="./04_arrays.html#ej-4-3-3-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.3.3.1</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 4.4.1 - 4.4.3 CADENAS -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.4.1–4.4.3 · Cadenas: acceso a letras e inmutabilidad">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.4.1–4.4.3 · Cadenas (string)</span>
+        <span class="small text-body-secondary font-monospace">11 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>string</code>: acceso a caracteres, <code>.Length</code> e inmutabilidad</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Leer letra a letra</div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span> palabra = <span class="st">&quot;Consola&quot;</span>;
+
+<span class="ty">Console</span>.WriteLine(palabra[<span class="nu">0</span>]);               <span class="cm">// &apos;C&apos;</span>
+<span class="ty">Console</span>.WriteLine(palabra[palabra.Length-<span class="nu">1</span>]); <span class="cm">// &apos;a&apos;</span>
+<span class="cm">// palabra[0] = &apos;c&apos;; -&gt; ERROR: string es inmutable</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>Inmutabilidad:</strong> los métodos de <code>string</code> nunca modifican la cadena original; siempre <strong>devuelven una cadena nueva</strong> que debes asignar (<code>s = s.ToUpper();</code>).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-4-1-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.4.1.1–4.4.1.4</a>
+        <a href="./04_arrays.html#ej-4-4-2-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.4.2–4.4.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 4.4.4 - 4.4.5 SUBCADENAS Y BÚSQUEDA -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.4.4–4.4.5 · Substring, IndexOf y Contains">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.4.4–4.4.5 · Búsqueda en texto</span>
+        <span class="small text-body-secondary font-monospace">12 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Extraer y buscar subcadenas</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Substring, IndexOf y Contains</div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span> frase = <span class="st">&quot;Aprender C# es genial&quot;</span>;
+
+<span class="kw">string</span> sub = frase.Substring(<span class="nu">9</span>, <span class="nu">2</span>);  <span class="cm">// &quot;C#&quot; (inicio, longitud)</span>
+<span class="kw">int</span> pos    = frase.IndexOf(<span class="st">&quot;C#&quot;</span>);    <span class="cm">// 9 (-1 si no existe)</span>
+<span class="kw">bool</span> tiene = frase.Contains(<span class="st">&quot;genial&quot;</span>); <span class="cm">// true</span>
+<span class="kw">bool</span> emp   = frase.StartsWith(<span class="st">&quot;Ap&quot;</span>);   <span class="cm">// true</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Atención a <code>Substring(inicio, longitud)</code>:</strong> el segundo parámetro es el <strong>número de caracteres</strong>, no el índice final. Si lo omites, extrae hasta el final.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-4-4-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.4.4–4.4.5</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 4.4.6 - 4.4.8 MANIPULACIÓN Y SPLIT -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.4.6–4.4.8 · Split, Join, Trim, Replace y CompareTo">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.4.6–4.4.8 · Transformación de texto</span>
+        <span class="small text-body-secondary font-monospace">13 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Transformar, trocear (<code>Split</code>) y comparar cadenas</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Limpiar y reemplazar</div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span> s = <span class="st">&quot;  Hola Mundo  &quot;</span>;
+s = s.Trim();                  <span class="cm">// &quot;Hola Mundo&quot;</span>
+s = s.ToUpper();               <span class="cm">// &quot;HOLA MUNDO&quot;</span>
+s = s.Replace(<span class="st">&quot;MUNDO&quot;</span>, <span class="st">&quot;C#&quot;</span>);  <span class="cm">// &quot;HOLA C#&quot;</span></code></pre>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Split, Join y orden alfabético</div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span>[] partes = <span class="st">&quot;uno,dos,tres&quot;</span>.Split(<span class="st">&apos;,&apos;</span>);
+<span class="kw">string</span> unido = <span class="kw">string</span>.Join(<span class="st">&quot; - &quot;</span>, partes);
+
+<span class="cm">// CompareTo: &lt;0 menor, 0 igual, &gt;0 mayor</span>
+<span class="kw">int</span> cmp = <span class="st">&quot;Ana&quot;</span>.CompareTo(<span class="st">&quot;Carlos&quot;</span>); <span class="cm">// &lt; 0</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-4-6-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.4.6–4.4.8</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 4.4.9 - 4.4.10 STRINGBUILDER -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.4.9–4.4.10 · StringBuilder y cadenas repetitivas">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-primary">4.4.9–4.4.10 · Cadenas modificables</span>
+        <span class="small text-body-secondary font-monospace">14 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>StringBuilder</code> y constructor <code>new string(char, n)</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Modificar caracteres in-situ (using System.Text;)</div>
+<pre class="mb-0 p-3"><code><span class="ty">StringBuilder</span> sb = <span class="kw">new</span> <span class="ty">StringBuilder</span>(<span class="st">&quot;Hola&quot;</span>);
+sb[<span class="nu">0</span>] = <span class="st">&apos;M&apos;</span>;           <span class="cm">// &quot;Mola&quot; (¡sí es mutable!)</span>
+sb.Append(<span class="st">&quot; mucho&quot;</span>);   <span class="cm">// &quot;Mola mucho&quot;</span>
+<span class="kw">string</span> final = sb.ToString();
+
+<span class="cm">// Repetir un carácter N veces:</span>
+<span class="kw">string</span> linea = <span class="kw">new</span> <span class="kw">string</span>(<span class="st">&apos;-&apos;</span>, <span class="nu">40</span>);</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              Usa <code>StringBuilder</code> cuando tengas que cambiar letras por índice o concatenar texto dentro de bucles grandes (evita crear miles de copias temporales).
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-4-9-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.4.9–4.4.10</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 4.5 FOREACH -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.5 · Recorrer arrays y cadenas con foreach">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">4.5 · foreach</span>
+        <span class="small text-body-secondary font-monospace">15 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3"><code>foreach</code> sobre arrays y resultados de <code>Split</code></h2>
+      <div class="deck-slide-body">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Lectura limpia sin índices</div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span>[] palabras = frase.Split(<span class="st">&apos; &apos;</span>);
+
+<span class="cf">foreach</span> (<span class="kw">string</span> p <span class="cf">in</span> palabras)
+{
+    <span class="ty">Console</span>.WriteLine(p);
+}</code></pre>
+            </div>
+          </div>
+          <div class="col-md-5 small">
+            <div class="border-start border-4 border-warning bg-warning-subtle rounded-3 p-3">
+              <strong>Cuándo NO usar <code>foreach</code>:</strong> cuando necesites modificar elementos del array, recorrer solo hasta <code>cantidad</code> en un array sobredimensionado o ir en orden inverso.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-5-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.5.1–4.5.3</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 4.6 EJEMPLO COMPLETO -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.6 · Arquitectura de un gestor completo">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">4.6 · Integración</span>
+        <span class="small text-body-secondary font-monospace">16 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Patrón completo: menú + array sobredimensionado de <code>struct</code></h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-center gap-3">
+        <div class="row g-3 small">
+          <div class="col-md-3"><div class="card border-primary h-100"><div class="card-body"><h3 class="h6 fw-bold text-primary">1. Modelo</h3><p class="mb-0">Define el <code>struct</code> con los campos de cada ficha + <code>const int MAX</code> + <code>cantidad</code>.</p></div></div></div>
+          <div class="col-md-3"><div class="card border-info h-100"><div class="card-body"><h3 class="h6 fw-bold text-info-emphasis">2. Bucle menú</h3><p class="mb-0"><code>do-while</code> con <code>switch</code>: Añadir, Ver todos, Buscar, Modificar, Borrar y Salir.</p></div></div></div>
+          <div class="col-md-3"><div class="card border-success h-100"><div class="card-body"><h3 class="h6 fw-bold text-success">3. Filtros</h3><p class="mb-0">Búsquedas parciales sin distinguir mayúsculas usando <code>ToLower().Contains(...)</code>.</p></div></div></div>
+          <div class="col-md-3"><div class="card border-warning h-100"><div class="card-body"><h3 class="h6 fw-bold text-warning-emphasis">4. Validación</h3><p class="mb-0">Comprobar <code>cantidad &lt; MAX</code>, rangos de índice válidos y avisar si no hay resultados.</p></div></div></div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-6-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.6.1–4.6.9</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: 4.7 ORDENACIÓN Y BÚSQUEDA BINARIA -->
+    <section class="deck-slide p-4 p-md-5" data-title="4.7 · Ordenación y búsqueda binaria (Ampliación)">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary">4.7 · Ampliación</span>
+        <span class="small text-body-secondary font-monospace">17 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Algoritmos de ordenación y búsqueda binaria</h2>
+      <div class="deck-slide-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="code-block rounded-3 overflow-hidden border shadow-sm">
+              <div class="code-header px-3 py-1">Ordenación por intercambio (burbuja)</div>
+<pre class="mb-0 p-3"><code><span class="cf">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; n - <span class="nu">1</span>; i++)
+    <span class="cf">for</span> (<span class="kw">int</span> j = i + <span class="nu">1</span>; j &lt; n; j++)
+        <span class="cf">if</span> (datos[i] &gt; datos[j])
+        {
+            <span class="kw">int</span> aux = datos[i];
+            datos[i] = datos[j];
+            datos[j] = aux;
+        }</code></pre>
+            </div>
+          </div>
+          <div class="col-md-6 small d-flex flex-column gap-2">
+            <div class="bg-body-tertiary border rounded-3 p-3">
+              <strong>Búsqueda binaria (<code>O(log n)</code>):</strong> exige que el array esté <strong>ordenado</strong>. Compara con el elemento central y descarta la mitad del array en cada paso.
+            </div>
+            <div class="border-start border-4 border-info bg-info-subtle rounded-3 p-3">
+              <strong>Atajos de .NET:</strong> <code>Array.Sort(datos)</code>, <code>Array.Reverse(datos)</code> y <code>Array.BinarySearch(datos, x)</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small">
+        <span class="fw-semibold text-body-secondary"><i class="bi bi-pencil-square me-1 text-warning-emphasis" aria-hidden="true"></i>Ejercicios:</span>
+        <a href="./04_arrays.html#ej-4-7-1" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>4.7.1–4.7.6</a>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: RESUMEN -->
+    <section class="deck-slide p-4 p-md-5" data-title="Resumen · Chuleta del Tema 4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-success">Resumen del Tema 4</span>
+        <span class="small text-body-secondary font-monospace">18 / 18</span>
+      </div>
+      <h2 class="deck-slide-title h3 fw-bold mb-3">Chuleta rápida: Arrays, <code>struct</code> y <code>string</code></h2>
+      <div class="deck-slide-body d-flex flex-column justify-content-between gap-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle mb-0 small">
+            <thead class="table-light"><tr><th>Estructura</th><th>Sintaxis clave</th><th>Detalle importante</th></tr></thead>
+            <tbody>
+              <tr><td>Array 1D</td><td><code>int[] a = new int[n];</code></td><td>Índices <code>0 .. a.Length - 1</code>; tamaño fijo</td></tr>
+              <tr><td>Array 2D</td><td><code>int[,] m = new int[f, c];</code></td><td><code>m.GetLength(0)</code> filas, <code>m.GetLength(1)</code> columnas</td></tr>
+              <tr><td>Registro</td><td><code>struct Ficha { public ... }</code></td><td>Agrupa tipos distintos; combinable en <code>Ficha[]</code></td></tr>
+              <tr><td>Cadena</td><td><code>string</code> / <code>StringBuilder</code></td><td><code>string</code> es inmutable; usa <code>Split</code>, <code>Trim</code>, <code>Contains</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small">
+          <span class="text-body-secondary"><strong>Práctica del tema:</strong> 75 ejercicios de tablas, registros y texto.</span>
+          <a href="./04_arrays.html" class="btn btn-primary btn-sm rounded-pill px-3 deck-chrome">
+            <i class="bi bi-journal-code me-1" aria-hidden="true"></i>Ir a los apuntes del Tema 4
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Barra inferior -->
+  <footer class="deck-chrome bg-body border-top py-2 px-3">
+    <div class="container-fluid d-flex align-items-center justify-content-between gap-2">
+      <div class="small text-body-secondary d-none d-md-flex align-items-center gap-3">
+        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navegar</span>
+        <span><kbd>G</kbd> Índice</span>
+        <span><kbd>F</kbd> Pantalla completa</span>
+        <span><kbd>D</kbd> Tema</span>
+      </div>
+      <div id="deckSlideLabel" class="small fw-medium text-truncate text-body-secondary">Portada — Tema 4: Arrays, struct y string</div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Navegación entre diapositivas">
+        <button id="btnPrev" type="button" class="btn btn-outline-primary">
+          <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Anterior
+        </button>
+        <button id="btnNext" type="button" class="btn btn-primary">
+          Siguiente<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vista en cuadrícula (G) -->
+  <div id="deckOverview" class="deck-overview p-4" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center text-white mb-4">
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>Índice de diapositivas (Tema 4)</h2>
+        <button id="btnCloseOverview" type="button" class="btn btn-outline-light btn-sm rounded-pill px-3">
+          <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Cerrar (Esc)
+        </button>
+      </div>
+      <div id="deckOverviewGrid" class="row g-3"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'portal-prog-theme';
+      const slides = Array.from(document.querySelectorAll('.deck-slide'));
+      const total = slides.length;
+      const counter = document.getElementById('deckCounter');
+      const label = document.getElementById('deckSlideLabel');
+      const progress = document.getElementById('deckProgress');
+      const progressFill = document.getElementById('deckProgressFill');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnOverview = document.getElementById('btnOverview');
+      const overview = document.getElementById('deckOverview');
+      const overviewGrid = document.getElementById('deckOverviewGrid');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+
+      let current = 0;
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        btnTheme.innerHTML = theme === 'dark'
+          ? '<i class="bi bi-sun-fill" aria-hidden="true"></i>'
+          : '<i class="bi bi-moon-stars" aria-hidden="true"></i>';
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          const card = document.createElement('div');
+          card.className = 'deck-thumb card bg-body border rounded-3 p-3 h-100' + (idx === current ? ' is-current' : '');
+          card.innerHTML =
+            '<div class="d-flex justify-content-between align-items-center mb-1">' +
+              '<span class="badge text-bg-primary font-monospace">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (idx === current ? '<span class="badge text-bg-success">Actual</span>' : '') +
+            '</div>' +
+            '<div class="small fw-semibold">' + (slide.dataset.title || ('Diapositiva ' + (idx + 1))) + '</div>';
+          card.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          col.appendChild(card);
+          overviewGrid.appendChild(col);
+        });
+      }
+
+      function toggleOverview(force) {
+        const open = typeof force === 'boolean' ? force : !overview.classList.contains('is-open');
+        if (open) renderOverview();
+        overview.classList.toggle('is-open', open);
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        const num = current + 1;
+        counter.textContent = num + ' / ' + total;
+        label.textContent = slides[current].dataset.title || '';
+        progress.setAttribute('aria-valuenow', String(num));
+        progressFill.style.width = ((num / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (window.location.hash !== '#slide-' + num) {
+          history.replaceState(null, '', '#slide-' + num);
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      btnPrint.addEventListener('click', () => window.print());
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+      }
+
+      progress.addEventListener('click', (e) => {
+        const rect = progress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.round(ratio * (total - 1)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (overview.classList.contains('is-open')) {
+          if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'g' || e.key === 'G') {
+          toggleOverview(true);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen?.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          btnTheme.click();
+        }
+      });
+
+      let touchStartX = null;
+      document.getElementById('deckStage').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.getElementById('deckStage').addEventListener('touchend', (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+        touchStartX = null;
+      }, { passive: true });
+
+      const match = /^#slide-(\d+)$/.exec(window.location.hash);
+      goTo(match ? parseInt(match[1], 10) - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

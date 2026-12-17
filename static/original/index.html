@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación en C# — Temario completo (1º DAM / DAW)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body data-page-id="home" data-site-root=".">
+
+<div class="container">
+
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <span class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">
+      1º DAM / DAW &middot; Programación en C#
+    </span>
+    <h1 class="display-5 fw-bold mb-2">Programación en C#</h1>
+    <p class="hero-subtitle lead mx-auto mb-4" style="max-width: 700px;">
+      Temario completo del módulo y guías prácticas complementarias organizadas por evaluaciones.
+    </p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+      <span class="badge rounded-pill bg-dark bg-opacity-25 border border-white border-opacity-25 px-3 py-2 fw-semibold">
+        <i class="bi bi-book me-1"></i>11 Temas principales
+      </span>
+      <span class="badge rounded-pill bg-dark bg-opacity-25 border border-white border-opacity-25 px-3 py-2 fw-semibold">
+        <i class="bi bi-stars me-1"></i>2 Guías complementarias
+      </span>
+      <span class="badge rounded-pill bg-dark bg-opacity-25 border border-white border-opacity-25 px-3 py-2 fw-semibold">
+        <i class="bi bi-calendar3 me-1"></i>3 Evaluaciones
+      </span>
+    </div>
+
+    <div class="position-relative mx-auto text-start" style="max-width: 620px;" id="homeSearchWrap">
+      <div class="input-group input-group-lg shadow rounded-3 overflow-hidden bg-body">
+        <span class="input-group-text bg-body border-0 text-body-secondary">
+          <i class="bi bi-search"></i>
+        </span>
+        <input type="text" class="form-control border-0 shadow-none bg-body text-body" id="homeSearchInput"
+               placeholder="Buscar tema o apartado: LINQ, override, StreamReader, MySQL..."
+               autocomplete="off" aria-label="Buscar en el temario">
+        <button type="button" class="btn btn-link text-body-secondary text-decoration-none d-none" id="homeSearchClear" aria-label="Limpiar búsqueda">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="list-group position-absolute start-0 end-0 mt-2 shadow-lg border rounded-3 bg-body hero-search-dropdown d-none" id="homeSearchDropdown" role="listbox"></div>
+    </div>
+  </header>
+
+  <div class="card border-primary-subtle border-start border-4 shadow-sm mb-4 d-none" id="resumeBanner">
+    <div class="card-body py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <span class="badge text-bg-primary text-uppercase">Última lectura</span>
+        <span class="fw-bold" id="resumeTitle"></span>
+      </div>
+      <a class="btn btn-sm btn-primary fw-semibold" id="resumeLink" href="#">
+        Continuar <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+    <ul class="nav nav-pills gap-2" role="tablist" aria-label="Filtrar por evaluación">
+      <li class="nav-item"><button type="button" class="nav-link active fw-semibold filter-tab" data-filter="all">Todo el temario</button></li>
+      <li class="nav-item"><button type="button" class="nav-link fw-semibold filter-tab" data-filter="eval1">1ª Evaluación</button></li>
+      <li class="nav-item"><button type="button" class="nav-link fw-semibold filter-tab" data-filter="eval2">2ª Evaluación</button></li>
+      <li class="nav-item"><button type="button" class="nav-link fw-semibold filter-tab" data-filter="eval3">3ª Evaluación</button></li>
+    </ul>
+  </div>
+
+  <!-- ===================== 1ª EVALUACIÓN ===================== -->
+  <section class="eval-block mb-5" data-eval="eval1" id="evaluacion-1">
+    <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 pb-2 mb-3 border-bottom border-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill text-bg-primary text-uppercase px-3 py-2">1ª Evaluación</span>
+        <h2 class="h4 fw-bold mb-0">Fundamentos de programación en C#</h2>
+      </div>
+      <span class="small text-body-secondary fw-medium">Temas 1 al 5 &middot; 11 semanas</span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 1</span>
+              <span class="small text-body-secondary">25 apartados &middot; 1 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./01/01_toma_de_contacto.html">Toma de contacto con C#</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Conceptos básicos, compiladores y entornos (Visual Studio, Geany, Mono), salida por consola, operadores, variables <code>int</code> y lectura de datos.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">WriteLine</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">ReadLine</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">int</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Visual Studio</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 2</span>
+              <span class="small text-body-secondary">29 apartados &middot; 3 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./02_bucles/02_bucles.html">Estructuras de control</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Condiciones (<code>if</code>, <code>else</code>, <code>switch</code>, operador ternario), bucles (<code>while</code>, <code>do-while</code>, <code>for</code>, <code>foreach</code>), excepciones y depuración.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">if / switch</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">while / for</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">try / catch</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Depuración</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 3</span>
+              <span class="small text-body-secondary">14 apartados &middot; 1 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./03_tipos_datos_basicos/03_tipos_datos_basicos.html">Tipos de datos básicos</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Enteros, reales y precisión, formateo numérico, cambios de base, <code>Math</code>, caracteres, cadenas, booleanos, constantes y <code>enum</code>.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">float / double</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">char / bool</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Math</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">enum</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 4</span>
+              <span class="small text-body-secondary">11 apartados &middot; 3 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./04_arrays/04_arrays.html">Arrays, estructuras y cadenas de texto</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Arrays 1D y 2D, operaciones habituales (buscar, insertar, borrar), registros (<code>struct</code>), manipulación de cadenas, <code>StringBuilder</code> y ordenaciones simples.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">Arrays 1D/2D</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">struct</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">StringBuilder</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Ordenación</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 5</span>
+              <span class="small text-body-secondary">13 apartados &middot; 3 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./05_funciones/05_funciones.html">Introducción a las funciones</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Diseño modular, parámetros y valor de retorno, ámbito de variables, paso por referencia (<code>ref</code> / <code>out</code>), <code>TryParse</code>, recursividad y argumentos de <code>Main</code>.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">void / return</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">ref / out</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">TryParse</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Recursividad</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2ª EVALUACIÓN ===================== -->
+  <section class="eval-block mb-5" data-eval="eval2" id="evaluacion-2">
+    <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 pb-2 mb-3 border-bottom border-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill text-bg-info text-uppercase px-3 py-2">2ª Evaluación</span>
+        <h2 class="h4 fw-bold mb-0">POO, Colecciones y Bibliotecas</h2>
+      </div>
+      <span class="small text-body-secondary fw-medium">Temas 6, 7 y 9 + Complementos &middot; 7 semanas</span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 6</span>
+              <span class="small text-body-secondary">27 apartados &middot; 4 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./06_poo/06_poo.html">Programación orientada a objetos</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Clases y objetos, encapsulación y visibilidad, constructores, herencia, propiedades, <code>virtual</code> / <code>override</code>, <code>static</code>, asociación, clases abstractas e interfaces.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">Clases</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Herencia</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Polimorfismo</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Interfaces</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 7</span>
+              <span class="small text-body-secondary">9 apartados &middot; 2 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./07_estructuras_dinamicas/07_estructuras_dinamicas.html">Gestión dinámica de memoria</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Colecciones dinámicas y genéricas en C#: pilas (<code>Stack&lt;T&gt;</code>), colas (<code>Queue&lt;T&gt;</code>), listas (<code>List&lt;T&gt;</code>), diccionarios (<code>SortedList</code>, <code>Dictionary</code>) y conjuntos (<code>HashSet</code>).
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">List&lt;T&gt;</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Stack / Queue</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Dictionary</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">HashSet</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 border-info-subtle bg-body-tertiary topic-card is-complement portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-info-subtle text-info-emphasis fw-bold">Complemento &middot; Tema 7</span>
+              <span class="small text-body-secondary">12 apartados</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./07_estructuras_dinamicas/programacion_funcional.html">Programación funcional: Lambda y LINQ</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Expresiones Lambda, tipos funcionales (<code>Action</code>, <code>Func</code>, <code>Predicate</code>), métodos de colección y consultas de datos con LINQ.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body text-body-secondary border">Lambdas =&gt;</span>
+              <span class="badge bg-body text-body-secondary border">Func / Action</span>
+              <span class="badge bg-body text-body-secondary border">LINQ</span>
+              <span class="badge bg-body text-body-secondary border">Where / Select</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-info-emphasis">
+              <span>Abrir guía</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 9</span>
+              <span class="small text-body-secondary">8 apartados &middot; 1 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./09_bibliotecas/09_bibliotecas.html">Bibliotecas adicionales de uso frecuente</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Fechas y temporización (<code>DateTime</code>, <code>Thread.Sleep</code>), consola avanzada, números aleatorios (<code>Random</code>), directorios, procesos externos, entorno y descargas web.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">DateTime</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Console</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Random</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">DirectoryInfo</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 border-info-subtle bg-body-tertiary topic-card is-complement portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-info-subtle text-info-emphasis fw-bold">Complemento &middot; Tema 9</span>
+              <span class="small text-body-secondary">13 apartados</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./09_bibliotecas/windows_forms/windows_forms.html">Windows Forms — Tutorial introductorio</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Interfaces gráficas de escritorio en C#: creación de proyectos, controles y propiedades, contenedores, eventos, menús y diálogos.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body text-body-secondary border">WinForms</span>
+              <span class="badge bg-body text-body-secondary border">Controles</span>
+              <span class="badge bg-body text-body-secondary border">Eventos</span>
+              <span class="badge bg-body text-body-secondary border">Diálogos</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-info-emphasis">
+              <span>Abrir guía</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3ª EVALUACIÓN ===================== -->
+  <section class="eval-block mb-5" data-eval="eval3" id="evaluacion-3">
+    <div class="d-flex align-items-baseline justify-content-between flex-wrap gap-2 pb-2 mb-3 border-bottom border-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill text-bg-success text-uppercase px-3 py-2">3ª Evaluación</span>
+        <h2 class="h4 fw-bold mb-0">Ficheros, Persistencia y Bases de Datos</h2>
+      </div>
+      <span class="small text-body-secondary fw-medium">Temas 8, 10 y 11 &middot; 7 semanas + Proyecto final</span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 8</span>
+              <span class="small text-body-secondary">9 apartados &middot; 2 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./08_ficheros/08_ficheros.html">Manejo de ficheros</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Escritura y lectura de ficheros de texto con <code>StreamWriter</code>, <code>StreamReader</code> y <code>File</code>, añadir contenido, rutas, comprobación de existencia y control de excepciones.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">StreamWriter</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">StreamReader</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">File.ReadAllLines</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Excepciones</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 10</span>
+              <span class="small text-body-secondary">15 apartados &middot; 2 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./10_serializacion/tema10_serializacion.html">Serialización y persistencia de objetos</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Persistencia en texto plano manual, serialización en XML (<code>XmlSerializer</code>) y JSON (<code>System.Text.Json</code>), colecciones y polimorfismo en clases derivadas.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">XML</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">JSON</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">XmlSerializer</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Polimorfismo</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <article class="card h-100 shadow-sm rounded-3 topic-card portal-card-hover">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge bg-primary-subtle text-primary-emphasis fw-bold">Tema 11</span>
+              <span class="small text-body-secondary">24 apartados &middot; 3 sem.</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">
+              <a class="text-decoration-none stretched-link text-body" href="./11_bases_de_datos/11_bases_de_datos.html">Acceso a Bases de Datos (MySQL)</a>
+            </h3>
+            <p class="small text-body-secondary flex-grow-1 mb-3">
+              Instalación de XAMPP y MySQL Connector/NET, diseño y desarrollo completo de la aplicación <em>Academia</em> en arquitectura multicapa (Presentación, Negocio y Datos).
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-body-tertiary text-body-secondary border">MySQL</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">ADO.NET</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">Multicapa</span>
+              <span class="badge bg-body-tertiary text-body-secondary border">CRUD</span>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-between small fw-bold text-primary">
+              <span>Abrir tema</span><i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="portalGlobalFooter" class="portal-site-footer text-white text-center small py-2 px-3 mt-4">
+  &copy; Nacho Cabanes, Nacho Iborra y Javier Blasco &mdash; I.E.S. San Vicente
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/site-data.js"></script>
+<script src="./assets/nav.js"></script>
+<script>
+  (function () {
+    "use strict";
+
+    // 1. Filtro por evaluación (Bootstrap nav-pills)
+    var tabs = document.querySelectorAll(".filter-tab");
+    var blocks = document.querySelectorAll("section.eval-block");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var filter = tab.getAttribute("data-filter");
+        tabs.forEach(function (t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        blocks.forEach(function (b) {
+          var show = filter === "all" || b.getAttribute("data-eval") === filter;
+          b.classList.toggle("d-none", !show);
+        });
+      });
+    });
+
+    // 2. Banner de "Última lectura"
+    try {
+      var raw = localStorage.getItem("temario_csharp_last_page");
+      if (raw) {
+        var last = JSON.parse(raw);
+        if (last && last.path && last.title) {
+          var banner = document.getElementById("resumeBanner");
+          document.getElementById("resumeTitle").textContent = last.title;
+          document.getElementById("resumeLink").setAttribute("href", "./" + last.path.replace(/^\.?\//, ""));
+          banner.classList.remove("d-none");
+        }
+      }
+    } catch (e) {}
+
+    // 3. Buscador rápido integrado en portada
+    var input = document.getElementById("homeSearchInput");
+    var clearBtn = document.getElementById("homeSearchClear");
+    var dropdown = document.getElementById("homeSearchDropdown");
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updateDropdown() {
+      var q = input.value.trim();
+      clearBtn.classList.toggle("d-none", q.length === 0);
+      if (!q || typeof window.siteSearchQuery !== "function") {
+        dropdown.classList.add("d-none");
+        dropdown.innerHTML = "";
+        return;
+      }
+      var results = window.siteSearchQuery(q, 14);
+      if (!results.length) {
+        dropdown.innerHTML = '<div class="list-group-item text-center text-body-secondary py-3">Sin resultados para <strong>' + esc(q) + '</strong></div>';
+      } else {
+        dropdown.innerHTML = results.map(function (r) {
+          return (
+            '<a class="list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-3 py-2 px-3" href="' + esc(r.href) + '">' +
+            '  <div class="min-w-0">' +
+            '    <div class="fw-semibold text-truncate">' + esc(r.title) + '</div>' +
+            '    <div class="small text-body-secondary text-truncate">' + esc(r.meta) + '</div>' +
+            '  </div>' +
+            '  <span class="badge rounded-pill text-bg-secondary flex-shrink-0">' + esc(r.type) + '</span>' +
+            '</a>'
+          );
+        }).join("");
+      }
+      dropdown.classList.remove("d-none");
+    }
+
+    input.addEventListener("input", updateDropdown);
+    input.addEventListener("focus", updateDropdown);
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      updateDropdown();
+      input.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("#homeSearchWrap")) {
+        dropdown.classList.add("d-none");
+      }
+    });
+  })();
+</script>
+</body>
+</html>

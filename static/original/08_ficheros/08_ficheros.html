@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tema 8 — Manejo de ficheros (Programación en C#)</title>
+  <!-- site-nav-assets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- /site-nav-assets -->
+</head>
+<body data-page-id="tema-08" data-site-root="..">
+
+<div class="container">
+  <header class="hero text-white text-center p-4 p-md-5 rounded-4 shadow mb-4">
+    <div class="hero-badge badge rounded-pill text-uppercase fw-semibold px-3 py-2 mb-3">Introducción a la programación con C# &middot; Nacho Cabanes</div>
+    <h1>Tema 8: Manejo de ficheros</h1>
+    <div class="hero-subtitle fs-5 fw-medium mb-2">Ficheros de texto y control de errores en C#</div>
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-3">
+      <a href="./08_ficheros_presentacion.html" class="btn btn-light btn-sm fw-semibold rounded-pill px-3 shadow-sm">
+        <i class="bi bi-easel2-fill me-1 text-primary" aria-hidden="true"></i>Ver diapositivas del tema
+      </a>
+    </div>
+  </header>
+
+  <nav class="toc card shadow-sm border rounded-3 p-3 p-md-4 mb-4" aria-label="Índice de contenidos">
+    <h2>Índice de apartados</h2>
+    <ul>
+      <li><a href="#sec-8-1"><span class="sec-num">8.1.</span> Escritura en un fichero de texto</a></li>
+      <li><a href="#sec-8-2"><span class="sec-num">8.2.</span> Lectura de una línea de un fichero de texto</a></li>
+      <li><a href="#sec-8-3"><span class="sec-num">8.3.</span> Lectura hasta el final del fichero</a></li>
+      <li><a href="#sec-8-4"><span class="sec-num">8.4.</span> Añadir a un fichero existente</a></li>
+      <li><a href="#sec-8-5"><span class="sec-num">8.5.</span> Leer a un array y guardar desde un array</a></li>
+      <li><a href="#sec-8-6"><span class="sec-num">8.6.</span> Leer y escribir con una única cadena de texto</a></li>
+      <li><a href="#sec-8-7"><span class="sec-num">8.7.</span> Ficheros en otras carpetas</a></li>
+      <li><a href="#sec-8-8"><span class="sec-num">8.8.</span> Saber si un fichero existe</a></li>
+      <li><a href="#sec-8-9"><span class="sec-num">8.9.</span> Más comprobaciones de errores: excepciones</a></li>
+    </ul>
+  </nav>
+
+  <section id="sec-8-1" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.1.</span> Escritura en un fichero de texto</h2>
+    <p>Cuando queramos manipular un fichero, siempre deberemos hacerlo <strong>en tres pasos</strong>:</p>
+    <ul>
+      <li>Abrir el fichero.</li>
+      <li>Leer datos de él o escribir datos en él.</li>
+      <li>Cerrar el fichero.</li>
+    </ul>
+    <p>Eso sí, no siempre será posible completar esas operaciones, por lo que además tendremos que comprobar si ha surgido algún error en el proceso. Por ejemplo, puede ocurrir que intentemos abrir un fichero que realmente no exista, o que tratemos de escribir en un dispositivo que sea sólo de lectura.</p>
+    <p>Vamos a ver un primer fuente, que cree un fichero de texto y escriba algo en él, todavía sin comprobación de errores:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_01a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_01a.cs</span>
+<span class="cm">// Escritura en un fichero de texto (sin comprobación de errores)</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;   <span class="cm">// Para StreamWriter</span>
+
+<span class="kw">class</span> Ejemplo_08_01a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamWriter</span> fichero;
+
+        fichero = <span class="ty">File</span>.CreateText(<span class="st">&quot;prueba.txt&quot;</span>);
+        fichero.WriteLine(<span class="st">&quot;Esto es una línea&quot;</span>);
+        fichero.Write(<span class="st">&quot;Esto es otra&quot;</span>);
+        fichero.WriteLine(<span class="st">&quot; y esto es continuación de la anterior&quot;</span>);
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>Hay varias cosas que comentar sobre este programa:</p>
+    <ul>
+      <li><code>StreamWriter</code> es la clase que representa a un fichero de texto en el que podemos escribir información.</li>
+      <li>El fichero de texto lo creamos con el método (estático) <code>CreateText</code>, que pertenece a la clase <code>File</code>.</li>
+      <li>Para escribir en el fichero, empleamos <code>Write</code> y <code>WriteLine</code>, al igual que hacemos en la consola.</li>
+      <li>Finalmente, debemos cerrar el fichero con <code>Close</code>, o de lo contrario podría quedar algún dato sin guardar.</li>
+    </ul>
+    <p>Una forma alternativa de crear el fichero es no usar <code>File.CreateText</code>, sino un constructor que reciba el nombre de fichero, así:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_01b.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_01b.cs</span>
+<span class="cm">// Escritura en un fichero de texto, con constructor</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;   <span class="cm">// Para StreamWriter</span>
+
+<span class="kw">class</span> Ejemplo_08_01b
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamWriter</span> fichero = <span class="kw">new</span> <span class="ty">StreamWriter</span>(<span class="st">&quot;prueba.txt&quot;</span>);
+        fichero.WriteLine(<span class="st">&quot;Esto es una línea&quot;</span>);
+        fichero.Write(<span class="st">&quot;Esto es otra&quot;</span>);
+        fichero.WriteLine(<span class="st">&quot; y esto es continuación de la anterior&quot;</span>);
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>Existe una tercera sintaxis, más compacta, que nos permite despreocuparnos (hasta cierto punto) de cerrar el fichero, empleando una sintaxis adicional de la orden <code>using</code> para delimitar el bloque que escribe datos en el fichero, de esta forma:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_01c.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_01c.cs</span>
+<span class="cm">// Escritura en un fichero de texto, con &quot;using&quot;</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;   <span class="cm">// Para StreamWriter</span>
+
+<span class="kw">class</span> Ejemplo_08_01c
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">using</span> (<span class="ty">StreamWriter</span> fichero = <span class="kw">new</span> <span class="ty">StreamWriter</span>(<span class="st">&quot;prueba.txt&quot;</span>))
+        {
+            fichero.WriteLine(<span class="st">&quot;Esto es una línea&quot;</span>);
+            fichero.Write(<span class="st">&quot;Esto es otra&quot;</span>);
+            fichero.WriteLine(<span class="st">&quot; y esto es continuación de la anterior&quot;</span>);
+        }
+    }
+}</code></pre>
+</div>
+    <p>Empleando esta construcción, el fichero se cierra automáticamente al salir del bloque <code>using</code>. A partir de C# 8 también existe una declaración simplificada sin llaves (<code>using StreamWriter fichero = new StreamWriter("prueba.txt");</code>), que cierra el fichero automáticamente al terminar el método o bloque actual.</p>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>¿Dónde se guarda <code>"prueba.txt"</code> al ejecutar desde Visual Studio?</strong> Cuando indicas solo el nombre del fichero (ruta relativa), se crea en la <em>carpeta de ejecución</em> del programa (en Visual Studio suele ser <code>bin/Debug/net8.0/</code> dentro de tu proyecto, no junto al archivo <code>.cs</code>). Si ejecutas con <code>dotnet run</code> desde la terminal, se creará en la carpeta actual desde la que lanzaste el comando.
+    </div>
+    <div id="ej-8-1-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.1.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que vaya leyendo las frases que el usuario teclea y las guarde en un fichero de texto llamado <code>"registroDeUsuario.txt"</code>. Terminará cuando la frase introducida sea <code>"fin"</code> (esa frase no deberá guardarse en el fichero).</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.1.2)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea una versión de una pequeña base de datos de ficheros (nombre, tamaño en KB, etc.), de modo que todos los datos se vuelquen a un fichero de texto al terminar la ejecución del programa. Deberás decidir qué formato usar, por ejemplo:<ul><li>Cada campo en una línea, con una línea en blanco adicional tras cada registro.</li><li>Cada campo en una línea, pero sin línea en blanco que actúe de separador.</li><li>Todos los campos de cada registro en una misma línea, empleando un carácter poco habitual que actúe de separador de campos.</li><li>Cada registro en una línea, además de una primera línea adicional que contenga la cantidad de registros que se van a volcar, para facilitar la lectura.</li><li>Cualquier otra alternativa que te parezca razonable.</li></ul></div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.1.3)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Amplía un proyecto de gestión de libros (clase <code>Libro</code> con título, autor, ubicación, etc.), de modo que todos los datos se vuelquen a un fichero de texto al terminar la ejecución del programa. Nuevamente, tú decides el formato que emplearás.</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-2" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.2.</span> Lectura de una línea de un fichero de texto</h2>
+    <p>La estructura mínima de un programa que leyera desde un fichero de texto (nuevamente, sin comprobación de errores) sería parecida a ésta:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_02a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_02a.cs</span>
+<span class="cm">// Lectura parcial de un fichero de texto, sin comprobación de errores</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;   <span class="cm">// Para StreamReader</span>
+
+<span class="kw">class</span> Ejemplo_08_02a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamReader</span> fichero;
+        <span class="kw">string</span> linea;
+
+        fichero = <span class="ty">File</span>.OpenText(<span class="st">&quot;prueba.txt&quot;</span>);
+        linea = fichero.ReadLine();
+        <span class="ty">Console</span>.WriteLine( linea );
+        <span class="ty">Console</span>.WriteLine( fichero.ReadLine() );
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>Las diferencias son:</p>
+    <ul>
+      <li>Para leer de un fichero no usaremos <code>StreamWriter</code>, sino <code>StreamReader</code>.</li>
+      <li>Como querremos abrir un fichero que ya existe, utilizaremos <code>OpenText</code>, en lugar de <code>CreateText</code>.</li>
+      <li>Para leer una línea de texto del fichero, usaríamos <code>ReadLine</code>, de forma parecida a como hacíamos en la consola.</li>
+      <li>Nuevamente, deberemos cerrar el fichero al terminar de usarlo.</li>
+    </ul>
+    <p>Al igual que ocurría con la escritura en fichero, podemos emplear un constructor en vez de <code>OpenText</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_02b.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_02b.cs</span>
+<span class="cm">// Lectura de un fichero de texto, con constructor</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;   <span class="cm">// Para StreamReader</span>
+
+<span class="kw">class</span> Ejemplo_08_02b
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamReader</span> fichero = <span class="kw">new</span> <span class="ty">StreamReader</span>(<span class="st">&quot;prueba.txt&quot;</span>);
+        <span class="kw">string</span> linea = fichero.ReadLine();
+        <span class="ty">Console</span>.WriteLine( linea );
+        <span class="ty">Console</span>.WriteLine( fichero.ReadLine() );
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>o bien utilizar la sintaxis alternativa, con la palabra <code>using</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_02c.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_02c.cs</span>
+<span class="cm">// Lectura de un fichero de texto, con &quot;using&quot;</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;   <span class="cm">// Para StreamReader</span>
+
+<span class="kw">class</span> Ejemplo_08_02c
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">using</span> (<span class="ty">StreamReader</span> fichero = <span class="kw">new</span> <span class="ty">StreamReader</span>(<span class="st">&quot;prueba.txt&quot;</span>))
+        {
+            <span class="kw">string</span> linea = fichero.ReadLine();
+            <span class="ty">Console</span>.WriteLine( linea );
+            <span class="ty">Console</span>.WriteLine( fichero.ReadLine() );
+        }
+    }
+}</code></pre>
+</div>
+    <div id="ej-8-2-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.2.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea las tres primeras líneas del fichero creado en el ejercicio 8.1.1 (<code>"registroDeUsuario.txt"</code>) y las muestre en pantalla, usando <code>StreamReader</code> dentro de un bloque <code>using</code>.</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-3" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.3.</span> Lectura hasta el final del fichero</h2>
+    <p>Normalmente no querremos leer sólo una línea del fichero, sino procesar todo su contenido, de principio a fin.</p>
+    <p>En un fichero de texto, la forma de saber si hemos llegado al final es intentar leer una línea, y comprobar si el resultado ha sido <code>null</code>, lo que nos indicaría que no se ha podido leer y que, por tanto, estamos en el final del fichero.</p>
+    <p>Habitualmente, si queremos procesar todo un fichero, esta lectura y comprobación debería ser repetitiva, así:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_03a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_03a.cs</span>
+<span class="cm">// Lectura de un fichero de texto completo</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_03a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamReader</span> fichero;
+        <span class="kw">string</span> linea;
+
+        fichero = <span class="ty">File</span>.OpenText(<span class="st">&quot;prueba.txt&quot;</span>);
+        <span class="cf">do</span>
+        {
+            linea = fichero.ReadLine();
+            <span class="cf">if</span> (linea != <span class="kw">null</span>)
+                <span class="ty">Console</span>.WriteLine( linea );
+        }
+        <span class="cf">while</span> (linea != <span class="kw">null</span>);
+
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>En principio, la estructura más natural para repetir una estructura como ésta, en la que intentamos leer y después comprobamos si se ha podido conseguir, es un bucle <code>do-while</code>, como en el ejemplo anterior. También se puede plantear como un <code>while</code> si la primera lectura se hace antes de la zona repetitiva del programa, así:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_03b.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_03b.cs</span>
+<span class="cm">// Lectura de un fichero de texto completo (con &quot;while&quot;)</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_03b
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamReader</span> fichero;
+        <span class="kw">string</span> linea;
+
+        fichero = <span class="ty">File</span>.OpenText(<span class="st">&quot;prueba.txt&quot;</span>);
+        linea = fichero.ReadLine();
+
+        <span class="cf">while</span> (linea != <span class="kw">null</span>)
+        {
+            <span class="ty">Console</span>.WriteLine( linea );
+            linea = fichero.ReadLine();
+        }
+
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>Por supuesto, en la práctica es recomendable envolver el <code>StreamReader</code> en un bloque <code>using</code> para asegurar que el fichero se cierre automáticamente al terminar.</p>
+    <div id="ej-8-3-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Prepara un programa que pregunte un nombre de fichero y muestre en pantalla el contenido de ese fichero, haciendo una pausa después de cada 24 líneas, para que dé tiempo a leerlo. Cuando el usuario pulse la tecla Intro, se mostrarán las siguientes 24 líneas, y así sucesivamente hasta que termine el fichero. Pista: puedes usar <code>Console.ReadLine()</code> para hacer esa pausa.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.2)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Amplía la base de datos de ficheros (ejercicio 8.1.2), de modo que los datos se lean desde fichero (si existe) en el momento de lanzar el programa (puedes usar <code>try-catch</code> para que el programa no falle en el momento inicial, en el que quizá todavía no existan datos en fichero; dentro de poco veremos formas alternativas de saber si existe; si no recuerdas el manejo de <code>try-catch</code>, puedes repasar el tema de control de flujo o adelantar un momento al apartado 8.9).</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.3)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Amplía el proyecto Libro (ejercicio 8.1.3), de modo que los datos se lean desde fichero (si existe) en el momento de poner el programa en marcha.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.4)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario el nombre de un fichero de texto y una frase a buscar, y que muestre en pantalla todas las líneas de ese fichero que contengan esa frase. Cada frase se debe preceder del número de línea (la primera línea del fichero será la 1, la segunda será la 2, y así sucesivamente). Al final de la lectura se debe avisar, en caso de que no se haya encontrado el texto buscado.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.5)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario el nombre de un fichero de texto y muestre en orden inverso las líneas que lo forman, empleando una pila.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.6)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene línea por línea en una cola, luego muestre este contenido en pantalla y finalmente lo vuelque a otro fichero de texto.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.7)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene línea por línea en un <code>List&lt;string&gt;</code>, y luego pregunte de forma repetitiva al usuario qué línea desea ver y la muestre en pantalla. Terminará cuando el usuario introduzca el número de línea <code>"-1"</code>.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.8)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene línea por línea en un <code>List&lt;string&gt;</code>, y luego pregunte de forma repetitiva al usuario qué texto desea buscar y muestre las líneas que contienen ese texto. Terminará cuando el usuario introduzca una cadena vacía.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.9)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene línea por línea en un <code>List&lt;string&gt;</code>, lo ordene y lo muestre ordenado en pantalla.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.10)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene línea por línea en un <code>List&lt;string&gt;</code>, lo ordene y vuelque a un nuevo fichero las líneas que no estén duplicadas.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.3.11)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene línea por línea en un <code>List&lt;string&gt;</code>, luego muestre en pantalla las líneas impares (primera, tercera, etc.) y finalmente vuelque a otro fichero de texto las líneas pares (segunda, cuarta, etc.).</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-4" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.4.</span> Añadir a un fichero existente</h2>
+    <p>La forma de conseguir añadir a un fichero que ya existe es sencilla: en vez de abrirlo con <code>CreateText</code> («crear texto»), usaremos <code>AppendText</code> («añadir texto»). Por ejemplo, podríamos crear un fichero, guardar información, cerrarlo, y luego volverlo a abrir para añadir datos, de la siguiente forma:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_04a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_04a.cs</span>
+<span class="cm">// Añadir a un fichero de texto</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_04a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="ty">StreamWriter</span> fichero;
+
+        fichero = <span class="ty">File</span>.CreateText(<span class="st">&quot;prueba2.txt&quot;</span>);
+        fichero.WriteLine(<span class="st">&quot;Primera línea&quot;</span>);
+        fichero.Close();
+
+        fichero = <span class="ty">File</span>.AppendText(<span class="st">&quot;prueba2.txt&quot;</span>);
+        fichero.WriteLine(<span class="st">&quot;Segunda línea&quot;</span>);
+        fichero.Close();
+    }
+}</code></pre>
+</div>
+    <p>También podemos usar un constructor para añadir datos a un fichero existente, pero entonces tendremos que emplear un segundo parámetro booleano, que será <code>true</code> para añadir (o <code>false</code> para sobreescribir el fichero, si ya existiera):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_04b.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_04b.cs</span>
+<span class="cm">// Añadir a un fichero de texto, con constructor y &quot;using&quot;</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_04b
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">using</span> (<span class="ty">StreamWriter</span> fichero = <span class="kw">new</span> <span class="ty">StreamWriter</span>(<span class="st">&quot;prueba2.txt&quot;</span>, <span class="kw">false</span>))
+        {
+            fichero.WriteLine(<span class="st">&quot;Primera línea&quot;</span>);
+        }
+
+        <span class="kw">using</span> (<span class="ty">StreamWriter</span> fichero = <span class="kw">new</span> <span class="ty">StreamWriter</span>(<span class="st">&quot;prueba2.txt&quot;</span>, <span class="kw">true</span>))
+        {
+            fichero.WriteLine(<span class="st">&quot;Segunda línea&quot;</span>);
+        }
+    }
+}</code></pre>
+</div>
+    <div id="ej-8-4-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.4.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Un programa que pida al usuario que teclee frases, y las almacene en el fichero <code>"log.txt"</code>, que puede existir anteriormente (y que no deberá borrarse, sino añadir al final de su contenido). Cada sesión acabará cuando el usuario pulse Intro sin teclear nada.</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-5" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.5.</span> Leer a un array y guardar desde un array</h2>
+    <p>En la clase <code>File</code> existen dos métodos estáticos que permiten guardar todo un array de strings a fichero con una única orden (<code>WriteAllLines</code>) y cargar todo el contenido de un fichero en un array de strings con una única orden (<code>ReadAllLines</code>):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_05a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_05a.cs</span>
+<span class="cm">// Leer todo un array y cargar todo un array</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_05a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="cm">// Primero guardamos datos en el fichero</span>
+        <span class="kw">string</span>[] frases = { <span class="st">&quot;Esto&quot;</span>, <span class="st">&quot;es un&quot;</span>, <span class="st">&quot;ejemplo&quot;</span> };
+        <span class="ty">File</span>.WriteAllLines(<span class="st">&quot;ejemplo.txt&quot;</span>, frases);
+
+        <span class="cm">// Finalmente los cargamos y los mostramos</span>
+        <span class="kw">string</span>[] contenido = <span class="ty">File</span>.ReadAllLines(<span class="st">&quot;ejemplo.txt&quot;</span>);
+        <span class="cf">foreach</span> (<span class="kw">string</span> s <span class="cf">in</span> contenido)
+            <span class="ty">Console</span>.WriteLine(s);
+    }
+}</code></pre>
+</div>
+    <p>Además, <code>File.WriteAllLines</code> (y <code>File.AppendAllLines</code> para añadir líneas al final) acepta cualquier <code>IEnumerable&lt;string&gt;</code>, por lo que funciona exactamente igual pasándole un <code>List&lt;string&gt;</code> o el resultado de una consulta LINQ. Si el fichero es muy grande y no quieres cargarlo entero en RAM, utiliza <code>File.ReadLines(ruta)</code>, que lee las líneas de forma perezosa una a una.</p>
+    <div id="ej-8-5-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.5.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión del ejercicio 8.3.4: un programa que pida al usuario el nombre de un fichero de texto y una frase a buscar, y que muestre en pantalla todas las líneas de ese fichero que contengan esa frase. Cada frase se debe preceder del número de línea (la primera línea del fichero será la 1, la segunda será la 2, y así sucesivamente). Al final de la lectura se debe avisar, en caso de que no se haya encontrado el texto buscado. Debes leer todos los datos a un array.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.5.2)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea una nueva versión del ejercicio 8.3.5: un programa que pida al usuario el nombre de un fichero de texto y muestre en orden inverso las líneas que lo forman, tras leer todo su contenido a un array.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.5.3)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que lea el contenido de un fichero de texto, lo almacene en un array, lo ordene y lo vuelque a un nuevo fichero.</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-6" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.6.</span> Leer y escribir con una única cadena de texto</h2>
+    <p>De forma alternativa, también se puede leer todo un fichero <strong>a una única cadena de texto</strong>, que contendrá saltos de línea intermedios (<code>\n</code>, <code>\r</code> o ambos, según el sistema operativo), usando dos construcciones alternativas: o bien con el método <code>ReadToEnd</code> de la clase <code>StreamReader</code>:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Lectura con StreamReader.ReadToEnd</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="kw">using</span> (<span class="ty">StreamReader</span> fichero = <span class="kw">new</span> <span class="ty">StreamReader</span>(<span class="st">&quot;prueba.txt&quot;</span>))
+{
+    <span class="kw">string</span> texto = fichero.ReadToEnd( );
+}</code></pre>
+</div>
+    <p>O bien simplemente con <code>File.ReadAllText</code>. De forma equivalente, para escribir o añadir una cadena completa en una sola orden disponemos de <code>File.WriteAllText</code> (crea o sobrescribe el fichero) y <code>File.AppendAllText</code> (añade al final):</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Lectura y escritura con File.ReadAllText / WriteAllText / AppendAllText</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span> texto = <span class="ty">File</span>.ReadAllText(<span class="st">&quot;prueba.txt&quot;</span>);
+
+<span class="ty">File</span>.WriteAllText(<span class="st">&quot;salida.txt&quot;</span>, texto);
+<span class="ty">File</span>.AppendAllText(<span class="st">&quot;salida.txt&quot;</span>, <span class="ty">Environment</span>.NewLine + <span class="st">&quot;Línea añadida&quot;</span>);</code></pre>
+</div>
+    <p class="small text-body-secondary"><strong>Nota:</strong> usar <code>Environment.NewLine</code> en lugar de <code>"\n"</code> inserta automáticamente el salto de línea propio de cada sistema operativo (<code>\r\n</code> en Windows, <code>\n</code> en Linux/macOS).</p>
+    <div id="ej-8-6-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.6.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario el nombre de un fichero de texto, lea todas sus líneas en una única cadena de texto (con <code>ReadToEnd</code> o <code>ReadAllText</code>), y diga cuántas veces contiene la letra <code>"a"</code> (independientemente de si está en mayúsculas o minúsculas).</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-7" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.7.</span> Ficheros en otras carpetas</h2>
+    <p>Si un fichero al que queremos acceder se encuentra en otra carpeta, basta con que el nombre de fichero incluya también la ruta.</p>
+    <p>Debemos recordar que la barra invertida que se usa en sistemas Windows para separar los nombres de los directorios coincide con el carácter de control que se usa en las cadenas de C# (las «secuencias de escape» vistas al trabajar con cadenas). Por ello, en las rutas deberemos escribir dichas barras invertidas repetidas, así:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Rutas con barras escapadas</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span> nombreFichero = <span class="st">&quot;d:\\ejemplos\\ejemplo1.txt&quot;</span>;      <span class="cm">// Ruta absoluta</span>
+<span class="kw">string</span> nombreFichero2 = <span class="st">&quot;..\\datos\\configuracion.txt&quot;</span>;  <span class="cm">// Ruta relativa</span></code></pre>
+</div>
+    <p>Esta sintaxis puede llegar a resultar incómoda, por lo que en C# existe una alternativa: incluir una arroba (<code>@</code>) justo antes de abrir las comillas, y entonces no será necesario «escapar» los caracteres especiales:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ruta literal con @</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="kw">string</span> nombreFichero = <span class="st">@&quot;d:\ejemplos\ejemplo1.txt&quot;</span>;</code></pre>
+</div>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>Rutas multiplataforma y creación de carpetas:</strong> la barra invertida (<code>\</code>) solo es separador de carpetas en Windows; en Linux (como LliureX) o macOS se usa <code>/</code>. Para que el código funcione en cualquier sistema operativo se recomienda usar <code>Path.Combine("resultados", "sumas.txt")</code> (o la barra <code>/</code>). Además, antes de escribir en una subcarpeta que podría no existir conviene crearla con <code>Directory.CreateDirectory("resultados");</code> para evitar una <code>DirectoryNotFoundException</code>.
+    </div>
+    <div id="ej-8-7-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.7.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Crea un programa que pida al usuario pares de números enteros y escriba su suma (con el formato <code>"20 + 3 = 23"</code>) en pantalla y en un fichero llamado <code>"sumas.txt"</code>, que se encontrará en un subdirectorio llamado <code>"resultados"</code> (créalo con <code>Directory.CreateDirectory</code> si no existe). Cada vez que se ejecute el programa, deberá añadir los nuevos resultados a continuación de los resultados de las ejecuciones anteriores.</div>
+  </div>
+</div>
+  </section>
+
+  <section id="sec-8-8" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.8.</span> Saber si un fichero existe</h2>
+    <p>Hasta ahora, estamos intentando abrir ficheros para lectura, pero sin comprobar realmente si el fichero existe o no, lo que puede suponer que nuestro programa falle en caso de que el fichero no se encuentre donde nosotros esperamos o de que introduzcamos un nombre incorrecto.</p>
+    <p>Una primera solución es comprobar si está, antes de intentar abrirlo, usando <code>File.Exists(nombre)</code>, que devuelve un valor booleano:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_08a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_08a.cs</span>
+<span class="cm">// Saber si un fichero existe</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_08a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">string</span> nombre;
+
+        <span class="cf">do</span>
+        {
+            <span class="ty">Console</span>.Write(<span class="st">&quot;Nombre del fichero (\&quot;fin\&quot; para terminar)? &quot;</span>);
+            nombre = <span class="ty">Console</span>.ReadLine();
+            <span class="cf">if</span> (nombre != <span class="st">&quot;fin&quot;</span>)
+            {
+                <span class="cf">if</span> (<span class="ty">File</span>.Exists(nombre))
+                {
+                    <span class="kw">using</span> (<span class="ty">StreamReader</span> fichero = <span class="ty">File</span>.OpenText(nombre))
+                    {
+                        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Su primera línea es: {0}&quot;</span>,
+                            fichero.ReadLine());
+                    }
+                }
+                <span class="cf">else</span>
+                    <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡No existe!&quot;</span>);
+            }
+        }
+        <span class="cf">while</span> (nombre != <span class="st">&quot;fin&quot;</span>);
+    }
+}</code></pre>
+</div>
+    <div id="ej-8-8-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicio propuesto</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.8.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Mejora el ejercicio 8.5.1 (buscar texto en un fichero) para que compruebe antes si el fichero existe, y muestre un mensaje de aviso en caso de que no sea así.</div>
+  </div>
+</div>
+    <p>Otra forma de comprobar si un fichero existe o no, es usar <strong>excepciones</strong>, con las que ya nos habíamos encontrado en el tema 2 y que veremos con más detalle en el próximo apartado.</p>
+  </section>
+
+  <section id="sec-8-9" class="topic-section card shadow-sm border rounded-3 p-3 p-md-4 mb-4">
+    <h2 class="section-h2 h3 fw-bold"><span class="sec-num">8.9.</span> Más comprobaciones de errores: excepciones</h2>
+    <p><code>File.Exists</code> nos permite saber si un fichero existe, pero ese no es el único problema que podemos encontrar al acceder a un fichero. Puede ocurrir que exista pero no tengamos permiso para acceder a él, o que intentemos escribir en una carpeta del sistema sin permisos de escritura o en un archivo marcado como solo lectura.</p>
+    <p>Por ello, una forma más eficaz de comprobar si ha existido algún tipo de error es revisar las posibles «excepciones», con las que ya tuvimos un contacto en el tema de control de flujo.</p>
+    <p>Típicamente, los pasos que puedan ser problemáticos irán dentro del bloque <code>try</code> (combinado con <code>using</code> para asegurar que el fichero se cierre incluso si se produce un error) y las acciones correctoras y/o mensajes de error estarán en el bloque <code>catch</code>. Así, un primer ejemplo, que mostrara todo el contenido de un fichero de texto y que en caso de error se limitase a mostrar un mensaje y a abandonar el programa, podría ser:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_09a.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_09a.cs</span>
+<span class="cm">// Excepciones y ficheros (1)</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_09a
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">string</span> nombre;
+        <span class="kw">string</span> linea;
+
+        <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Introduzca el nombre del fichero&quot;</span>);
+        nombre = <span class="ty">Console</span>.ReadLine();
+
+        <span class="cf">try</span>
+        {
+            <span class="kw">using</span> (<span class="ty">StreamReader</span> fichero = <span class="ty">File</span>.OpenText(nombre))
+            {
+                <span class="cf">do</span>
+                {
+                    linea = fichero.ReadLine();
+                    <span class="cf">if</span> (linea != <span class="kw">null</span>)
+                        <span class="ty">Console</span>.WriteLine( linea );
+                }
+                <span class="cf">while</span> (linea != <span class="kw">null</span>);
+            }
+        }
+        <span class="cf">catch</span> (<span class="ty">Exception</span> exp)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;Ha habido un error: {0}&quot;</span>, exp.Message);
+            <span class="cf">return</span>;
+        }
+    }
+}</code></pre>
+</div>
+    <p>El resultado, si ese fichero no existe, sería algo como:</p>
+    <div class="sample-output rounded-3 p-3 my-3">Introduzca el nombre del fichero
+prueba
+Ha habido un error: No se pudo encontrar el archivo
+&#x27;C:\Fuentes\nacho\prueba&#x27;.</div>
+    <p>Pero, como ya vimos, generalmente lo razonable no es interceptar «todas las excepciones a la vez», sino crear un análisis para cada caso, que permita recuperarse del error y seguir adelante, para lo que se suelen crear varios bloques <code>catch</code>. Por ejemplo, al trabajar con ficheros podemos encontrarnos con excepciones habituales como éstas:</p>
+    <ul>
+      <li>El fichero es de solo lectura o no tenemos permisos de acceso (<code>UnauthorizedAccessException</code>, que no hereda de <code>IOException</code>).</li>
+      <li>El fichero o la carpeta no existen (<code>FileNotFoundException</code> o <code>DirectoryNotFoundException</code>, ambas derivadas de <code>IOException</code>).</li>
+      <li>La ruta del fichero es demasiado larga (<code>PathTooLongException</code>, derivada de <code>IOException</code>).</li>
+      <li>El disco está lleno, el archivo está bloqueado por otro programa u otro error de entrada/salida (<code>IOException</code>).</li>
+    </ul>
+    <p>Así, dentro de cada bloque <code>catch</code> podríamos indicar una excepción más concreta que una simple <code>Exception</code>, de forma que el mensaje de aviso sea más preciso o podamos dar pasos adecuados para solucionar el problema:</p>
+    <div class="code-block rounded-3 overflow-hidden border shadow-sm my-3">
+  <div class="code-header d-flex justify-content-between align-items-center px-3 py-2">
+    <span>Ejemplo_08_09b.cs</span>
+    <button class="copy-btn btn btn-sm btn-outline-light py-0 px-2" type="button" onclick="copyCode(this)">Copiar</button>
+  </div>
+<pre class="mb-0 p-3"><code><span class="cm">// Ejemplo_08_09b.cs</span>
+<span class="cm">// Excepciones y ficheros (2)</span>
+
+<span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">class</span> Ejemplo_08_09b
+{
+    <span class="kw">static</span> <span class="kw">void</span> Main()
+    {
+        <span class="kw">string</span> nombre;
+        <span class="kw">string</span> linea;
+
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduzca el nombre del fichero: &quot;</span>);
+        nombre = <span class="ty">Console</span>.ReadLine();
+        <span class="ty">Console</span>.Write(<span class="st">&quot;Introduzca la frase a guardar: &quot;</span>);
+        linea = <span class="ty">Console</span>.ReadLine();
+
+        <span class="cf">try</span>
+        {
+            <span class="kw">using</span> (<span class="ty">StreamWriter</span> fichero = <span class="ty">File</span>.CreateText(nombre))
+            {
+                fichero.WriteLine( linea );
+            }
+        }
+        <span class="cf">catch</span> (<span class="ty">PathTooLongException</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Nombre demasiado largo!&quot;</span>);
+        }
+        <span class="cf">catch</span> (<span class="ty">UnauthorizedAccessException</span>)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡Sin permisos o fichero de solo lectura!&quot;</span>);
+        }
+        <span class="cf">catch</span> (<span class="ty">IOException</span> e)
+        {
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;¡No se ha podido escribir!&quot;</span>);
+            <span class="ty">Console</span>.WriteLine(<span class="st">&quot;El error exacto es: {0}&quot;</span>, e.Message);
+        }
+    }
+}</code></pre>
+</div>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      Las excepciones <strong>más generales</strong> (<code>IOException</code> y, sobre todo, <code>Exception</code>) deberán ser las <strong>últimas</strong> que analicemos, y las más específicas deberán ser las primeras.
+    </div>
+    <p>Hay que recordar que, como ya vimos, se puede usar <code>try...catch</code> para comprobar también otros errores relacionados con la entrada de datos, como los problemas de conversión de datos (por ejemplo, si esperamos que el usuario introduzca un número, pero, en lugar de ello, ha tecleado un texto).</p>
+    <div id="ej-8-9-1" class="exercise-box card border-0 border-start border-4 border-warning bg-warning-subtle rounded-3 p-3 p-md-4 my-4 shadow-sm">
+  <div class="exercise-box-title h6 fw-bold text-warning-emphasis text-uppercase mb-3">Ejercicios propuestos</div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.9.1)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Un programa que pida al usuario el nombre de un fichero de origen y el de un fichero de destino, y que vuelque al segundo fichero el contenido del primero, convertido a mayúsculas. Se debe controlar los posibles errores, como que el fichero de origen no exista, o que el fichero de destino no se pueda crear.</div>
+  </div>
+  <div class="exercise-item d-flex gap-2 align-items-baseline py-2 border-top border-warning-subtle">
+    <span class="exercise-id">(8.9.2)</span>
+    <div class="exercise-body flex-grow-1 min-w-0">Un programa que pida al usuario repetidamente pares de números y la operación a realizar con ellos (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) y guarde en un fichero <code>"calculadora.txt"</code> el resultado de dichos cálculos (con la forma <code>"15 * 6 = 90"</code>). Debe controlar los posibles errores, como que los datos no sean numéricos, la división entre cero, o que el fichero no se haya podido crear.</div>
+  </div>
+</div>
+    <div class="callout-important border-start border-4 border-info bg-info-subtle rounded-3 p-3 my-3">
+      <strong>Siguiente paso — guardar objetos sin formatos manuales:</strong> en los ejercicios <code>8.1.2</code> y <code>8.1.3</code> habrás comprobado que diseñar y leer a mano ficheros de texto para guardar objetos (libros, fichas…) es laborioso y propenso a errores. En el <a href="../10_serializacion/tema10_serializacion.html">Tema 10: Serialización en C#</a> verás cómo guardar y recuperar listas completas de objetos en formato estándar <strong>JSON</strong> o <strong>XML</strong> con muy pocas líneas de código.
+    </div>
+  </section>
+
+
+  <footer class="text-center text-body-secondary small mt-5 pt-3 border-top">
+    Introducción a la programación con C#, por Nacho Cabanes &middot; Tema 8: Manejo de ficheros
+  </footer>
+</div>
+
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-block').querySelector('pre code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  }
+</script>
+
+<!-- site-nav-scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/nav.js"></script>
+<!-- /site-nav-scripts -->
+</body>
+</html>
