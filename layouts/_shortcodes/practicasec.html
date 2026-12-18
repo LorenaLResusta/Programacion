@@ -1,0 +1,7 @@
+{{- /* Fin de apartado de teoría. Uso: {{< practicasec "ud01" "p-1-1" >}} */ -}}
+{{- $p := site.GetPage (printf "/%s/practicas" (.Get 0)) -}}
+{{- if not $p }}{{ errorf "practicasec: no existe /%s/practicas" (.Get 0) }}{{ end -}}
+<aside class="ad-enlace ad-enlace--practica" aria-label="Ponlo en práctica">
+  <p class="ad-enlace-t"><span aria-hidden="true">🛠️</span> Ponlo en práctica</p>
+  <ul><li><a href="{{ $p.RelPermalink }}#{{ .Get 1 }}">Ejercicios de este apartado</a></li></ul>
+</aside>

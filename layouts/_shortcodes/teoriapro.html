@@ -1,0 +1,8 @@
+{{- /* Inicio de práctica. Uso: {{< teoriapro "/ud01/apuntes#sec-1-1" >}} */ -}}
+{{- $parts := split (.Get 0) "#" -}}
+{{- $p := site.GetPage (index $parts 0) -}}
+{{- if not $p }}{{ errorf "teoriapro: no existe %q" (.Get 0) }}{{ end -}}
+<aside class="ad-enlace" aria-label="Antes de empezar, repasa la teoría">
+  <p class="ad-enlace-t"><span aria-hidden="true">📖</span> Antes de empezar, repasa la teoría</p>
+  <ul><li><a href="{{ $p.RelPermalink }}{{ if gt (len $parts) 1 }}#{{ index $parts 1 }}{{ end }}">Apartado de la teoría donde se explica</a></li></ul>
+</aside>
