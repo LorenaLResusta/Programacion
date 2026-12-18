@@ -2,231 +2,231 @@
  "compilador": {
   "t": "Compilador e intérprete",
   "d": "Un compilador traduce todo el programa a código máquina antes de ejecutarlo; un intérprete lo traduce y ejecuta línea a línea.",
-  "s": "ud01/apuntes#sec-1-1-3"
+  "s": "ud01-toma-de-contacto/ud01-teoria#sec-1-1-3"
  },
  "algoritmo": {
   "t": "Algoritmo y pseudocódigo",
   "d": "Algoritmo: pasos ordenados para resolver un problema. Pseudocódigo: forma de escribirlos con palabras, sin la sintaxis de un lenguaje concreto.",
-  "s": "ud01/apuntes#sec-1-1-4"
+  "s": "ud01-toma-de-contacto/ud01-teoria#sec-1-1-4"
  },
  "variable": {
   "t": "Variable",
   "d": "Espacio con nombre en la memoria donde el programa guarda un dato que puede cambiar.",
-  "s": "ud01/apuntes#sec-1-7"
+  "s": "ud01-toma-de-contacto/ud01-teoria#sec-1-7"
  },
  "identificador": {
   "t": "Identificador",
   "d": "Nombre que el programador da a una variable, función o clase. En C# no puede empezar por número ni llevar espacios.",
-  "s": "ud01/apuntes#sec-1-8"
+  "s": "ud01-toma-de-contacto/ud01-teoria#sec-1-8"
  },
  "desbordamiento": {
   "t": "Desbordamiento",
   "d": "Ocurre cuando un cálculo da un número mayor del que cabe en el tipo de dato, y el resultado «da la vuelta» a un valor incorrecto.",
-  "s": "ud01/apuntes#sec-1-6-3"
+  "s": "ud01-toma-de-contacto/ud01-teoria#sec-1-6-3"
  },
  "readline": {
   "t": "ReadLine",
   "d": "Instrucción de C# que lee una línea de texto escrita por el usuario y la devuelve como cadena.",
-  "s": "ud01/apuntes#sec-1-10"
+  "s": "ud01-toma-de-contacto/ud01-teoria#sec-1-10"
  },
  "alternativa": {
   "t": "Estructura alternativa",
   "d": "Permite ejecutar un bloque u otro según se cumpla una condición: if, else y switch.",
-  "s": "ud02/apuntes#sec-2-1"
+  "s": "ud02-estructuras-de-control/ud02-teoria#sec-2-1"
  },
  "bucle": {
   "t": "Bucle (estructura repetitiva)",
   "d": "Repite un bloque de instrucciones mientras se cumpla una condición: while, do…while y for.",
-  "s": "ud02/apuntes#sec-2-2"
+  "s": "ud02-estructuras-de-control/ud02-teoria#sec-2-2"
  },
  "foreach": {
   "t": "foreach",
   "d": "Bucle que recorre uno a uno los elementos de un array o colección sin usar índices.",
-  "s": "ud02/apuntes#sec-2-3"
+  "s": "ud02-estructuras-de-control/ud02-teoria#sec-2-3"
  },
  "excepcion": {
   "t": "Excepción",
   "d": "Error que ocurre mientras el programa se ejecuta; con try…catch se puede capturar y tratar sin que el programa se detenga.",
-  "s": "ud02/apuntes#sec-2-5"
+  "s": "ud02-estructuras-de-control/ud02-teoria#sec-2-5"
  },
  "depuracion": {
   "t": "Depuración",
   "d": "Ejecutar el programa paso a paso, vigilando el valor de las variables, para encontrar un error.",
-  "s": "ud02/apuntes#sec-2-6"
+  "s": "ud02-estructuras-de-control/ud02-teoria#sec-2-6"
  },
  "real": {
   "t": "Número real (double, float)",
   "d": "Tipo de dato para números con decimales. Tiene precisión limitada, así que 0,1 + 0,2 puede no dar exactamente 0,3.",
-  "s": "ud03/apuntes#sec-3-2"
+  "s": "ud03-tipos-de-datos/ud03-teoria#sec-3-2"
  },
  "char": {
   "t": "Carácter (char)",
   "d": "Tipo de dato que guarda un único carácter, escrito entre comillas simples: 'a'.",
-  "s": "ud03/apuntes#sec-3-3"
+  "s": "ud03-tipos-de-datos/ud03-teoria#sec-3-3"
  },
  "string": {
   "t": "Cadena (string)",
   "d": "Tipo de dato para guardar texto: una secuencia de caracteres entre comillas dobles.",
-  "s": "ud03/apuntes#sec-3-4"
+  "s": "ud03-tipos-de-datos/ud03-teoria#sec-3-4"
  },
  "booleano": {
   "t": "Booleano (bool)",
   "d": "Tipo de dato que solo puede valer true (verdadero) o false (falso); resulta de las comparaciones.",
-  "s": "ud03/apuntes#sec-3-5"
+  "s": "ud03-tipos-de-datos/ud03-teoria#sec-3-5"
  },
  "constante": {
   "t": "Constante y enumeración",
   "d": "Una constante es un valor que no cambia durante el programa; una enumeración es un tipo con una lista fija de nombres (los días de la semana).",
-  "s": "ud03/apuntes#sec-3-6"
+  "s": "ud03-tipos-de-datos/ud03-teoria#sec-3-6"
  },
  "var": {
   "t": "Tipo implícito (var)",
   "d": "Con var, el compilador deduce el tipo de la variable a partir del valor con que se inicializa.",
-  "s": "ud03/apuntes#sec-3-7"
+  "s": "ud03-tipos-de-datos/ud03-teoria#sec-3-7"
  },
  "array": {
   "t": "Array (tabla)",
   "d": "Conjunto de datos del mismo tipo guardados juntos y accesibles por un índice que empieza en 0.",
-  "s": "ud04/apuntes#sec-4-1"
+  "s": "ud04-arrays-y-cadenas/ud04-teoria#sec-4-1"
  },
  "matriz": {
   "t": "Array bidimensional",
   "d": "Array de filas y columnas, accesible con dos índices: tabla[fila, columna].",
-  "s": "ud04/apuntes#sec-4-2"
+  "s": "ud04-arrays-y-cadenas/ud04-teoria#sec-4-2"
  },
  "struct": {
   "t": "Estructura (struct)",
   "d": "Tipo que agrupa varios datos relacionados (nombre, edad) bajo un solo nombre.",
-  "s": "ud04/apuntes#sec-4-3"
+  "s": "ud04-arrays-y-cadenas/ud04-teoria#sec-4-3"
  },
  "funcion": {
   "t": "Función (método)",
   "d": "Bloque de código con nombre que se escribe una vez y se puede llamar muchas veces.",
-  "s": "ud05/apuntes#sec-5-2"
+  "s": "ud05-funciones/ud05-teoria#sec-5-2"
  },
  "parametro": {
   "t": "Parámetro",
   "d": "Dato que una función recibe al llamarla para poder trabajar con él.",
-  "s": "ud05/apuntes#sec-5-3"
+  "s": "ud05-funciones/ud05-teoria#sec-5-3"
  },
  "void": {
   "t": "Valor devuelto y void",
   "d": "return devuelve un resultado a quien llamó a la función; void indica que no devuelve nada.",
-  "s": "ud05/apuntes#sec-5-4"
+  "s": "ud05-funciones/ud05-teoria#sec-5-4"
  },
  "local": {
   "t": "Variable local y global",
   "d": "La local solo existe dentro de su función o bloque; la global se ve desde todo el programa.",
-  "s": "ud05/apuntes#sec-5-5"
+  "s": "ud05-funciones/ud05-teoria#sec-5-5"
  },
  "referencia": {
   "t": "Paso por valor y por referencia",
   "d": "Por valor, la función recibe una copia del dato; por referencia (ref, out) recibe el dato original y puede modificarlo.",
-  "s": "ud05/apuntes#sec-5-7"
+  "s": "ud05-funciones/ud05-teoria#sec-5-7"
  },
  "recursividad": {
   "t": "Recursividad",
   "d": "Una función que se llama a sí misma para resolver un problema dividiéndolo en otro más pequeño, hasta llegar a un caso base.",
-  "s": "ud05/apuntes#sec-5-9"
+  "s": "ud05-funciones/ud05-teoria#sec-5-9"
  },
  "lambda": {
   "t": "Expresión lambda",
   "d": "Función corta sin nombre, escrita con la flecha =>: x => x * 2.",
-  "s": "ud05/apuntes#sec-5-12"
+  "s": "ud05-funciones/ud05-teoria#sec-5-12"
  },
  "poo": {
   "t": "Programación orientada a objetos",
   "d": "Forma de programar en la que el programa se organiza en objetos que unen datos y operaciones.",
-  "s": "ud06/apuntes#sec-6-1"
+  "s": "ud06-poo/ud06-teoria#sec-6-1"
  },
  "clase": {
   "t": "Clase y objeto",
   "d": "La clase es el molde con los atributos y métodos; el objeto es cada ejemplar creado a partir de ese molde.",
-  "s": "ud06/apuntes#sec-6-2"
+  "s": "ud06-poo/ud06-teoria#sec-6-2"
  },
  "herencia": {
   "t": "Herencia",
   "d": "Una clase hija aprovecha los atributos y métodos de una clase padre y puede añadir o cambiar los suyos.",
-  "s": "ud06/apuntes#sec-6-4"
+  "s": "ud06-poo/ud06-teoria#sec-6-4"
  },
  "visibilidad": {
   "t": "Visibilidad (public, private)",
   "d": "Controla desde dónde se puede usar un atributo o método: public, desde cualquier sitio; private, solo desde su propia clase.",
-  "s": "ud06/apuntes#sec-6-5"
+  "s": "ud06-poo/ud06-teoria#sec-6-5"
  },
  "constructor": {
   "t": "Constructor",
   "d": "Método especial que se ejecuta al crear un objeto y deja sus atributos con valores iniciales.",
-  "s": "ud06/apuntes#sec-6-6"
+  "s": "ud06-poo/ud06-teoria#sec-6-6"
  },
  "polimorfismo": {
   "t": "Polimorfismo y sobrecarga",
   "d": "Polimorfismo: el mismo nombre de método se comporta distinto según el objeto. Sobrecarga: varios métodos con igual nombre y distintos parámetros.",
-  "s": "ud06/apuntes#sec-6-7"
+  "s": "ud06-poo/ud06-teoria#sec-6-7"
  },
  "propiedad": {
   "t": "Propiedad",
   "d": "Miembro de una clase que se usa como un atributo pero ejecuta código al leerlo (get) o escribirlo (set).",
-  "s": "ud06/apuntes#sec-6-9"
+  "s": "ud06-poo/ud06-teoria#sec-6-9"
  },
  "static": {
   "t": "static",
   "d": "Miembro que pertenece a la clase y no a cada objeto; se usa sin crear ningún objeto.",
-  "s": "ud06/apuntes#sec-6-10"
+  "s": "ud06-poo/ud06-teoria#sec-6-10"
  },
  "virtual": {
   "t": "virtual y override",
   "d": "Un método virtual puede ser redefinido en las clases hijas con override; así cada objeto ejecuta su versión.",
-  "s": "ud06/apuntes#sec-6-12"
+  "s": "ud06-poo/ud06-teoria#sec-6-12"
  },
  "abstracta": {
   "t": "Clase abstracta e interfaz",
   "d": "Una clase abstracta no se puede instanciar y obliga a las hijas a completar métodos; una interfaz es una lista de métodos que una clase se compromete a implementar.",
-  "s": "ud06/apuntes#sec-6-18"
+  "s": "ud06-poo/ud06-teoria#sec-6-18"
  },
  "pila": {
   "t": "Pila (Stack)",
   "d": "Colección en la que el último que entra es el primero que sale (LIFO), como una pila de platos.",
-  "s": "ud07/apuntes#sec-7-2"
+  "s": "ud07-memoria-y-funcional/ud07-teoria#sec-7-2"
  },
  "cola": {
   "t": "Cola (Queue)",
   "d": "Colección en la que el primero que entra es el primero que sale (FIFO), como la cola de una tienda.",
-  "s": "ud07/apuntes#sec-7-3"
+  "s": "ud07-memoria-y-funcional/ud07-teoria#sec-7-3"
  },
  "lista": {
   "t": "Lista (List<T>)",
   "d": "Colección que crece y decrece sola, a diferencia del array, que tiene tamaño fijo.",
-  "s": "ud07/apuntes#sec-7-4"
+  "s": "ud07-memoria-y-funcional/ud07-teoria#sec-7-4"
  },
  "diccionario": {
   "t": "Diccionario",
   "d": "Colección de pares clave–valor: se busca un valor por su clave, no por su posición.",
-  "s": "ud07/apuntes#sec-7-6"
+  "s": "ud07-memoria-y-funcional/ud07-teoria#sec-7-6"
  },
  "conjunto": {
   "t": "Conjunto (HashSet)",
   "d": "Colección sin elementos repetidos.",
-  "s": "ud07/apuntes#sec-7-8"
+  "s": "ud07-memoria-y-funcional/ud07-teoria#sec-7-8"
  },
  "linq": {
   "t": "LINQ",
   "d": "Sintaxis de C# para consultar colecciones de datos (filtrar, ordenar, agrupar) de forma parecida a SQL.",
-  "s": "ud07/programacion-funcional#sec-2"
+  "s": "ud07-memoria-y-funcional/ud07-complemento#sec-2"
  },
  "fichero": {
   "t": "Fichero de texto",
   "d": "Archivo guardado en disco con texto que un programa puede escribir y leer con StreamWriter y StreamReader.",
-  "s": "ud08/apuntes#sec-8-1"
+  "s": "ud08-ficheros/ud08-teoria#sec-8-1"
  },
  "serializacion": {
   "t": "Serialización",
   "d": "Convertir un objeto en bytes o texto (por ejemplo JSON) para guardarlo o enviarlo, y poder reconstruirlo después.",
-  "s": "ud10/apuntes#sec-10"
+  "s": "ud10-serializacion/ud10-teoria#sec-10"
  },
  "windowsforms": {
   "t": "Windows Forms",
   "d": "Biblioteca de .NET para crear programas con ventanas, botones y cuadros de texto.",
-  "s": "ud09/windows-forms#sec-1"
+  "s": "ud09-bibliotecas-y-winforms/ud09-complemento#sec-1"
  }
 }

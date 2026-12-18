@@ -1,10 +1,16 @@
-{{- /* Lista del glosario completo. Uso: {{< glosario >}} */ -}}
-{{- $l := slice -}}
-{{- range $k, $d := hugo.Data.glosario -}}{{ $l = $l | append (dict "t" $d.t "d" $d.d "s" $d.s) }}{{ end -}}
+{{- /* Glosario completo agrupado por unidad. Uso: {{< glosario >}} */ -}}
+{{- range $u := seq 1 13 -}}
+{{- $pre := printf "ud%02d-" $u -}}
+{{- $has := false -}}
+{{- range $k, $d := hugo.Data.glosario }}{{ if hasPrefix $d.s $pre }}{{ $has = true }}{{ end }}{{ end -}}
+{{- if $has -}}
+<h2>Unidad {{ $u }}</h2>
 <dl class="ad-glosario">
-{{- range sort $l "t" -}}
-{{- $parts := split .s "#" -}}
+{{- range $k, $d := hugo.Data.glosario -}}{{ if hasPrefix $d.s $pre -}}
+{{- $parts := split $d.s "#" -}}
 {{- $p := site.GetPage (printf "/%s" (index $parts 0)) -}}
-<dt>{{ .t }}</dt><dd>{{ .d }}{{ with $p }} <a href="{{ .RelPermalink }}{{ if gt (len $parts) 1 }}#{{ index $parts 1 }}{{ end }}">Ver en la teoría · {{ with .Parent }}{{ if .Title }}{{ .Title }} · {{ end }}{{ end }}{{ .Title }} →</a>{{ end }}</dd>
-{{- end }}
+<dt id="g-{{ $k }}">{{ $d.t }}</dt><dd>{{ $d.d }}{{ with $p }} <a href="{{ .RelPermalink }}{{ if gt (len $parts) 1 }}#{{ index $parts 1 }}{{ end }}">Ver en la teoría →</a>{{ end }}</dd>
+{{- end }}{{ end -}}
 </dl>
+{{- end -}}
+{{- end -}}
