@@ -3,7 +3,7 @@ title = "Tema 3. Tipos de datos básicos"
 weight = 3
 +++
 
-Enteros, reales, formato, cambios de base, Math, caracteres, secuencias de escape, cadenas, booleanos, constantes, enumeraciones y tipo implícito (var).
+Enteros, reales, formato, cambios de base, Math, caracteres, secuencias de escape, cadenas, {{< g "booleano" "booleanos" >}}, {{< g "constante" "constantes" >}}, enumeraciones y {{< g "var" "tipo implícito" >}} (var).
 
 ### Material del tema
 

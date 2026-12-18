@@ -51,7 +51,7 @@ class Ejemplo_03_01_01a
 
 > **Ejercicio propuesto:**
 >
-> - (3.1.1.1) Calcula el producto de 1.000.000 por 1.000.000 usando una variable llamada `producto` de tipo `long`. Prueba también a calcularlo usando una variable de tipo `int`.
+> - (3.1.1.1) Calcula el producto de 1.000.000 por 1.000.000 usando una {{< g "variable" "variable" >}} llamada `producto` de tipo `long`. Prueba también a calcularlo usando una variable de tipo `int`.
 
 ### 3.1.2. Conversiones de cadena a entero {#sec-3-1-2}
 
@@ -97,7 +97,7 @@ class Ejemplo_03_01_02a
 
 ### 3.1.3. Incremento y decremento {#sec-3-1-3}
 
-Una operación muy frecuente (especialmente en bucles) es incrementar o decrementar una variable en una unidad (`a = a + 1;`). En C# y demás lenguajes derivados de C existe una notación más compacta:
+Una operación muy frecuente (especialmente en {{< g "bucle" "bucles" >}}) es incrementar o decrementar una variable en una unidad (`a = a + 1;`). En C# y demás lenguajes derivados de C existe una notación más compacta:
 
 a++; es lo mismo que a = a + 1; a--; es lo mismo que a = a - 1;
 
@@ -231,7 +231,7 @@ Cuando necesitamos almacenar números con cifras decimales no nos sirve `int`; d
 
 ### 3.2.1. Coma fija y coma flotante {#sec-3-2-1}
 
-Existen dos formas habituales de representar números reales en un sistema informático:
+Existen dos formas habituales de representar {{< g "real" "números reales" >}} en un sistema informático:
 
 - **Coma fija:** tanto el número máximo de cifras enteras como el de cifras decimales están fijados de antemano. Por ejemplo, con 3 cifras enteras y 4 decimales, `3,75` se guardaría como `003,7500` y `970,4361` cabría sin problemas, pero `5,678642` se truncaría a `5,6786` y `1020` no podría representarse. Apenas se emplea en sistemas modernos.
 - **Coma flotante:** el número de cifras enteras y decimales es variable; lo que está acotado es la cantidad de **cifras significativas**. Por ejemplo, con 5 cifras significativas se pueden almacenar `13405000000` o `0,0000007349`, pero `12,0000034` se redondearía a un valor cercano.
@@ -405,7 +405,7 @@ Introduce el primer número 23,6 Introduce el segundo número 34.2 La suma de 23
 >
 > - (3.2.3.4) Si se ingresan `E` euros en el banco a un cierto interés `I` durante `N` años, el dinero obtenido viene dado por la fórmula del interés compuesto: `Resultado = e · (1 + i)`^(`n`). Aplícalo para calcular en cuánto se convierten 1.000 euros al cabo de 10 años al 3% de interés anual.
 >
-> - (3.2.3.5) Crea un programa que muestre los primeros 20 valores de la función `y = x² − 1`.
+> - (3.2.3.5) Crea un programa que muestre los primeros 20 valores de la {{< g "funcion" "función" >}} `y = x² − 1`.
 >
 > - (3.2.3.6) Crea un programa que «dibuje» la gráfica de `y = (x − 5)²` para valores de `x` entre 1 y 10. Deberá hacerlo dibujando varios espacios en pantalla y luego un asterisco, dependiendo la cantidad de espacios del valor obtenido para `y` (gráfica «girada» con `y` creciendo hacia la derecha):
 >
@@ -748,7 +748,7 @@ orden = @"copy ""documento de ejemplo"" f:";
 
 ## 3.4. Toma de contacto con las cadenas de texto {#sec-3-4}
 
-Al contrario que en lenguajes más antiguos como C, las cadenas de texto en C# son muy sencillas de manejar. En un primer acercamiento conviene recordar cuatro reglas:
+Al contrario que en lenguajes más antiguos como C, las {{< g "string" "cadenas de texto" >}} en C# son muy sencillas de manejar. En un primer acercamiento conviene recordar cuatro reglas:
 
 - Se declaran con `string`.
 - Su valor literal se indica entre **comillas dobles**.
@@ -791,9 +791,9 @@ Sobre las cadenas se pueden realizar muchas más operaciones (cambiar a mayúscu
 
 ## 3.5. Los valores «booleanos» {#sec-3-5}
 
-En C# disponemos del tipo de datos **booleano** (`bool`), que solo puede tomar dos valores: verdadero (`true`) o falso (`false`). Permite expresar de forma clara y legible condiciones complejas: en lugar de repetir `if ((vidas == 0) || (tiempo == 0) || ((enemigos == 0) && (nivel == ultimoNivel)))` podemos escribir simplemente `if (partidaTerminada)`.
+En C# disponemos del tipo de datos **{{< g "booleano" "booleano" >}}** (`bool`), que solo puede tomar dos valores: verdadero (`true`) o falso (`false`). Permite expresar de forma clara y legible condiciones complejas: en lugar de repetir `if ((vidas == 0) || (tiempo == 0) || ((enemigos == 0) && (nivel == ultimoNivel)))` podemos escribir simplemente `if (partidaTerminada)`.
 
-Además, a una variable `bool` se le puede asignar directamente el resultado de una comparación, sin necesidad de un `if`:
+Además, a una {{< g "variable" "variable" >}} `bool` se le puede asignar directamente el resultado de una comparación, sin necesidad de un `if`:
 
 **Asignación directa de comparaciones a variables bool**
 
@@ -815,7 +815,7 @@ else
 partidaTerminada = (enemigos == 0) && (nivel == ultimoNivel);
 ```
 
-Las variables booleanas son también la alternativa más limpia y natural al uso de `break` para controlar la salida de bucles. Veamos un ejemplo completo:
+Las variables booleanas son también la alternativa más limpia y natural al uso de `break` para controlar la salida de {{< g "bucle" "bucles" >}}. Veamos un ejemplo completo:
 
 **Ejemplo_03_05a.cs**
 
@@ -888,7 +888,7 @@ class Ejemplo_03_06a
 
 > **Ejercicio propuesto:**
 >
-> - (3.6.1) Crea un programa que permita convertir de millas a metros. El valor necesario para la conversión debe estar almacenado en una constante.
+> - (3.6.1) Crea un programa que permita convertir de millas a metros. El valor necesario para la conversión debe estar almacenado en una {{< g "constante" "constante" >}}.
 
 Cuando necesitamos agrupar varias constantes enteras (especialmente consecutivas), en lugar de declararlas una a una con `const int` podemos usar una **enumeración** (`enum`). Por defecto la primera constante vale `0` y las siguientes se incrementan de uno en uno, aunque podemos asignar manualmente el valor a cualquiera de ellas:
 

@@ -14,7 +14,7 @@ A partir de ahora descompondremos cada problema en **subproblemas más pequeños
 - Evitamos repetir código duplicado.
 - Facilita el trabajo en equipo (y en el siguiente tema veremos cómo llevar esta modularidad aún más lejos organizando el código en *clases*).
 
-Estos bloques de programa se denominan *funciones*, *procedimientos*, *subrutinas* o *métodos* según el lenguaje; en C y sus derivados (incluido C#), los términos más habituales son **funciones** y **métodos**.
+Estos bloques de programa se denominan *{{< g "funcion" "funciones" >}}*, *procedimientos*, *subrutinas* o *métodos* según el lenguaje; en C y sus derivados (incluido C#), los términos más habituales son **funciones** y **métodos**.
 
 ## 5.2. Conceptos básicos sobre funciones {#sec-5-2}
 
@@ -118,11 +118,11 @@ do
 >
 > - (5.2.1) Crea una función llamada `BorrarPantalla` que borre la pantalla dibujando 25 líneas en blanco. Crea también un `Main` que permita probarla.
 > - (5.2.2) Crea una función llamada `DibujarCuadrado3x3` que dibuje un cuadrado formado por 3 filas con 3 asteriscos cada una. Incluye un `Main` para probarla.
-> - (5.2.3) Descompón en funciones la base de datos de ficheros (ejemplo 04_06a) de modo que `Main` sea breve y legible. *(Pista: las variables compartidas entre varias funciones deben declararse fuera de todas ellas precedidas por `static`.)*
+> - (5.2.3) Descompón en funciones la base de datos de ficheros (ejemplo 04_06a) de modo que `Main` sea breve y legible. *(Pista: las {{< g "variable" "variables" >}} compartidas entre varias funciones deben declararse fuera de todas ellas precedidas por `static`.)*
 
 ## 5.3. Parámetros de una función {#sec-5-3}
 
-Con frecuencia necesitamos pasar datos de entrada a una función para que trabaje con ellos. Esos datos son los **parámetros** y se declaran entre paréntesis indicando su tipo y su nombre, separados por comas:
+Con frecuencia necesitamos pasar datos de entrada a una función para que trabaje con ellos. Esos datos son los **{{< g "parametro" "parámetros" >}}** y se declaran entre paréntesis indicando su tipo y su nombre, separados por comas:
 
 **Función con un parámetro**
 
@@ -240,7 +240,7 @@ class Ejemplo_05_04a
 }
 ```
 
-Una función puede devolver cualquier tipo de datos (`float`, `double`, `bool`, `string`, arrays, objetos...). Por ejemplo, para obtener el mayor de dos reales:
+Una función puede devolver cualquier tipo de datos (`float`, `double`, `bool`, `string`, {{< g "array" "arrays" >}}, objetos...). Por ejemplo, para obtener el mayor de dos reales:
 
 **Función con varios return**
 
@@ -287,7 +287,7 @@ static string Inalcanzable()
 > - (5.4.1) Crea una función `Cubo` que calcule el cubo de un número real (`float`) indicado como parámetro y devuelva otro `float`. Pruébala con `3.2f` y `5`.
 > - (5.4.2) Crea una función `Menor` que calcule y devuelva el menor de dos números enteros recibidos como parámetros.
 > - (5.4.3) Crea una función llamada `Signo` que reciba un número real y devuelva un entero: `-1` si es negativo, `1` si es positivo o `0` si es cero.
-> - (5.4.4) Crea una función `Inicial` que devuelva la primera letra de una cadena de texto. Pruébala con `"Hola"`.
+> - (5.4.4) Crea una función `Inicial` que devuelva la primera letra de una {{< g "string" "cadena de texto" >}}. Pruébala con `"Hola"`.
 > - (5.4.5) Crea una función `UltimaLetra` que devuelva la última letra de una cadena de texto. Pruébala con `"Hola"`.
 > - (5.4.6) Crea una función `MostrarPerimSuperfCuadrado` que reciba un número entero y calcule y muestre en pantalla el perímetro y la superficie de un cuadrado con ese lado, sin devolver ningún valor (`void`).
 
@@ -474,7 +474,7 @@ class Ejemplo_05_05b
 
 *Nota sobre visibilidad:* si declaramos nuestras funciones como `public` y reciben o devuelven un tipo propio (como `struct tipoFicha`), deberemos marcar también el `struct` como `public` para evitar un error de compilación por incoherencia de accesibilidad.
 
-Aun así, es mejor práctica evitar las variables globales y pasar los datos como parámetros, devolviendo los valores actualizados cuando sea necesario:
+Aun así, es mejor práctica evitar las {{< g "local" "variables globales" >}} y pasar los datos como parámetros, devolviendo los valores actualizados cuando sea necesario:
 
 **Ejemplo_05_05c.cs**
 
@@ -587,7 +587,7 @@ class Ejemplo_05_05c
 }
 ```
 
-> **¿Por qué los cambios en `fichas` se mantienen sin usar `ref`?** En C#, un `int` (como `numeroFichas`) es un *tipo por valor*: si lo modificamos dentro de `Anyadir`, el cambio no afecta al de `Main` (por eso debemos devolverlo con `return`). Un **array** (`tipoFicha[]`), en cambio, es un *tipo por referencia*: al pasarlo como parámetro, ambos apuntan al mismo array en memoria, así que modificar `fichas[i]` dentro de `Anyadir` sí modifica el array de `Main`.
+> **¿Por qué los cambios en `fichas` se mantienen sin usar `ref`?** En C#, un `int` (como `numeroFichas`) es un *tipo por valor*: si lo modificamos dentro de `Anyadir`, el cambio no afecta al de `Main` (por eso debemos devolverlo con `return`). Un **array** (`tipoFicha[]`), en cambio, es un *tipo {{< g "referencia" "por referencia" >}}*: al pasarlo como parámetro, ambos apuntan al mismo array en memoria, así que modificar `fichas[i]` dentro de `Anyadir` sí modifica el array de `Main`.
 
 > **Ejercicio propuesto:**
 >
@@ -597,7 +597,7 @@ Un concepto muy relacionado es la **transparencia referencial**: es deseable que
 
 ## 5.6. Los conflictos de nombres en las variables {#sec-5-6}
 
-¿Qué sucede si dos variables locales en funciones distintas tienen el mismo nombre? Veámoslo con un ejemplo:
+¿Qué sucede si dos {{< g "variable" "variables" >}} locales en {{< g "funcion" "funciones" >}} distintas tienen el mismo nombre? Veámoslo con un ejemplo:
 
 **Ejemplo_05_06a.cs**
 
@@ -661,7 +661,7 @@ class Ejemplo_05_06b
 
 ### 5.7.1. Paso de parámetros por valor {#sec-5-7-1}
 
-Por defecto, los parámetros en C# se pasan **por valor**: la función recibe una copia del dato original. Si modificamos el parámetro dentro de la función, el cambio se pierde al regresar a `Main`:
+Por defecto, los {{< g "parametro" "parámetros" >}} en C# se pasan **por valor**: la función recibe una copia del dato original. Si modificamos el parámetro dentro de la función, el cambio se pierde al regresar a `Main`:
 
 **Ejemplo_05_07_01a.cs**
 
@@ -692,11 +692,11 @@ class Ejemplo_05_07_01a
 
 n vale 5 El valor recibido vale 5 y ahora vale 10 Ahora n vale 5
 
-> **Recuerda el caso de los arrays (apartado 5.5):** al pasar un array por valor se copia su *referencia*, por lo que modificar sus elementos internos (`datos[i] = ...`) sí persiste fuera de la función. Sin embargo, reasignar el parámetro a un array nuevo (`datos = new int[...]`) **no** afecta al original salvo que se pase con `ref`.
+> **Recuerda el caso de los {{< g "array" "arrays" >}} (apartado 5.5):** al pasar un array por valor se copia su *referencia*, por lo que modificar sus elementos internos (`datos[i] = ...`) sí persiste fuera de la función. Sin embargo, reasignar el parámetro a un array nuevo (`datos = new int[...]`) **no** afecta al original salvo que se pase con `ref`.
 
 ### 5.7.2. Paso de parámetros por referencia ( ref ) {#sec-5-7-2}
 
-Si deseamos que los cambios sobre el parámetro persistan fuera de la función, lo pasamos **por referencia** añadiendo la palabra clave `ref` tanto en la declaración de la función como en la llamada:
+Si deseamos que los cambios sobre el parámetro persistan fuera de la función, lo pasamos **{{< g "referencia" "por referencia" >}}** añadiendo la palabra clave `ref` tanto en la declaración de la función como en la llamada:
 
 **Ejemplo_05_07_02a.cs**
 
@@ -851,7 +851,7 @@ class ParseNums
 }
 ```
 
-El formato con `TryParse` es más compacto, más rápido y encaja de forma muy natural dentro de bucles `while` o `do-while` para validar entradas de usuario.
+El formato con `TryParse` es más compacto, más rápido y encaja de forma muy natural dentro de {{< g "bucle" "bucles" >}} `while` o `do-while` para validar entradas de usuario.
 
 > **Compatibilidad con Geany (1ª Evaluación):** declarar `out int b` dentro de la llamada requiere **C# 7+**. Si compilas con `csc.exe` clásico (C# 5), declara la variable en la línea anterior (`int b;`) y llama con `if (int.TryParse(Console.ReadLine(), out b))`.
 
@@ -896,7 +896,7 @@ class Ejemplo_05_08a
 
 ## 5.9. Recursividad {#sec-5-9}
 
-La **recursividad** consiste en resolver un problema reduciéndolo a casos más simples del mismo problema. Una función recursiva se llama a sí misma acercándose paso a paso a un **caso base** trivial que detiene las llamadas.
+La **{{< g "recursividad" "recursividad" >}}** consiste en resolver un problema reduciéndolo a casos más simples del mismo problema. Una función recursiva se llama a sí misma acercándose paso a paso a un **caso base** trivial que detiene las llamadas.
 
 El ejemplo clásico en matemáticas es el **factorial** de un número natural:
 
@@ -933,9 +933,9 @@ class Ejemplo_05_09a
 > **Dos precauciones clave con la recursividad:**
 >
 > - **Caso base obligatorio:** toda función recursiva debe tener una condición de salida alcanzable (`if (n <= 1) return 1;`) y avanzar hacia ella en cada llamada. Si nunca se alcanza el caso base, la pila de llamadas se agota y el programa aborta con una `StackOverflowException`.
-> - **Crecimiento rápido / desbordamiento:** el factorial crece muy deprisa. Con `int` (32 bits) desborda a partir de **13!** (`12! = 479.001.600`); con `long` (64 bits, como en el ejemplo) funciona correctamente hasta **20!** (`2.432.902.008.176.640.000`) y desborda a partir de **21!**.
+> - **Crecimiento rápido / {{< g "desbordamiento" "desbordamiento" >}}:** el factorial crece muy deprisa. Con `int` (32 bits) desborda a partir de **13!** (`12! = 479.001.600`); con `long` (64 bits, como en el ejemplo) funciona correctamente hasta **20!** (`2.432.902.008.176.640.000`) y desborda a partir de **21!**.
 
-La recursividad resulta muy natural para recorrer estructuras jerárquicas (árboles, carpetas y subcarpetas), algoritmos de «divide y vencerás» (como Quicksort) o búsqueda de jugadas en juegos por turnos.
+La recursividad resulta muy natural para recorrer estructuras jerárquicas (árboles, carpetas y subcarpetas), {{< g "algoritmo" "algoritmos" >}} de «divide y vencerás» (como Quicksort) o búsqueda de jugadas en juegos por turnos.
 
 > **Ejercicios propuestos:**
 >
@@ -1049,7 +1049,7 @@ class Ejemplo_05_10b
 
 ## 5.11. Parámetros con valores por defecto y con nombre {#sec-5-11}
 
-En C# podemos asignar un **valor por defecto** a uno o varios parámetros de una función, haciéndolos opcionales en la llamada. Los parámetros opcionales deben situarse siempre al final de la lista de parámetros:
+En C# podemos asignar un **valor por defecto** a uno o varios {{< g "parametro" "parámetros" >}} de una {{< g "funcion" "función" >}}, haciéndolos opcionales en la llamada. Los parámetros opcionales deben situarse siempre al final de la lista de parámetros:
 
 **Ejemplo_05_11a.cs**
 
@@ -1105,9 +1105,9 @@ class Ejemplo_05_11b
 
 ## 5.12. Contacto con las expresiones lambda (ampliación) {#sec-5-12}
 
-En C# también existe una sintaxis abreviada para definir funciones breves sin nombre: las **expresiones lambda** (`parámetros => expresión`). Resultan especialmente útiles cuando necesitamos pasar una pequeña operación como argumento a otro método.
+En C# también existe una sintaxis abreviada para definir funciones breves sin nombre: las **{{< g "lambda" "expresiones lambda" >}}** (`parámetros => expresión`). Resultan especialmente útiles cuando necesitamos pasar una pequeña operación como argumento a otro método.
 
-Por ejemplo, una función sencilla como `Doble(int n)` puede expresarse también mediante una variable de tipo `Func<int, int>` y una expresión lambda:
+Por ejemplo, una función sencilla como `Doble(int n)` puede expresarse también mediante una {{< g "variable" "variable" >}} de tipo `Func<int, int>` y una expresión lambda:
 
 **Ejemplo_05_12a.cs**
 
@@ -1134,7 +1134,7 @@ class Ejemplo_05_12a
 }
 ```
 
-Un caso más práctico consiste en transformar todos los elementos de un array con `Array.ConvertAll`:
+Un caso más práctico consiste en transformar todos los elementos de un {{< g "array" "array" >}} con `Array.ConvertAll`:
 
 **Ejemplo_05_12b.cs**
 
@@ -1206,9 +1206,9 @@ class Ejemplo_05_12d
 }
 ```
 
-> **Para profundizar:** las expresiones lambda, los tipos `Action` / `Func` / `Predicate` y las consultas LINQ se estudian en detalle en el complemento del Tema 7: [Programación funcional en C# (Expresiones Lambda y LINQ)](https://lorenalresusta.github.io/Programacion/ud07/programacion-funcional/).
+> **Para profundizar:** las expresiones lambda, los tipos `Action` / `Func` / `Predicate` y las consultas {{< g "linq" "LINQ" >}} se estudian en detalle en el complemento del Tema 7: [Programación funcional en C# (Expresiones Lambda y LINQ)](https://lorenalresusta.github.io/Programacion/ud07/programacion-funcional/).
 
 > **Ejercicios propuestos:**
 >
 > - (5.12.1) Calcula la suma de los elementos positivos de un array de enteros (ignorando los negativos) usando una expresión lambda y `Array.ForEach`.
-> - (5.12.2) Crea un array con las raíces cuadradas de los números contenidos en otro array de números reales, empleando `Array.ConvertAll` y una expresión lambda.
+> - (5.12.2) Crea un array con las raíces cuadradas de los números contenidos en otro array de {{< g "real" "números reales" >}}, empleando `Array.ConvertAll` y una expresión lambda.

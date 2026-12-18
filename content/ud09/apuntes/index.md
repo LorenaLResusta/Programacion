@@ -58,7 +58,7 @@ Algunas de las propiedades más útiles de `DateTime` son:
 - `Day`, `Month`, `Year`: día del mes, número de mes y año.
 - `Hour`, `Minute`, `Second`, `Millisecond`: componentes de la hora.
 - `DayOfYear`: número de día dentro del año (1 a 366).
-- `DayOfWeek`: día de la semana (enumeración en inglés: `Sunday` = 0 hasta `Saturday` = 6 si se convierte a `int`).
+- `DayOfWeek`: día de la semana ({{< g "constante" "enumeración" >}} en inglés: `Sunday` = 0 hasta `Saturday` = 6 si se convierte a `int`).
 
 Si solo deseamos mostrar fechas con formatos concretos, podemos emplear `ToString` con especificadores estándar o personalizados:
 
@@ -87,7 +87,7 @@ class FormatosDeFecha
 
 Puedes consultar todos los especificadores de formato en la [documentación oficial de Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/standard/base-types/standard-date-and-time-format-strings).
 
-Cuando pedimos una fecha al usuario por consola, lo más seguro es convertir la cadena usando `DateTime.TryParse` (o `DateTime.TryParseExact`) para evitar excepciones si el texto no tiene un formato válido:
+Cuando pedimos una fecha al usuario por consola, lo más seguro es convertir la cadena usando `DateTime.TryParse` (o `DateTime.TryParseExact`) para evitar {{< g "excepcion" "excepciones" >}} si el texto no tiene un formato válido:
 
 **Lectura segura de fechas con DateTime.TryParse**
 
@@ -144,7 +144,7 @@ Han pasado 8886 días Si lo quieres con decimales: 8886,41919806277 días Y si q
 
 ### Pausas y medición de tiempos
 
-Si necesitamos pausar la ejecución durante un tiempo determinado, no debemos usar un bucle `while` comprobando la hora (consumiría el 100 % de la CPU), sino suspender el hilo actual con `Thread.Sleep(milisegundos)`, perteneciente al espacio de nombres `System.Threading`:
+Si necesitamos pausar la ejecución durante un tiempo determinado, no debemos usar un {{< g "bucle" "bucle" >}} `while` comprobando la hora (consumiría el 100 % de la CPU), sino suspender el hilo actual con `Thread.Sleep(milisegundos)`, perteneciente al espacio de nombres `System.Threading`:
 
 **Ejemplo_09_01c.cs**
 
@@ -171,11 +171,11 @@ class Ejemplo_09_01c
 }
 ```
 
-> **Medir tiempos con precisión:** si quieres cronometrar cuánto tarda un proceso o algoritmo (como en el ejercicio 9.5.2), la herramienta más precisa en .NET es `Stopwatch` (en `System.Diagnostics`): `Stopwatch sw = Stopwatch.StartNew(); ... sw.Stop();` y leer `sw.ElapsedMilliseconds` o `sw.Elapsed`.
+> **Medir tiempos con precisión:** si quieres cronometrar cuánto tarda un proceso o {{< g "algoritmo" "algoritmo" >}} (como en el ejercicio 9.5.2), la herramienta más precisa en .NET es `Stopwatch` (en `System.Diagnostics`): `Stopwatch sw = Stopwatch.StartNew(); ... sw.Stop();` y leer `sw.ElapsedMilliseconds` o `sw.Elapsed`.
 
 > **Ejercicios propuestos:**
 >
-> - (9.1.1) Crea una versión mejorada del ejemplo 09_01a que muestre el nombre del mes (usa un array para almacenar los nombres y accede a la posición correspondiente), la hora, los minutos, los segundos y las décimas de segundo (no las milésimas). Si los minutos o los segundos son inferiores a 10, deberán mostrarse con un cero inicial, de modo que siempre aparezcan con dos cifras.
+> - (9.1.1) Crea una versión mejorada del ejemplo 09_01a que muestre el nombre del mes (usa un {{< g "array" "array" >}} para almacenar los nombres y accede a la posición correspondiente), la hora, los minutos, los segundos y las décimas de segundo (no las milésimas). Si los minutos o los segundos son inferiores a 10, deberán mostrarse con un cero inicial, de modo que siempre aparezcan con dos cifras.
 >
 > - (9.1.2) Crea un reloj que se muestre en pantalla y que se actualice cada segundo (usando `Thread.Sleep`). En esta primera aproximación, el reloj se escribirá con `WriteLine`, de modo que aparecerá en la primera línea de pantalla, luego en la segunda, luego en la tercera y así sucesivamente (en el próximo apartado veremos cómo mantenerlo fijo en unas coordenadas).
 >
@@ -194,15 +194,15 @@ class Ejemplo_09_01c
 >   27 28 29 30
 >   ```
 >
-> - (9.1.5) Crea un programa que muestre el calendario correspondiente al mes y el año que se indiquen como parámetros en línea de comandos.
+> - (9.1.5) Crea un programa que muestre el calendario correspondiente al mes y el año que se indiquen como {{< g "parametro" "parámetros" >}} en línea de comandos.
 >
-> - (9.1.6) Crea un programa que vuelque a un fichero de texto el calendario del año que se indique como parámetro en línea de comandos. Deben mostrarse tres meses en anchura: el primer bloque contendrá enero, febrero y marzo; el segundo tendrá abril, mayo y junio y así sucesivamente. *(Requiere manejo de ficheros — Tema 8.)*
+> - (9.1.6) Crea un programa que vuelque a un {{< g "fichero" "fichero de texto" >}} el calendario del año que se indique como parámetro en línea de comandos. Deben mostrarse tres meses en anchura: el primer bloque contendrá enero, febrero y marzo; el segundo tendrá abril, mayo y junio y así sucesivamente. *(Requiere manejo de ficheros — Tema 8.)*
 >
 > - (9.1.7) Crea un programa que pregunte al usuario el día y mes en que nació y le diga cuántos días faltan hasta su próximo cumpleaños.
 
 ## 9.2. Más posibilidades de la consola {#sec-9-2}
 
-En la clase `Console` hay muchas más utilidades aparte de `ReadLine` y `WriteLine`:
+En la {{< g "clase" "clase" >}} `Console` hay muchas más utilidades aparte de `ReadLine` y `WriteLine`:
 
 - `Clear()`: borra la pantalla.
 - `ForegroundColor`: cambia el color del texto (usando constantes de `ConsoleColor`, como `ConsoleColor.Yellow`).
@@ -271,7 +271,7 @@ Para inspeccionar la tecla pulsada, `Console.ReadKey` devuelve un `ConsoleKeyInf
   - **Edición y control:** `Backspace`, `Tab`, `Enter`, `Pause`, `Escape`, `Spacebar`, `PrintScreen`, `Insert`, `Delete`.
   - **Movimiento del cursor:** `PageUp`, `PageDown`, `End`, `Home`, `LeftArrow`, `UpArrow`, `RightArrow`, `DownArrow`.
   - **Alfabéticas y numéricas:** `A`–`Z`, `D0`–`D9`, teclado numérico `NumPad0`–`NumPad9`, `Multiply`, `Add`, `Subtract`, `Decimal`, `Divide`.
-  - **Teclas de función y especiales:** `F1`–`F24`, `LeftWindows`, `RightWindows` y teclas multimedia (`VolumeMute`, `VolumeDown`, `VolumeUp`, `MediaNext`...).
+  - **Teclas de {{< g "funcion" "función" >}} y especiales:** `F1`–`F24`, `LeftWindows`, `RightWindows` y teclas multimedia (`VolumeMute`, `VolumeDown`, `VolumeUp`, `MediaNext`...).
 - `Modifiers`: comprueba si se mantuvieron pulsadas `Alt`, `Shift` o `Control` mediante el operador de bits `&`:
 
 **Comprobación de teclas modificadoras**
@@ -387,7 +387,7 @@ class Ejemplo_09_03a
 > - (9.3.3) Mejora el programa del ahorcado (4.4.9.3) para que la palabra a adivinar no sea tecleada por un segundo usuario, sino que se escoja al azar de un array de palabras prefijadas (por ejemplo, nombres de ciudades).
 > - (9.3.4) Crea un programa que genere un array relleno con 100 números enteros al azar entre −10000 y 10000. Luego deberá calcular y mostrar su media.
 > - (9.3.5) Crea un programa que «dibuje» asteriscos en 100 posiciones al azar de la pantalla. Puedes apoyarte en un array de dos dimensiones (24×79) que primero rellenes y luego muestres, o emplear directamente `Console.SetCursorPosition`.
-> - (9.3.6) Crea un programa que genere un array de 100 números reales al azar entre −1000 y 1000 con dos cifras decimales (por ejemplo, −123,45). Luego deberá ordenar los datos y mostrarlos.
+> - (9.3.6) Crea un programa que genere un array de 100 {{< g "real" "números reales" >}} al azar entre −1000 y 1000 con dos cifras decimales (por ejemplo, −123,45). Luego deberá ordenar los datos y mostrarlos.
 
 ## 9.4. Lectura de directorios {#sec-9-4}
 
@@ -561,7 +561,7 @@ using Process proc = Process.Start("notepad.exe", "fichero.txt");
 proc?.WaitForExit(5000); // Espera como máximo 5 segundos (5000 ms)
 ```
 
-Si queremos afinar el lanzamiento (argumentos, carpeta de trabajo, ventana minimizada u oculta, o abrir documentos con su aplicación asociada), utilizamos la clase `ProcessStartInfo`:
+Si queremos afinar el lanzamiento (argumentos, carpeta de trabajo, ventana minimizada u oculta, o abrir documentos con su aplicación asociada), utilizamos la {{< g "clase" "clase" >}} `ProcessStartInfo`:
 
 **Ejemplo_09_05b.cs**
 
@@ -598,7 +598,7 @@ class Ejemplo_09_05b
 > **Ejercicios propuestos:**
 >
 > - (9.5.1) Crea un programa que muestre un menú que permita lanzar aplicaciones que uses con frecuencia pulsando una sola tecla (por ejemplo, del 0 al 9).
-> - (9.5.2) Haz un programa que mida el tiempo que tarda en ejecutarse un proceso indicado como parámetro en la línea de comandos.
+> - (9.5.2) Haz un programa que mida el tiempo que tarda en ejecutarse un proceso indicado como {{< g "parametro" "parámetro" >}} en la línea de comandos.
 > - (9.5.3) Crea un programa que lance un compresor de línea de comandos (como `7z` o `zip`) para comprimir un fichero escogido por el usuario usando la contraseña `"1234"`.
 > - (9.5.4) Crea un programa que trate de descomprimir el fichero del ejercicio anterior probando todas las contraseñas numéricas de 4 cifras (`"0000"` a `"9999"`). Sabrás que has acertado cuando `proc.ExitCode == 0` (en los intentos fallidos devolverá un código distinto de cero). Conviene ejecutar el descompresor sin ventana visible para no bloquear el escritorio.
 > - (9.5.5) Mejora el ejercicio 9.4.3 (versión básica del programa tipo Comandante Norton) para que, al pulsar Intro sobre un fichero, lance la aplicación asociada o el proceso correspondiente.
@@ -723,7 +723,7 @@ Las expresiones regulares son una herramienta muy potente con muchas más posibi
 
 > **Ejercicios propuestos:**
 >
-> - (9.7.1) Crea una función que valide códigos postales españoles (5 cifras numéricas, la primera de 0 a 5 y el resto de 0 a 9): devolverá `true` si la cadena recibida como parámetro es un código postal válido.
+> - (9.7.1) Crea una {{< g "funcion" "función" >}} que valide códigos postales españoles (5 cifras numéricas, la primera de 0 a 5 y el resto de 0 a 9): devolverá `true` si la cadena recibida como parámetro es un código postal válido.
 > - (9.7.2) Crea una función que compruebe si una cadena tiene formato básico de correo electrónico válido: una `@` precedida por al menos una letra, seguida por letras o números, un punto y más letras o números.
 
 ## 9.8. Algunos servicios de red (ampliación) {#sec-9-8}
@@ -856,7 +856,7 @@ Esta misma base sirve para comunicar dos ordenadores distintos (sustituyendo `12
 > - (9.8.1) Crea un juego de «3 en raya» en red para dos jugadores, en el que cada jugador escoja un movimiento en turnos alternos viendo ambos el mismo estado del tablero.
 > - (9.8.2) Crea un programa básico de chat en el que dos usuarios puedan comunicarse sin necesidad de seguir turnos estrictos.
 > - (9.8.3) Crea un programa que monitorice cambios en una página web comparando el contenido actual con una copia guardada en fichero, avisando al usuario si ha habido cambios.
-> - (9.8.4) Crea un programa que descargue todo un sitio web partiendo de una URL indicada por el usuario, analizando sus enlaces internos y descargando de forma recursiva las páginas del mismo dominio (sin seguir enlaces externos).
+> - (9.8.4) Crea un programa que descargue todo un sitio web partiendo de una URL indicada por el usuario, analizando sus enlaces internos y descargando de forma {{< g "recursividad" "recursiva" >}} las páginas del mismo dominio (sin seguir enlaces externos).
 > - (9.8.5) Crea un juego de «barquitos» en red para dos jugadores sobre un tablero de 8×8 (4 barcos de longitud 1, 3 de longitud 2, 2 de longitud 3 y 1 de longitud 4, en horizontal o vertical). Por turnos cada jugador dispara a una casilla (p. ej., `B5`) recibiendo «impacto» o «agua», hasta hundir toda la flota rival.
 > - (9.8.6) Mejora el juego de «barquitos» (9.8.5) para que el aviso de impacto distinga entre «tocado» y «hundido».
 > - (9.8.7) Mejora el juego de «barquitos» (9.8.6) para permitir aplazar la partida guardando el estado en fichero y reanudarla en la siguiente sesión.

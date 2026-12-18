@@ -3,7 +3,7 @@ title = "Tema 1. Toma de contacto con C#"
 weight = 1
 +++
 
-Conceptos básicos, compiladores y entornos, salida por consola, operaciones aritméticas, variables int, identificadores, comentarios y ReadLine.
+Conceptos básicos, {{< g "compilador" "compiladores" >}} y entornos, salida por consola, operaciones aritméticas, {{< g "variable" "variables" >}} int, {{< g "identificador" "identificadores" >}}, comentarios y {{< g "readline" "ReadLine" >}}.
 
 ### Material del tema
 

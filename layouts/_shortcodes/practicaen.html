@@ -1,0 +1,9 @@
+{{- /* Lista de enlaces a páginas. Uso: {{< practicaen "ud01/01-..." "ud01/02-..." >}} */ -}}
+<aside class="ad-enlace ad-enlace--practica" aria-label="Ponlo en práctica">
+  <p class="ad-enlace-t"><span aria-hidden="true">🛠️</span> Ponlo en práctica</p>
+  <ul>
+  {{- range .Params }}{{ with site.GetPage (printf "/%s" .) }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+  {{- else }}{{ errorf "enlace: no existe la página %q" . }}{{ end }}{{ end }}
+  </ul>
+</aside>

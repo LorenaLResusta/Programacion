@@ -6,7 +6,7 @@ weight = 12
 ### Contenidos
 
 - Peticiones HTTP a un servicio REST desde C#.
-- Lectura de respuestas en JSON y conversión a objetos.
+- Lectura de respuestas en JSON y conversión a {{< g "clase" "objetos" >}}.
 - Tres proyectos de ejemplo, uno de ellos de consola y otro con la API de Star Wars.
 
 ### Material del tema

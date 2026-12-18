@@ -5,9 +5,9 @@ weight = 2
 
 ## 1. Introducción {#sec-1}
 
-Una vez dominados los fundamentos del lenguaje C# (estructuras de control, arrays, colecciones, entrada/salida y programación orientada a objetos), damos un paso más: dejar atrás la consola para crear aplicaciones gráficas basadas en ventanas.
+Una vez dominados los fundamentos del lenguaje C# (estructuras de control, {{< g "array" "arrays" >}}, colecciones, entrada/salida y programación {{< g "poo" "orientada a objetos" >}}), damos un paso más: dejar atrás la consola para crear aplicaciones gráficas basadas en ventanas.
 
-La programación gráfica consiste en desarrollar **interfaces gráficas de usuario** (*GUI*). En C# estas aplicaciones se construyen a partir de **formularios** (*forms*), es decir, ventanas que contienen distintos controles (menús, botones, cuadros de texto, listas...). Para desarrollarlas en Visual Studio utilizaremos **Windows Forms**, una biblioteca integrada en el propio entorno con diseñador visual.
+La programación gráfica consiste en desarrollar **interfaces gráficas de usuario** (*GUI*). En C# estas aplicaciones se construyen a partir de **formularios** (*forms*), es decir, ventanas que contienen distintos controles (menús, botones, cuadros de texto, listas...). Para desarrollarlas en Visual Studio utilizaremos **{{< g "windowsforms" "Windows Forms" >}}**, una biblioteca integrada en el propio entorno con diseñador visual.
 
 ### 1.1. Creación del proyecto {#sec-1-1}
 
@@ -19,7 +19,7 @@ Para crear una aplicación de escritorio en Visual Studio, vamos al menú **Arch
 
 *Selección de la plantilla Windows Forms Application al crear el proyecto en Visual Studio.*
 
-Al crear el proyecto se generan automáticamente un punto de entrada (`Program.cs`) y un formulario principal gestionado por la clase `Form1.cs` (puedes renombrar cualquier archivo o clase haciendo clic derecho sobre él en el Explorador de soluciones y eligiendo *Cambiar nombre*).
+Al crear el proyecto se generan automáticamente un punto de entrada (`Program.cs`) y un formulario principal gestionado por la {{< g "clase" "clase" >}} `Form1.cs` (puedes renombrar cualquier archivo o clase haciendo clic derecho sobre él en el Explorador de soluciones y eligiendo *Cambiar nombre*).
 
 En el área principal del entorno (centro-izquierda) aparece la vista de diseño visual del formulario, que editaremos arrastrando controles y ajustando propiedades:
 
@@ -81,7 +81,7 @@ Cada control comparte muchas propiedades con el formulario (`BackColor`, `ForeCo
 
 #### 2.2.2. La propiedad (Name) y convenciones de nomenclatura
 
-Entre todas las propiedades hay una fundamental: **`(Name)`** (aparece al principio del panel de propiedades). Define el **identificador de variable** con el que nos referiremos a ese control desde nuestro código C#.
+Entre todas las propiedades hay una fundamental: **`(Name)`** (aparece al principio del panel de propiedades). Define el **identificador de {{< g "variable" "variable" >}}** con el que nos referiremos a ese control desde nuestro código C#.
 
 ![Propiedad (Name) de un botón en el panel de propiedades](windows_forms_img/p07_name_prop.png)
 
@@ -116,7 +116,7 @@ Los **contenedores** (*containers*) son controles especiales que permiten agrupa
 Si simplemente colocamos controles en posiciones fijas dentro del formulario, al redimensionar la ventana quedarán descolocados o dejarán huecos vacíos. Para que la interfaz se adapte correctamente al tamaño de la ventana, todos los controles y contenedores disponen de dos propiedades clave:
 
 - **`Dock` (acoplar):** pega el control a uno de los bordes de su contenedor (`Top`, `Bottom`, `Left`, `Right`) o hace que ocupe todo el espacio disponible (`Fill`). Al cambiar el tamaño de la ventana, el control se estira automáticamente con esa zona.
-- **`Anchor` (anclar):** fija a qué bordes del contenedor mantiene una distancia constante el control. Si se ancla simultáneamente a bordes opuestos (por ejemplo `Left` y `Right`), el control crecerá o encogerá horizontalmente al redimensionar la ventana.
+- **`Anchor` (anclar):** fija a qué bordes del contenedor mantiene una distancia {{< g "constante" "constante" >}} el control. Si se ancla simultáneamente a bordes opuestos (por ejemplo `Left` y `Right`), el control crecerá o encogerá horizontalmente al redimensionar la ventana.
 
 ![Selector gráfico de la propiedad Dock en Visual Studio](windows_forms_img/p08_dock.png)
 
@@ -204,7 +204,7 @@ Cada control tiene un **evento predeterminado** (en un `Button` es `Click`; en u
 
 ### 3.2. Eventos en nuestra Calculadora {#sec-3-2}
 
-Volviendo al proyecto *Calculator*, crea el evento `Click` sobre `btnGo`. En su interior validaremos las entradas (usando `double.TryParse` para admitir decimales y evitar excepciones por texto vacío o no numérico), comprobaremos que haya un operador elegido y que no se divida entre cero, y mostraremos el resultado en `lblResult`:
+Volviendo al proyecto *Calculator*, crea el evento `Click` sobre `btnGo`. En su interior validaremos las entradas (usando `double.TryParse` para admitir decimales y evitar {{< g "excepcion" "excepciones" >}} por texto vacío o no numérico), comprobaremos que haya un operador elegido y que no se divida entre cero, y mostraremos el resultado en `lblResult`:
 
 **Evento btnGo_Click en Form1.cs**
 
@@ -306,4 +306,4 @@ Para poner en práctica todo lo visto en este tutorial, crea una aplicación Win
 > - Eventos
 >   - **Botón Añadir:** comprueba que ningún campo esté vacío y que la edad sea un entero válido (`int.TryParse`); si hay algún error, avisa con `MessageBox.Show`. Si todo es correcto, crea un objeto `Contacto`, añádelo a `lstContactos.Items` y limpia los cuadros de texto.
 >   - **Botón Eliminar:** si hay algún elemento seleccionado en el `ListBox` (`SelectedIndex != -1`), elimínalo de la lista.
-> - Persistencia *(Ampliación — tras ver el [Tema 8: Ficheros](https://lorenalresusta.github.io/Programacion/ud08/apuntes/))*: guarda los contactos en un fichero de texto (por ejemplo, una línea por contacto con los campos separados por `;`) cada vez que se añada o elimine un contacto, y carga automáticamente los contactos existentes al arrancar la aplicación (evento `Load` del formulario).
+> - Persistencia *(Ampliación — tras ver el [Tema 8: Ficheros](https://lorenalresusta.github.io/Programacion/ud08/apuntes/))*: guarda los contactos en un {{< g "fichero" "fichero de texto" >}} (por ejemplo, una línea por contacto con los campos separados por `;`) cada vez que se añada o elimine un contacto, y carga automáticamente los contactos existentes al arrancar la aplicación (evento `Load` del formulario).

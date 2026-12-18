@@ -3,7 +3,7 @@ title = "Tema 2. Estructuras de control"
 weight = 2
 +++
 
-Condiciones (if, else, switch, operador ternario), bucles (while, do...while, for, foreach), excepciones y depuración.
+Condiciones (if, else, switch, operador ternario), {{< g "bucle" "bucles" >}} (while, do...while, for, {{< g "foreach" "foreach" >}}), {{< g "excepcion" "excepciones" >}} y {{< g "depuracion" "depuración" >}}.
 
 ### Material del tema
 

@@ -3,7 +3,7 @@ title = "Apuntes"
 weight = 1
 +++
 
-> Casi cualquier problema del mundo real que debamos resolver o tarea que deseemos automatizar supondrá **tomar decisiones**: dar una serie de pasos en función de si se cumplen o no se cumplen ciertas condiciones. En muchas ocasiones, además esos pasos deberán ser **repetitivos**. En este tema veremos cómo comprobar condiciones y cómo hacer que un bloque de un programa se repita.
+> Casi cualquier problema del mundo real que debamos resolver o tarea que deseemos automatizar supondrá **tomar decisiones**: dar una serie de pasos en {{< g "funcion" "función" >}} de si se cumplen o no se cumplen ciertas condiciones. En muchas ocasiones, además esos pasos deberán ser **repetitivos**. En este tema veremos cómo comprobar condiciones y cómo hacer que un bloque de un programa se repita.
 
 ## 2.1. Estructuras alternativas {#sec-2-1}
 
@@ -410,9 +410,9 @@ Como la mejor forma de entender este tipo de expresiones es practicándolas, vam
 
 Cuidado con el comparador de igualdad: hay que recordar que el formato es `if (a == b) ...`. Si no nos acordamos y escribimos `if (a = b)`, estamos intentando asignar a `a` el valor de `b`.
 
-En algunos compiladores de lenguaje C, esto podría ser un problema serio, porque se considera válido hacer una asignación dentro de un `if`. La mayoría de compiladores modernos al menos nos avisarían de que quizá estemos asignando un valor sin pretenderlo, pero no se trata de un «error» que invalide la compilación, sino de un «aviso», lo que permite que se genere un ejecutable, y podríamos pasar por alto el aviso, dando lugar a un funcionamiento incorrecto de nuestro programa.
+En algunos {{< g "compilador" "compiladores" >}} de lenguaje C, esto podría ser un problema serio, porque se considera válido hacer una asignación dentro de un `if`. La mayoría de compiladores modernos al menos nos avisarían de que quizá estemos asignando un valor sin pretenderlo, pero no se trata de un «error» que invalide la compilación, sino de un «aviso», lo que permite que se genere un ejecutable, y podríamos pasar por alto el aviso, dando lugar a un funcionamiento incorrecto de nuestro programa.
 
-En el caso del lenguaje C#, este riesgo no existe, porque la condición debe ser algo cuyo resultado sea «verdadero» o «falso» (lo que pronto llamaremos un dato de tipo *booleano*), de modo que obtendríamos un error de compilación `Cannot implicitly convert type 'int' to 'bool'` (no se puede convertir implícitamente el tipo `int` en `bool`). Es el caso del siguiente programa:
+En el caso del lenguaje C#, este riesgo no existe, porque la condición debe ser algo cuyo resultado sea «verdadero» o «falso» (lo que pronto llamaremos un dato de tipo *{{< g "booleano" "booleano" >}}*), de modo que obtendríamos un error de compilación `Cannot implicitly convert type 'int' to 'bool'` (no se puede convertir implícitamente el tipo `int` en `bool`). Es el caso del siguiente programa:
 
 **Ejemplo_02_01_06a.cs (no compila)**
 
@@ -446,7 +446,7 @@ class Ejemplo_02_01_06a
 
 > **Ejercicios propuestos:**
 >
-> - (2.1.6.1) Crea una variante del ejemplo `Ejemplo_02_01_06a`, en la que la comparación de igualdad sea correcta y en la que las variables aparezcan en el lado derecho de la comparación y los números en el lado izquierdo.
+> - (2.1.6.1) Crea una variante del ejemplo `Ejemplo_02_01_06a`, en la que la comparación de igualdad sea correcta y en la que las {{< g "variable" "variables" >}} aparezcan en el lado derecho de la comparación y los números en el lado izquierdo.
 
 ### 2.1.7. Operador condicional: ? {#sec-2-1-7}
 
@@ -726,7 +726,7 @@ class Ejemplo_02_01_09c
 }
 ```
 
-Cuidado quien venga del lenguaje C: en C se puede dejar que un caso sea manejado por el siguiente, lo que se consigue si no se usa `break`, mientras que C# siempre obliga a usar `break` o `goto` al final de cada caso (para evitar errores provocados por un `break` olvidado), con la **única excepción** de que un caso no haga **absolutamente nada** excepto dejar pasar el control al siguiente caso, y en ese caso se puede dejar totalmente vacío:
+Cuidado quien venga del lenguaje C: en C se puede dejar que un caso sea manejado por el siguiente, lo que se consigue si no se usa `break`, mientras que C# siempre obliga a usar `break` o `goto` al final de cada caso (para evitar errores provocados por un `break` olvidado), con la **única {{< g "excepcion" "excepción" >}}** de que un caso no haga **absolutamente nada** excepto dejar pasar el control al siguiente caso, y en ese caso se puede dejar totalmente vacío:
 
 **Ejemplo_02_01_09d.cs**
 
@@ -768,7 +768,7 @@ class Ejemplo_02_01_09d
 }
 ```
 
-En el lenguaje C, que es más antiguo, sólo se podía usar `switch` para comprobar valores de variables «simples» (numéricas y caracteres); en C#, que es un lenguaje más evolucionado, se puede usar también para comprobar valores de cadenas de texto (`string`).
+En el lenguaje C, que es más antiguo, sólo se podía usar `switch` para comprobar valores de variables «simples» (numéricas y caracteres); en C#, que es un lenguaje más evolucionado, se puede usar también para comprobar valores de {{< g "string" "cadenas de texto" >}} (`string`).
 
 Una cadena de texto, como veremos con más detalle en el próximo tema, se declara con la palabra `string`, se puede leer de teclado con `ReadLine` (sin necesidad de convertir) y se le puede dar un valor desde programa si se indica entre comillas dobles. Por ejemplo, un programa que nos salude de forma personalizada si somos «Juan» o «Pedro» podría ser:
 
@@ -858,7 +858,7 @@ class Ejemplo_02_01_09e
 
 ## 2.2. Estructuras repetitivas {#sec-2-2}
 
-Hemos visto cómo comprobar condiciones, pero no cómo hacer que una cierta parte de un programa se repita un cierto número de veces o mientras se cumpla una condición (lo que llamaremos un **bucle**). Tenemos varias formas de conseguirlo, según si queremos comprobar la condición antes de repetir, o después de cada repetición, o realizar la tarea una cierta cantidad de veces.
+Hemos visto cómo comprobar condiciones, pero no cómo hacer que una cierta parte de un programa se repita un cierto número de veces o mientras se cumpla una condición (lo que llamaremos un **{{< g "bucle" "bucle" >}}**). Tenemos varias formas de conseguirlo, según si queremos comprobar la condición antes de repetir, o después de cada repetición, o realizar la tarea una cierta cantidad de veces.
 
 ### 2.2.1. while {#sec-2-2-1}
 
@@ -922,7 +922,7 @@ En este ejemplo, si se introduce 0 la primera vez, la condición es falsa y ni s
 
 #### 2.2.1.2. Contadores usando un bucle «while» {#sec-2-2-1-2}
 
-Ahora que sabemos «repetir» cosas, podemos utilizarlo también para **contar**. Por ejemplo, si queremos contar del 1 al 5, usaríamos una variable que empezase en 1, que aumentaría una unidad en cada repetición y se repetiría hasta llegar al valor 5, así:
+Ahora que sabemos «repetir» cosas, podemos utilizarlo también para **contar**. Por ejemplo, si queremos contar del 1 al 5, usaríamos una {{< g "variable" "variable" >}} que empezase en 1, que aumentaría una unidad en cada repetición y se repetiría hasta llegar al valor 5, así:
 
 **Ejemplo_02_02_01_02a.cs**
 
@@ -1172,7 +1172,7 @@ También se puede crear un bucle sin fin usando `while` o usando `do..while`, si
 while (1 == 1)
 ```
 
-> **C# moderno — `while (true)`:** en el ejemplo anterior se escribe `1 == 1` porque el tipo booleano (`bool`) se estudia en el Tema 3, pero en C# real la forma idiomática y universal de expresar un bucle infinito es `while (true)`.
+> **C# moderno — `while (true)`:** en el ejemplo anterior se escribe `1 == 1` porque el tipo {{< g "booleano" "booleano" >}} (`bool`) se estudia en el Tema 3, pero en C# real la forma idiomática y universal de expresar un bucle infinito es `while (true)`.
 
 > **Ejercicios propuestos:**
 >
@@ -2054,7 +2054,7 @@ i vale 5 y j vale 11
 
 ## 2.3. foreach {#sec-2-3}
 
-Nos queda por ver otra orden que permite hacer cosas repetitivas: `foreach` (se traduciría «para cada»). La veremos con detalle más adelante, cuando manejemos estructuras de datos más complejas, que es en las que nos resultará útil para extraer los datos de uno en uno. De momento, el único dato compuesto que hemos visto (y todavía con muy poco detalle) es la cadena de texto, `string`, de la que podríamos obtener las letras una a una con `foreach` así:
+Nos queda por ver otra orden que permite hacer cosas repetitivas: `foreach` (se traduciría «para cada»). La veremos con detalle más adelante, cuando manejemos estructuras de datos más complejas, que es en las que nos resultará útil para extraer los datos de uno en uno. De momento, el único dato compuesto que hemos visto (y todavía con muy poco detalle) es la {{< g "string" "cadena de texto" >}}, `string`, de la que podríamos obtener las letras una a una con `foreach` así:
 
 **Ejemplo_02_04a.cs**
 
@@ -2098,7 +2098,7 @@ En cuanto a `for`, es equivalente a un `while`, pero la sintaxis habitual de la 
 | `for`        | Cuando se conoce de antemano el **número exacto de repeticiones** (contador).              | Recorrer del 1 al 10 o dibujar filas/columnas.      |
 | `foreach`    | Cuando se recorren todos los elementos de una **colección o cadena** de uno en uno.        | Recorrer cada carácter de un `string`.              |
 
-> **Ejercicios propuestos (utiliza en cada caso el tipo de bucle que consideres más adecuado):**
+> **Ejercicios propuestos (utiliza en cada caso el tipo de {{< g "bucle" "bucle" >}} que consideres más adecuado):**
 >
 > - (2.4.1) Crea un programa que muestre una cuenta atrás (`3 2 1 0`) desde el número que introduzca el usuario hasta cero. Ese número debe estar entre 1 y 10 (y el programa debe comprobar que realmente lo está, y volverlo a pedir tantas veces como sea necesario, en caso de que no sea así).
 >
@@ -2153,7 +2153,7 @@ En cuanto a `for`, es equivalente a un `while`, pero la sintaxis habitual de la 
 
 ## 2.5. Una alternativa para el control de errores: las excepciones {#sec-2-5}
 
-La forma «clásica» del control de errores es utilizar instrucciones `if` que vayan comprobando cada una de las posibles situaciones que pueden dar lugar a un error, a medida que estas situaciones llegan. Esto tiende a hacer el programa más difícil de leer, porque la lógica de la resolución del problema se ve interrumpida por órdenes que no tienen que ver con el problema en sí, sino con las posibles situaciones de error. Por eso, los lenguajes modernos, como C#, permiten una alternativa: el manejo de **excepciones**.
+La forma «clásica» del control de errores es utilizar instrucciones `if` que vayan comprobando cada una de las posibles situaciones que pueden dar lugar a un error, a medida que estas situaciones llegan. Esto tiende a hacer el programa más difícil de leer, porque la lógica de la resolución del problema se ve interrumpida por órdenes que no tienen que ver con el problema en sí, sino con las posibles situaciones de error. Por eso, los lenguajes modernos, como C#, permiten una alternativa: el manejo de **{{< g "excepcion" "excepciones" >}}**.
 
 La idea es la siguiente: «intentaremos» dar una serie de pasos, y al final de todos ellos indicaremos qué hay que hacer en caso de que alguno no se consiga completar. Esto permite que el programa sea más legible que la alternativa «convencional».
 
@@ -2199,7 +2199,7 @@ class Ejemplo_02_06a
 }
 ```
 
-La variable `errorEncontrado` es de tipo `Exception`, y nos sirve para poder acceder a detalles como el mensaje correspondiente a ese tipo de excepción: `errorEncontrado.Message`.
+La {{< g "variable" "variable" >}} `errorEncontrado` es de tipo `Exception`, y nos sirve para poder acceder a detalles como el mensaje correspondiente a ese tipo de excepción: `errorEncontrado.Message`.
 
 En este ejemplo, si escribimos un texto en vez de un número, obtendríamos como respuesta:
 
@@ -2271,7 +2271,7 @@ Como se ve en este ejemplo, si no vamos a usar detalles adicionales del error qu
 >
 > ```csharp
 > Console.Write("Introduce un número: ");
-> if (int.TryParse(Console.ReadLine(), out int numero))
+> if (int.TryParse(Console.{{< g "readline" "ReadLine" >}}(), out int numero))
 >     Console.WriteLine($"Número válido: {numero}");
 > else
 >     Console.WriteLine("No es un número válido.");
@@ -2288,7 +2288,7 @@ Como se ve en este ejemplo, si no vamos a usar detalles adicionales del error qu
 
 ## 2.6. Conceptos básicos sobre depuración {#sec-2-6}
 
-La **depuración** es el análisis de un programa para descubrir fallos. El nombre en inglés es *debug*, porque esos fallos de programación reciben el nombre de *bugs* («bichos»).
+La **{{< g "depuracion" "depuración" >}}** es el análisis de un programa para descubrir fallos. El nombre en inglés es *debug*, porque esos fallos de programación reciben el nombre de *bugs* («bichos»).
 
 Para eliminar esos fallos que hacen que un programa no se comporte como debería, se usan unas herramientas llamadas **depuradores**. Éstos nos permiten avanzar paso a paso para ver cómo transcurre realmente nuestro programa, y también nos dejan analizar los valores de las variables en cada momento.
 

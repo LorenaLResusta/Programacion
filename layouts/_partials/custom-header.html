@@ -37,3 +37,4 @@ document.addEventListener("DOMContentLoaded",function(){var T=[[/^(peligro|cuida
 document.querySelectorAll("#R-body blockquote").forEach(function(b){var s=b.querySelector(":scope>p:first-child>strong:first-child");if(!s)return;var t=s.textContent.trim();for(var i=0;i<T.length;i++)if(T[i][0].test(t)){b.classList.add("fp-av","fp-av-"+T[i][1]);s.setAttribute("data-i",T[i][2]);break}})});
 </script>
 {{- partial "fp/lectura.html" . -}}
+{{- partial "ad/burbujas.html" . -}}

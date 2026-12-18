@@ -7,8 +7,8 @@ weight = 1
 
 > **Del paradigma estructurado a la Orientación a Objetos (POO):**
 >
-> - **Programación Estructurada:** se centra en los *verbos* (secuencias de instrucciones y procedimientos que ejecutan un flujo de arriba a abajo). En proyectos grandes, los datos y funciones quedan entrelazados y cuesta mantener el código.
-> - **Programación Orientada a Objetos (POO):** se centra en los *sustantivos* (entidades o actores independientes llamados **objetos**, definidos mediante **clases**) que encapsulan sus propios datos y comportamientos, aportando modularidad, encapsulamiento y reutilización mediante herencia.
+> - **Programación Estructurada:** se centra en los *verbos* (secuencias de instrucciones y procedimientos que ejecutan un flujo de arriba a abajo). En proyectos grandes, los datos y {{< g "funcion" "funciones" >}} quedan entrelazados y cuesta mantener el código.
+> - **Programación Orientada a Objetos (POO):** se centra en los *sustantivos* (entidades o actores independientes llamados **{{< g "clase" "objetos" >}}**, definidos mediante **clases**) que encapsulan sus propios datos y comportamientos, aportando modularidad, encapsulamiento y reutilización mediante {{< g "herencia" "herencia" >}}.
 
 Cuando tenemos que realizar un proyecto grande, será necesario descomponerlo en varios subprogramas, de forma que podamos repartir el trabajo entre varias personas.
 
@@ -90,7 +90,7 @@ Y en ese diagrama hemos añadido un detalle avanzado adicional, que nos permitir
 
 - Un "Sprite" es una figura gráfica de las que aparecen en el juego, típicamente un elemento capaz de moverse en pantalla. Cada sprite tendrá detalles como una "imagen" y una posición, dada por sus coordenadas "x" e "y". Además, un sprite será capaz de hacer operaciones como "dibujarse" (aparecer en pantalla) o "moverse" a una nueva posición.
 
-Estos "detalles" de un objeto (como su "x" o su "imagen") los llamaremos "**atributos**". Las "acciones" que un objeto puede realizar (como "mover") las llamaremos "**métodos**". Cuando toda esta estructura de clases que muestra el diagrama se convierta en un programa, los "atributos" se representarán como **variables**, mientras que los "métodos" serán **funciones**.
+Estos "detalles" de un objeto (como su "x" o su "imagen") los llamaremos "**atributos**". Las "acciones" que un objeto puede realizar (como "mover") las llamaremos "**métodos**". Cuando toda esta estructura de clases que muestra el diagrama se convierta en un programa, los "atributos" se representarán como **{{< g "variable" "variables" >}}**, mientras que los "métodos" serán **funciones**.
 
 Los subtipos de sprite (como la "nave" o el "ovni") "**heredarán**" las características de esta clase. Por ejemplo, como un Sprite tiene una coordenada X y una Y, también lo tendrá el OVNI, que es una subclase de Sprite. De igual modo, la nave se podrá "Dibujar" en pantalla, porque también es una subclase de Sprite.
 
@@ -116,7 +116,7 @@ En los próximos ejemplos partiremos de una única clase en C#, para ampliar pos
 
 ## 6.2. Objetos y clases en C# {#sec-6-2}
 
-Las **clases en C#** se definen de forma parecida a los registros (struct), sólo que ahora, además de variables (que representan sus detalles internos, y que, como ya hemos anticipado, llamaremos sus "**atributos**"), también incluirán funciones (las acciones que puede realizar ese objeto, que llamaremos sus "**métodos**"). Tanto atributos como métodos formarán parte de "un todo", en vez de estar separados en distintas partes del programa. Esta unión de elementos que hasta ahora habríamos considerado algo separado, es lo que se conoce como "**encapsulación**".
+Las **clases en C#** se definen de forma parecida a los registros ({{< g "struct" "struct" >}}), sólo que ahora, además de variables (que representan sus detalles internos, y que, como ya hemos anticipado, llamaremos sus "**atributos**"), también incluirán funciones (las acciones que puede realizar ese objeto, que llamaremos sus "**métodos**"). Tanto atributos como métodos formarán parte de "un todo", en vez de estar separados en distintas partes del programa. Esta unión de elementos que hasta ahora habríamos considerado algo separado, es lo que se conoce como "**encapsulación**".
 
 Así, una clase "Puerta" se podría declarar así:
 
@@ -157,9 +157,9 @@ Como se puede observar, los objetos de la clase "Puerta" tendrán un ancho, un a
 Dos detalles importantes, diferentes de lo que hemos hecho hasta ahora, son:
 
 - Excepto quizá en los primeros ejemplos de toma de contacto, los atributos ya no serán "**public**".
-- Además, por lo general, cuando estemos hablando de objetos, **las** **funciones no serán "static"** (salvo Main), por motivos que veremos con detalle dentro de poco.
+- Además, por lo general, cuando estemos hablando de objetos, **las** **funciones no serán "{{< g "static" "static" >}}"** (salvo Main), por motivos que veremos con detalle dentro de poco.
 
-Para declarar estos objetos que pertenecen a la clase "Puerta", usaremos la palabra "new", igual que hacíamos con los "arrays":
+Para declarar estos objetos que pertenecen a la clase "Puerta", usaremos la palabra "new", igual que hacíamos con los "{{< g "array" "arrays" >}}":
 
 **Ejemplo C#**
 
@@ -237,7 +237,7 @@ El resultado de ese programa es el siguiente:
 
 Valores iniciales... Ancho: 0 Alto: 0 Color: 0 Abierta: False Vamos a abrir... Ancho: 0 Alto: 0 Color: 0 Abierta: True
 
-Se puede ver que en C# (pero no en todos los lenguajes), las variables que forman parte de una clase (los "atributos") tienen un valor inicial predefinido: `0` para los números, `false` para los datos booleanos y **`null`** para los tipos por referencia como `string` o cualquier objeto (ten en cuenta que `Console.WriteLine` muestra un `string` nulo como texto vacío, pero intentar usar propiedades o métodos como `.Length` sobre él provocaría una `NullReferenceException`).
+Se puede ver que en C# (pero no en todos los lenguajes), las variables que forman parte de una clase (los "atributos") tienen un valor inicial predefinido: `0` para los números, `false` para los datos {{< g "booleano" "booleanos" >}} y **`null`** para los tipos {{< g "referencia" "por referencia" >}} como `string` o cualquier objeto (ten en cuenta que `Console.WriteLine` muestra un `string` nulo como texto vacío, pero intentar usar {{< g "propiedad" "propiedades" >}} o métodos como `.Length` sobre él provocaría una `NullReferenceException`).
 
 Vemos también que se accede a los métodos y a los datos precediendo el nombre de cada uno por el nombre de la variable y por **un punto**, como hacíamos con los registros (struct).
 
@@ -337,7 +337,7 @@ Como ya hemos anticipado, puede desconcertar que en "Main" aparezca la palabra "
 
 > **Ejercicios propuestos:**
 >
-> - (6.2.1) Crea una clase llamada Persona. Esta clase deberá tener un atributo "nombre", de tipo string. También deberá tener un método "SetNombre", de tipo void y con un parámetro string, que permita cambiar el valor del nombre. Finalmente, también tendrá un método "Saludar", que escribirá en pantalla "Hola, soy " seguido de su nombre. Crea también una clase llamada PruebaPersona. Esta clase deberá contener sólo la función Main, que creará dos objetos de tipo Persona, les asignará un nombre a cada uno y les pedirá que saluden.
+> - (6.2.1) Crea una clase llamada Persona. Esta clase deberá tener un atributo "nombre", de tipo {{< g "string" "string" >}}. También deberá tener un método "SetNombre", de tipo {{< g "void" "void" >}} y con un {{< g "parametro" "parámetro" >}} string, que permita cambiar el valor del nombre. Finalmente, también tendrá un método "Saludar", que escribirá en pantalla "Hola, soy " seguido de su nombre. Crea también una clase llamada PruebaPersona. Esta clase deberá contener sólo la función Main, que creará dos objetos de tipo Persona, les asignará un nombre a cada uno y les pedirá que saluden.
 > - (6.2.2) Tras leer la descripción de Space Invaders que vimos en el apartado anterior, crea una clase Juego, que sólo contenga un método Lanzar, void, sin parámetros, que escriba en pantalla "Bienvenido a Console Invaders. Pulse Intro para salir" y se detendrá hasta que el usuario pulse Intro. Prepara también un Main (en la misma clase), que cree un objeto de la clase Juego y lo lance.
 > - (6.2.3) Para guardar información sobre libros, vamos a comenzar por crear una clase "Libro", que contendrá atributos "autor", "titulo", "ubicacion" (todos ellos strings) y métodos Get y Set adecuados para leer su valor y cambiarlo. Prepara también un Main (en la misma clase), que cree un objeto de la clase Libro, dé valores a sus tres atributos y luego los muestre.
 
@@ -459,7 +459,7 @@ Si trabajas en Linux (como LliureX) o prefieres un editor ligero y multiplatafor
 
 ## 6.4. La herencia {#sec-6-4}
 
-Vamos a ver ahora cómo definir una nueva clase de objetos a partir de otra ya existente. Por ejemplo, vamos a crear una clase "Porton" a partir de la clase "Puerta". Un portón tendrá las mismas características que una puerta (ancho, alto, color, abierto o no), pero además se podrá bloquear, lo que supondrá un nuevo atributo y nuevos métodos para bloquear y desbloquear:
+Vamos a ver ahora cómo definir una nueva {{< g "clase" "clase" >}} de objetos a partir de otra ya existente. Por ejemplo, vamos a crear una clase "Porton" a partir de la clase "Puerta". Un portón tendrá las mismas características que una puerta (ancho, alto, color, abierto o no), pero además se podrá bloquear, lo que supondrá un nuevo atributo y nuevos métodos para bloquear y desbloquear:
 
 **Porton.cs**
 
@@ -489,7 +489,7 @@ class Porton : Puerta
 
 Con "`class Porton: Puerta`" indicamos que Porton debe "heredar" todo lo que ya habíamos definido para Puerta. Por eso, no hace falta indicar nuevamente que un Portón tendrá un cierto ancho, o un color, o que se puede abrir: todo eso lo tiene por ser un "descendiente" de Puerta.
 
-**Nota**: llamamos "Porton" en vez de "Portón" a la clase, por el mismo motivo por el que estamos evitando la eñe en los nombres de variables: los caracteres que están fuera del alfabeto inglés son aceptables en C#, pero no en otros lenguajes, por lo que intentaremos evitar esos caracteres para crear costumbres que podamos llevar a cualquier otro lenguaje posteriormente.
+**Nota**: llamamos "Porton" en vez de "Portón" a la clase, por el mismo motivo por el que estamos evitando la eñe en los nombres de {{< g "variable" "variables" >}}: los caracteres que están fuera del alfabeto inglés son aceptables en C#, pero no en otros lenguajes, por lo que intentaremos evitar esos caracteres para crear costumbres que podamos llevar a cualquier otro lenguaje posteriormente.
 
 Existen varias **nomenclaturas** para las clases de las que se hereda y las que heredan de ella: superclase y subclase, clase base y clase derivada, clase padre y clase hija…
 
@@ -552,11 +552,11 @@ Y su resultado sería:
 
 Valores iniciales... Ancho: 0 Alto: 0 Color: 0 Abierta: False Vamos a abrir... Ancho: 80 Alto: 0 Color: 0 Abierta: True Ahora el portón... Portón. Bloqueada: True
 
-Verás que, hasta ahora, ninguno de nuestros "class" empieza con la palabra "**public**", sólo los métodos están etiquetados de esa forma. Dentro de poco hablaremos más sobre los distintos niveles de visibilidad. De momento, basta con que tengas presente que ninguna de tus clases deberá ser pública, o bien todas ellas deberán serlo. El programa **no compilaría** si la clase Porton fuera pública y la clase Puerta no lo fuera.
+Verás que, hasta ahora, ninguno de nuestros "class" empieza con la palabra "**public**", sólo los métodos están etiquetados de esa forma. Dentro de poco hablaremos más sobre los distintos niveles de {{< g "visibilidad" "visibilidad" >}}. De momento, basta con que tengas presente que ninguna de tus clases deberá ser pública, o bien todas ellas deberán serlo. El programa **no compilaría** si la clase Porton fuera pública y la clase Puerta no lo fuera.
 
 > **Ejercicios propuestos:**
 >
-> - (6.4.1) Crea una variante ampliada del ejercicio 6.3.1. En ella, la clase Persona no cambia. Se creará una nueva clase PersonaInglesa, en el fichero "personaInglesa.cs". Esta clase deberá heredar las características de la clase "Persona", y añadir un método "TomarTe", de tipo void, que escribirá en pantalla "Estoy tomando té". Crea también una clase llamada PruebaPersona2, en el fichero "pruebaPersona2.cs". Esta clase deberá contener sólo la función Main, que creará dos objetos de tipo Persona y uno de tipo PersonaInglesa, les asignará un nombre, les pedirá que saluden y pedirá a la persona inglesa que tome té.
+> - (6.4.1) Crea una variante ampliada del ejercicio 6.3.1. En ella, la clase Persona no cambia. Se creará una nueva clase PersonaInglesa, en el fichero "personaInglesa.cs". Esta clase deberá heredar las características de la clase "Persona", y añadir un método "TomarTe", de tipo {{< g "void" "void" >}}, que escribirá en pantalla "Estoy tomando té". Crea también una clase llamada PruebaPersona2, en el fichero "pruebaPersona2.cs". Esta clase deberá contener sólo la {{< g "funcion" "función" >}} Main, que creará dos objetos de tipo Persona y uno de tipo PersonaInglesa, les asignará un nombre, les pedirá que saluden y pedirá a la persona inglesa que tome té.
 > - (6.4.2) Amplía el proyecto del ejercicio 6.3.2 (Libro): crea una clase "Documento", de la que Libro heredará todos sus atributos y métodos. Ahora la clase Libro contendrá sólo un atributo "paginas", número entero, con sus correspondientes Get y Set.
 > - (6.4.3) Amplía el esqueleto del ConsoleInvaders (ejercicio 6.3.5): Crea una clase "Sprite", de la que heredarán "Nave" y "Enemigo". La nueva clase contendrá todos los atributos y métodos que son comunes a las antiguas (todos los existentes, por ahora). A cambio, verás que tanto la nave como el enemigo tendrán la misma “imagen”, pero eso lo solucionaremos pronto.
 
@@ -714,7 +714,7 @@ class Porton : Puerta
 
 ## 6.6. Constructores y destructores {#sec-6-6}
 
-Hemos visto que, al declarar una clase, automáticamente se dan valores por defecto para los atributos. Por ejemplo, para un número entero, se le da el valor 0. Pero puede ocurrir que nosotros deseemos dar valores iniciales que no sean cero. Esto se puede conseguir creando "setters" para todos los campos y llamándolos uno por uno, o, mejor, declarando un "**constructor**" para la clase.
+Hemos visto que, al declarar una clase, automáticamente se dan valores por defecto para los atributos. Por ejemplo, para un número entero, se le da el valor 0. Pero puede ocurrir que nosotros deseemos dar valores iniciales que no sean cero. Esto se puede conseguir creando "setters" para todos los campos y llamándolos uno por uno, o, mejor, declarando un "**{{< g "constructor" "constructor" >}}**" para la clase.
 
 Un **constructor** es una función especial, que se pone en marcha automáticamente cuando se crea un objeto de una clase, y se suele emplear para dar esos valores iniciales, para reservar memoria si fuera necesario, para leer información desde fichero, etc.
 
@@ -732,7 +732,7 @@ public Puerta()
 }
 ```
 
-Podemos tener más de un constructor, cada uno con distintos parámetros. Por ejemplo, puede haber otro constructor que nos permita indicar el ancho y el alto:
+Podemos tener más de un constructor, cada uno con distintos {{< g "parametro" "parámetros" >}}. Por ejemplo, puede haber otro constructor que nos permita indicar el ancho y el alto:
 
 **Ejemplo C#**
 
@@ -849,7 +849,7 @@ Al igual que existen los «constructores», en C# también existe la sintaxis de
 
 ## 6.7. Polimorfismo y sobrecarga {#sec-6-7}
 
-El concepto de "**polimorfismo**" se refiere a que una misma función (un método) puede tener varias formas, ya sea porque reciba distintos tipos de parámetros y/o en distinta cantidad, o incluso porque se aplique a distintos objetos.
+El concepto de "**{{< g "polimorfismo" "polimorfismo" >}}**" se refiere a que una misma función (un método) puede tener varias formas, ya sea porque reciba distintos tipos de parámetros y/o en distinta cantidad, o incluso porque se aplique a distintos objetos.
 
 Existen dos tipos especialmente importantes de polimorfismo:
 
@@ -864,7 +864,7 @@ Existen dos tipos especialmente importantes de polimorfismo:
 
 ## 6.8. Orden de llamada de los constructores {#sec-6-8}
 
-Cuando creamos objetos de una clase derivada, antes de llamar a su constructor se llama a los constructores de las clases base, empezando por la más general y terminando por la más específica. Por ejemplo, si creamos una clase "GatoSiamés", que deriva de una clase "Gato", que a su vez procede de una clase "Animal", el orden de ejecución de los constructores sería: Animal, Gato, GatoSiames, como se ve en este ejemplo:
+Cuando creamos {{< g "clase" "objetos" >}} de una clase derivada, antes de llamar a su {{< g "constructor" "constructor" >}} se llama a los constructores de las clases base, empezando por la más general y terminando por la más específica. Por ejemplo, si creamos una clase "GatoSiamés", que deriva de una clase "Gato", que a su vez procede de una clase "Animal", el orden de ejecución de los constructores sería: Animal, Gato, GatoSiames, como se ve en este ejemplo:
 
 **Ejemplo_06_08a.cs**
 
@@ -946,11 +946,11 @@ Ha nacido un animal Ha nacido un animal Ha nacido un gato Ha nacido un gato siam
 >   - Una clase Ingeniero, que derive de Trabajador, cuyo constructor escriba en pantalla "Soy ingeniero".
 >   - Una clase IngenieroInformatico, que derive de Ingeniero, cuyo constructor escriba en pantalla "Soy ingeniero informático".
 >   - Una clase "PruebaDeTrabajadores", que cree un objeto perteneciente a cada una de esas clases.
-> - (6.8.2) Crea una variante de prueba independiente del proyecto Libro (ejercicio 6.7.2) en la que el constructor sin parámetros de `Documento` escriba en pantalla "Creando documento" y el constructor de `Libro` escriba en pantalla "Creando libro". Comprueba su funcionamiento (en los ejercicios posteriores continuarás a partir de la versión limpia de 6.7.2).
+> - (6.8.2) Crea una variante de prueba independiente del proyecto Libro (ejercicio 6.7.2) en la que el constructor sin {{< g "parametro" "parámetros" >}} de `Documento` escriba en pantalla "Creando documento" y el constructor de `Libro` escriba en pantalla "Creando libro". Comprueba su funcionamiento (en los ejercicios posteriores continuarás a partir de la versión limpia de 6.7.2).
 
 ## 6.9. Propiedades {#sec-6-9}
 
-Hasta ahora estábamos siguiendo la política de que los atributos de una clase sean privados, y se acceda a ellos a través de métodos "get" (para leer su valor) y "set" (para cambiarlo). En el caso de C#, existe una forma alternativa de conseguir el mismo efecto, empleando las llamadas "propiedades", que son una forma abreviada de escribir los métodos "get" y "set". Vamos a ver un ejemplo que compare ambas formas de acceder a los datos:
+Hasta ahora estábamos siguiendo la política de que los atributos de una clase sean privados, y se acceda a ellos a través de métodos "get" (para leer su valor) y "set" (para cambiarlo). En el caso de C#, existe una forma alternativa de conseguir el mismo efecto, empleando las llamadas "{{< g "propiedad" "propiedades" >}}", que son una forma abreviada de escribir los métodos "get" y "set". Vamos a ver un ejemplo que compare ambas formas de acceder a los datos:
 
 **Ejemplo_06_09a.cs**
 
@@ -1072,9 +1072,9 @@ class EjemploPropiedades2
 
 ## 6.10. La palabra "static" {#sec-6-10}
 
-Desde un principio, nos hemos encontrado con que "Main" siempre iba acompañado de la palabra "static". Lo mismo ocurría con las funciones que habíamos creado en el tema 5. En cambio, los métodos (funciones) que pertenecen a nuestros objetos no los estamos declarando como "static". Vamos a ver el motivo:
+Desde un principio, nos hemos encontrado con que "Main" siempre iba acompañado de la palabra "{{< g "static" "static" >}}". Lo mismo ocurría con las {{< g "funcion" "funciones" >}} que habíamos creado en el tema 5. En cambio, los métodos (funciones) que pertenecen a nuestros objetos no los estamos declarando como "static". Vamos a ver el motivo:
 
-- La palabra "static" delante de un atributo (una variable) de una clase, indica que es una "variable de clase", es decir, que su valor es el mismo para todos los objetos de la clase. Por ejemplo, si hablamos de coches convencionales, podríamos suponer que el atributo "numeroDeRuedas" va a tener el valor 4 para cualquier objeto que pertenezca a esa clase (cualquier coche). Por eso, se podría declarar como "static". En el mundo real, esto de que todos los objetos de una clase tengan exactamente el mismo valor para una propiedad es muy poco habitual, y por eso casi nunca usaremos atributos "static" en programas orientados a objetos (por ejemplo, no todos los coches que podamos encontrar tendrán 4 ruedas, aunque esa sea la cantidad más frecuente, al igual que podemos encontrar animales que no tengan cuatro patas o dos ojos, aunque sean casos excepcionales).
+- La palabra "static" delante de un atributo (una {{< g "variable" "variable" >}}) de una clase, indica que es una "variable de clase", es decir, que su valor es el mismo para todos los objetos de la clase. Por ejemplo, si hablamos de coches convencionales, podríamos suponer que el atributo "numeroDeRuedas" va a tener el valor 4 para cualquier objeto que pertenezca a esa clase (cualquier coche). Por eso, se podría declarar como "static". En el mundo real, esto de que todos los objetos de una clase tengan exactamente el mismo valor para una propiedad es muy poco habitual, y por eso casi nunca usaremos atributos "static" en programas orientados a objetos (por ejemplo, no todos los coches que podamos encontrar tendrán 4 ruedas, aunque esa sea la cantidad más frecuente, al igual que podemos encontrar animales que no tengan cuatro patas o dos ojos, aunque sean casos excepcionales).
 - Por otra parte, si un método (una función) está precedido por la palabra "static", indica que es un "método de clase", es decir, un método que se podría usar sin necesidad de declarar ningún objeto de la clase. Por ejemplo, podemos crear una clase "Hardware" que represente una consola básica, y podemos crear en ella una función "BorrarPantalla" que se pueda utilizar sin necesidad de crear primero un objeto perteneciente a esa clase, así:
 
 **Ejemplo_06_10a.cs**
@@ -1181,7 +1181,7 @@ class Ejemplo_06_10b
 
 ## 6.11. Arrays de objetos {#sec-6-11}
 
-Es muy frecuente que no nos baste con tener un único objeto de una clase, sino que necesitemos manipular varios objetos pertenecientes a la misma clase. En ese caso, podemos almacenar todos ellos en un "array".
+Es muy frecuente que no nos baste con tener un único objeto de una clase, sino que necesitemos manipular varios objetos pertenecientes a la misma clase. En ese caso, podemos almacenar todos ellos en un "{{< g "array" "array" >}}".
 
 Deberemos usar "new" **dos veces**: primero para reservar memoria para el array, y luego para cada uno de los elementos. Por ejemplo, podríamos partir del ejemplo del apartado 6.8 y crear un array de 5 perros así:
 
@@ -1339,7 +1339,7 @@ Si los objetos tienen otros métodos, no sólo el constructor, quizá no funcion
 
 ## 6.12. Funciones virtuales. La palabra "override" {#sec-6-12}
 
-En el ejemplo anterior hemos visto cómo crear un array de objetos, usando sólo la clase base en el momento de definirlo, pero insertando realmente objetos de cada una de las clases derivadas, y hemos comprobado que los constructores se llaman correctamente... pero con los métodos podemos encontrar problemas.
+En el ejemplo anterior hemos visto cómo crear un {{< g "array" "array" >}} de {{< g "clase" "objetos" >}}, usando sólo la clase base en el momento de definirlo, pero insertando realmente objetos de cada una de las clases derivadas, y hemos comprobado que los {{< g "constructor" "constructores" >}} se llaman correctamente... pero con los métodos podemos encontrar problemas.
 
 Vamos a verlo con un ejemplo que, en vez de tener constructores, va a tener un único método "Hablar", que se redefinirá en cada una de las clases hijas, y después comentaremos qué ocurre al ejecutarlo y cómo solucionarlo:
 
@@ -1412,7 +1412,7 @@ class Gato: Animal
 }
 ```
 
-(Recuerda que, como vimos en el apartado 6.4, ese "**new**" que aparece en "new void Hablar" sirve simplemente para anular un "warning" del compilador, que nos decía algo como "estás redefiniendo este método; añade la palabra new para indicar que eso es lo que deseas". Por tanto, añadir esa palabra “new” al comienzo de cada función equivale a un "sí, sé que estoy redefiniendo este método").
+(Recuerda que, como vimos en el apartado 6.4, ese "**new**" que aparece en "new {{< g "void" "void" >}} Hablar" sirve simplemente para anular un "warning" del compilador, que nos decía algo como "estás redefiniendo este método; añade la palabra new para indicar que eso es lo que deseas". Por tanto, añadir esa palabra “new” al comienzo de cada {{< g "funcion" "función" >}} equivale a un "sí, sé que estoy redefiniendo este método").
 
 La salida de este programa es:
 
@@ -1454,7 +1454,7 @@ Generalmente, no será esto lo que deseemos. Sería interesante que no fuera nec
 
 Para conseguir este comportamiento, debemos **indicar** a nuestro compilador que el método "Hablar" que se usa en la clase Animal **quizá sea** **redefinido** por otras clases hijas, y que, en ese caso, debe prevalecer lo que indiquen las clases hijas.
 
-La forma de conseguirlo es declarar ese método "Hablar" como "**virtual**" (para indicar al compilador que ese método probablemente será redefinido en las subclases), y emplear en las clases hijas la palabra "**override**" en vez de "new" (para dejar claro que debe reemplazar al método "virtual" original), así:
+La forma de conseguirlo es declarar ese método "Hablar" como "**{{< g "virtual" "virtual" >}}**" (para indicar al compilador que ese método probablemente será redefinido en las subclases), y emplear en las clases hijas la palabra "**override**" en vez de "new" (para dejar claro que debe reemplazar al método "virtual" original), así:
 
 **Ejemplo_06_12b.cs**
 
@@ -1534,7 +1534,7 @@ Guau! Miauuu Estoy comunicándome... Guau! Miauuu Estoy comunicándome...
 > **Ejercicios propuestos:**
 >
 > - (6.12.1) Crea una versión ampliada del ejercicio 6.5.1 (Persona, PersonaInglesa, etc.), en la que se cree un único array que contenga personas de varios tipos y todos saluden correctamente usando `virtual` y `override`.
-> - (6.12.2) Crea una variante del ejercicio 6.11.4 (array de `Trabajador` y derivadas), en la que exista un método `Saludar` declarado como `virtual` en `Trabajador` y sobrescrito con `override` en todas las clases hijas, recorriendo el array desde `Main` para comprobar el polimorfismo.
+> - (6.12.2) Crea una variante del ejercicio 6.11.4 (array de `Trabajador` y derivadas), en la que exista un método `Saludar` declarado como `virtual` en `Trabajador` y sobrescrito con `override` en todas las clases hijas, recorriendo el array desde `Main` para comprobar el {{< g "polimorfismo" "polimorfismo" >}}.
 > - (6.12.3) Amplía el esqueleto de ConsoleInvaders (6.11.6) declarando `Dibujar()` como `virtual` en `Sprite` y sobrescribiéndolo con `override` en cada subclase de `Enemigo` y en `Nave` para que cada tipo de enemigo se muestre con su imagen y de un color distinto (nota: para cambiar el color puedes usar `Console.ForegroundColor = ConsoleColor.Green;` antes de escribir y `Console.ResetColor();` al terminar). La nave que maneja el usuario debe ser blanca.
 
 ## 6.13. El método "ToString" {#sec-6-13}
@@ -1579,11 +1579,11 @@ class Ejemplo_06_13a
 > **Ejercicios propuestos:**
 >
 > - (6.13.1) Crea una clase Persona, con atributos "nombre" y "apellidos", incluye un constructor que permita dar valores a ambos y un ToString que devuelva primero los apellidos, luego una coma y después el nombre.
-> - (6.13.2) Amplía el proyecto Libro (ejercicio 6.11.5): tanto la clase `Documento` como la clase `Libro` sobrescribirán `ToString()` para devolver una cadena de texto formada por título, autor y ubicación separados por guiones (añadiendo además el número de páginas en `Libro`). Crea una clase `Articulo` (heredando de `Documento`) que añada el campo `procedencia`, su constructor `Articulo(autor, titulo, ubicacion, procedencia)` y su propio `ToString()` incluyendo la procedencia. El cuerpo del programa permitirá añadir Artículos o Libros (no documentos genéricos) y la opción de mostrar datos llamará a `ToString()`. Recuerda usar `public override string ToString()` en las tres clases (no hace falta `virtual` porque `Object.ToString()` ya lo es).
+> - (6.13.2) Amplía el proyecto Libro (ejercicio 6.11.5): tanto la clase `Documento` como la clase `Libro` sobrescribirán `ToString()` para devolver una {{< g "string" "cadena de texto" >}} formada por título, autor y ubicación separados por guiones (añadiendo además el número de páginas en `Libro`). Crea una clase `Articulo` (heredando de `Documento`) que añada el campo `procedencia`, su constructor `Articulo(autor, titulo, ubicacion, procedencia)` y su propio `ToString()` incluyendo la procedencia. El cuerpo del programa permitirá añadir Artículos o Libros (no documentos genéricos) y la opción de mostrar datos llamará a `ToString()`. Recuerda usar `public override string ToString()` en las tres clases (no hace falta `virtual` porque `Object.ToString()` ya lo es).
 
 ## 6.14. El operador "is" {#sec-6-14}
 
-En los arrays polimórficos (formados por varios objetos de distintas subclases), nos puede llegar a interesar saber de qué tipo concreto es cada uno de los objetos. Es una funcionalidad de la que no se debe abusar, porque el uso de "if" o "switch" para aplicar lógicas distintas según el tipo de objeto del que se trate va en contra de las pautas básicas de la programación orientada a objetos: es preferible emplear funciones que se llamen igual, pero se comporten de manera distinta según de qué subclase se trata, para que la lógica del programa principal sea más fácil de extender y menos susceptible a cambios en las clases auxiliares.
+En los arrays polimórficos (formados por varios objetos de distintas subclases), nos puede llegar a interesar saber de qué tipo concreto es cada uno de los objetos. Es una funcionalidad de la que no se debe abusar, porque el uso de "if" o "switch" para aplicar lógicas distintas según el tipo de objeto del que se trate va en contra de las pautas básicas de la programación {{< g "poo" "orientada a objetos" >}}: es preferible emplear funciones que se llamen igual, pero se comporten de manera distinta según de qué subclase se trata, para que la lógica del programa principal sea más fácil de extender y menos susceptible a cambios en las clases auxiliares.
 
 Aun así, podemos crear una primera variante del ejemplo de los perros y los gatos, que emplee el operador "is" para comprobar si un objeto es de un cierto tipo:
 
@@ -1748,7 +1748,7 @@ public RectanguloRelleno (int x, int y )
 }
 ```
 
-(Si no hacemos esto, el constructor de RectanguloRelleno se basaría **en el** **constructor sin parámetros** de Rectangulo, en vez de hacerlo en el que tiene x e y como parámetros).
+(Si no hacemos esto, el constructor de RectanguloRelleno se basaría **en el** **constructor sin {{< g "parametro" "parámetros" >}}** de Rectangulo, en vez de hacerlo en el que tiene x e y como parámetros).
 
 > **Ejercicios propuestos:**
 >
@@ -1760,7 +1760,7 @@ public RectanguloRelleno (int x, int y )
 
 ## 6.16. La palabra "this": el objeto actual {#sec-6-16}
 
-Podemos hacer referencia al objeto que estamos usando, con "this". Un primer uso es dar valor a los atributos, incluso si los parámetros tienen el mismo nombre que éstos:
+Podemos hacer referencia al {{< g "clase" "objeto" >}} que estamos usando, con "this". Un primer uso es dar valor a los atributos, incluso si los {{< g "parametro" "parámetros" >}} tienen el mismo nombre que éstos:
 
 **Ejemplo C#**
 
@@ -1838,7 +1838,7 @@ public void MoverA (int nuevaX, int nuevaY)
 }
 ```
 
-Pero "this" tiene también otros usos. Por ejemplo, podemos crear un **constructor** a partir de otro que tenga distintos parámetros:
+Pero "this" tiene también otros usos. Por ejemplo, podemos crear un **{{< g "constructor" "constructor" >}}** a partir de otro que tenga distintos parámetros:
 
 **Ejemplo C#**
 
@@ -1971,7 +1971,7 @@ class Jugador2 : Jugador
 }
 ```
 
-Cuando lanzamos este programa, se queda "bloqueado" un instante, hasta terminar finalmente lanzando una **excepción de desbordamiento de pila** (Stack Overflow), porque estamos creando una recursividad indirecta sin fin: el jugador1 crea un jugador2, éste crea un nuevo jugador1 (en vez de utilizar el ya existente), que a su vez crea un nuevo jugador2 y así sucesivamente, hasta finalmente desbordar la zona de memoria que está reservada para llamadas recursivas.
+Cuando lanzamos este programa, se queda "bloqueado" un instante, hasta terminar finalmente lanzando una **{{< g "excepcion" "excepción" >}} de {{< g "desbordamiento" "desbordamiento" >}} de pila** (Stack Overflow), porque estamos creando una {{< g "recursividad" "recursividad" >}} indirecta sin fin: el jugador1 crea un jugador2, éste crea un nuevo jugador1 (en vez de utilizar el ya existente), que a su vez crea un nuevo jugador2 y así sucesivamente, hasta finalmente desbordar la zona de memoria que está reservada para llamadas recursivas.
 
 Una alternativa mucho menos peligrosa (pero que, a cambio, complica el programa principal), es que sea el programa principal el que indique a cada jugador quién es su adversario:
 
@@ -2065,7 +2065,7 @@ Hay que recordar que, en general, **cuando** **una clase contiene a otras**, la 
 
 Eso que hemos encontrado en los últimos ejemplos, en los que la clase "Juego" contenía dos objetos de tipo "Jugador", o bien la clase "Jugador" contenía a su vez información sobre otro jugador (su adversario), es un ejemplo de lo que se conoce como asociación de objetos: cuando un objeto contiene como atributos otros objetos de otros tipos (o quizá del mismo).
 
-Se trata de una relación del tipo "tiene un", al contrario que la herencia, que es una relación de tipo "es un". Como ya vimos en los ejemplos de diagramas del apartado 6.1, se suele representar como una línea que enlaza ambas clases, y que incluye un rombo hueco en el lado de la clase contenedora.
+Se trata de una relación del tipo "tiene un", al contrario que la {{< g "herencia" "herencia" >}}, que es una relación de tipo "es un". Como ya vimos en los ejemplos de diagramas del apartado 6.1, se suele representar como una línea que enlaza ambas clases, y que incluye un rombo hueco en el lado de la clase contenedora.
 
 Además, será importante tener en cuenta la "cardinalidad": cuantos objetos contiene. Por ejemplo, podemos plantear una asociación entre autores y libros, asumiendo que cada autor puede tener varios libros, pero cada libro sólo pertenece a un autor (algo que no ocurre en el mundo real, pero que nos permitirá simplificar el ejemplo). Así, un programa simple con una clase Autor, una clase Libro y relaciones entre ellas podría ser:
 
@@ -2161,13 +2161,13 @@ class Libro
 
 Apartado elaborado por Nacho Iborra.
 
-Existen otros conceptos algo más avanzados y particulares que conviene conocer, ya que están presentes también en otros lenguajes de programación, como Java, y permiten dotar a las aplicaciones de ciertas concreciones o particularidades imposibles de obtener con la herencia "clásica". Es el caso, entre otros, de las clases abstractas, clases selladas y las interfaces.
+Existen otros conceptos algo más avanzados y particulares que conviene conocer, ya que están presentes también en otros lenguajes de programación, como Java, y permiten dotar a las aplicaciones de ciertas concreciones o particularidades imposibles de obtener con la herencia "clásica". Es el caso, entre otros, de las {{< g "abstracta" "clases abstractas" >}}, clases selladas y las interfaces.
 
 ### 6.18.1. Clases abstractas {#sec-6-18-1}
 
 Las clases abstractas se emplean para definir clases incompletas, es decir, con parte de su código pendiente de implementar más adelante. Por lo tanto, parece lógico pensar que no deberíamos poder crear objetos de esas clases, ya que tendrían su funcionalidad incompleta o reducida, y así ocurre.
 
-Una clase abstracta tiene las siguientes propiedades principales:
+Una clase abstracta tiene las siguientes {{< g "propiedad" "propiedades" >}} principales:
 
 - No se pueden instanciar, es decir, no podemos crear un objeto directamente a partir de esa clase. Por ejemplo, si la clase *A* es abstracta, no podemos hacer *new A(...)*. Sin embargo, sí pueden tener constructores, que servirán como base para las subclases.
 - Pueden tener elementos abstractos (por implementar), pero no es necesario para que sean abstractas.
@@ -2212,7 +2212,7 @@ class Perro : Animal
 }
 ```
 
-Se puede observar que, para implementar el método abstracto de la clase base, hay que redefinirlo (*override*). De lo contrario obtendremos un error de compilación que indicará que la subclase no implementa el método abstracto heredado.
+Se puede observar que, para implementar el método abstracto de la clase base, hay que redefinirlo (*{{< g "virtual" "override" >}}*). De lo contrario obtendremos un error de compilación que indicará que la subclase no implementa el método abstracto heredado.
 
 #### 6.18.1.1. Clases abstractas a partir de otras {#sec-6-18-1-1}
 
@@ -2280,7 +2280,7 @@ De esta forma, no podremos tener objetos de tipo *Animal*, sino creados a partir
 
 ### 6.18.2. Interfaces {#sec-6-18-2}
 
-Una interfaz es un elemento propio de la programación orientada a objetos que permite definir un conjunto de métodos pendientes de implementar. De esta forma, cualquier clase que quiera heredar esa interfaz, debe implementar los métodos que contiene.
+Una interfaz es un elemento propio de la programación {{< g "poo" "orientada a objetos" >}} que permite definir un conjunto de métodos pendientes de implementar. De esta forma, cualquier clase que quiera heredar esa interfaz, debe implementar los métodos que contiene.
 
 La utilidad de este elemento puede no quedar muy clara con esta definición, pero pensemos en un ejemplo práctico. Imaginemos que queremos definir un conjunto de figuras geométricas: cuadrados, círculos, etc, y queremos que para todas ellas se puedan obtener algunos datos, como por ejemplo el área o el perímetro de las figuras. Si nos queremos asegurar de que para cualquier figura geométrica se pueda calcular su área y su perímetro, tenemos dos opciones:
 
@@ -2301,7 +2301,7 @@ interface IFiguraGeometrica
 }
 ```
 
-Observemos que los métodos de la interfaz no tienen modificador de acceso (*public, private*), ya que eso será definido en las clases que la implementen. Ahora podemos definir una clase que herede de esa interfaz. En realidad, cuando heredamos de una interfaz no estamos heredando realmente, sino **implementando** la interfaz, aunque la forma de expresar en C# que una clase implementa una interfaz es la misma que para la herencia: se define la clase, dos puntos y después el nombre de la interfaz a implementar. Si por ejemplo creamos la clase *Cuadrado* y hacemos que implemente la interfaz anterior, quedaría algo así:
+Observemos que los métodos de la interfaz no tienen modificador de acceso (*public, {{< g "visibilidad" "private" >}}*), ya que eso será definido en las clases que la implementen. Ahora podemos definir una clase que herede de esa interfaz. En realidad, cuando heredamos de una interfaz no estamos heredando realmente, sino **implementando** la interfaz, aunque la forma de expresar en C# que una clase implementa una interfaz es la misma que para la herencia: se define la clase, dos puntos y después el nombre de la interfaz a implementar. Si por ejemplo creamos la clase *Cuadrado* y hacemos que implemente la interfaz anterior, quedaría algo así:
 
 **Ejemplo C#**
 
@@ -2405,7 +2405,7 @@ class Cuadrado : ClaseBaseAHeredar, IFiguraGeometrica, IDibujable
     ...
 ```
 
-Existen varias **interfaces ya definidas** como parte del propio lenguaje C#. Por ejemplo, existe una interfaz *IComparable*, que permite indicar cómo se deben comparar dos objetos de cualquier clase, de modo que se puedan ordenar objetos de clases que no sean sencillas. Por ejemplo, de la siguiente forma podemos ordenar un array de números enteros:
+Existen varias **interfaces ya definidas** como parte del propio lenguaje C#. Por ejemplo, existe una interfaz *IComparable*, que permite indicar cómo se deben comparar dos objetos de cualquier clase, de modo que se puedan ordenar objetos de clases que no sean sencillas. Por ejemplo, de la siguiente forma podemos ordenar un {{< g "array" "array" >}} de números enteros:
 
 **Ejemplo_06_18a.cs**
 
@@ -2427,7 +2427,7 @@ class Ejemplo_06_18a
 }
 ```
 
-Y los cambios para ordenar un array de struct se reducirían a decir que debe implementar la interfaz *IComparable* y a crear un método *CompareTo*, que indica cual va a ser el criterio de comparación (por ejemplo, en el caso de los libros podríamos comparar por el título):
+Y los cambios para ordenar un array de {{< g "struct" "struct" >}} se reducirían a decir que debe implementar la interfaz *IComparable* y a crear un método *CompareTo*, que indica cual va a ser el criterio de comparación (por ejemplo, en el caso de los libros podríamos comparar por el título):
 
 **Ejemplo_06_18b.cs**
 
@@ -2512,7 +2512,7 @@ class Ejemplo_06_18c
 
 ### 6.18.3. Polimorfismo con clases abstractas o interfaces {#sec-6-18-3}
 
-De la misma forma que con clases normales, podemos utilizar polimorfismo con clases abstractas o con interfaces, con la salvedad de que no podremos tener objetos propios de esa clase abstracta o de la interfaz, sino siempre de sus subtipos.
+De la misma forma que con clases normales, podemos utilizar {{< g "polimorfismo" "polimorfismo" >}} con clases abstractas o con interfaces, con la salvedad de que no podremos tener objetos propios de esa clase abstracta o de la interfaz, sino siempre de sus subtipos.
 
 Por ejemplo, basándonos en los ejemplos anteriores, podríamos tener un array de FigurasGeométricas, o de Animales, y que en cada posición hubiera un subtipo determinado.
 
@@ -2554,7 +2554,7 @@ sealed class Prueba
 }
 ```
 
-En la práctica, existen algunas clases selladas que utilizamos habitualmente. Por ejemplo, la clase *String* para manejar cadenas de texto es una clase sellada. También en Java, donde el hecho de que un elemento esté sellado o sea inmutable se especifica con la palabra *final*.
+En la práctica, existen algunas clases selladas que utilizamos habitualmente. Por ejemplo, la clase *String* para manejar {{< g "string" "cadenas de texto" >}} es una clase sellada. También en Java, donde el hecho de que un elemento esté sellado o sea inmutable se especifica con la palabra *final*.
 
 #### 6.18.4.1. Ventajas de una clase sellada {#sec-6-18-4-1}
 
@@ -2581,22 +2581,22 @@ En la práctica, existen algunas clases selladas que utilizamos habitualmente. P
 
 ## 6.19. Proyectos completos propuestos (ampliación) {#sec-6-19}
 
-La mejor forma de aplicar todos los conocimientos sobre clases y de ponerlos a prueba es crear algún proyecto de una cierta complejidad, que incluya diferentes clases, herencia, arrays de objetos, comunicación entre dichos objetos, etc. Aquí tienes unos cuantos ejercicios propuestos, sin solución (y para los que además no existirá una solución única):
+La mejor forma de aplicar todos los conocimientos sobre {{< g "clase" "clases" >}} y de ponerlos a prueba es crear algún proyecto de una cierta complejidad, que incluya diferentes clases, {{< g "herencia" "herencia" >}}, {{< g "array" "arrays" >}} de objetos, comunicación entre dichos objetos, etc. Aquí tienes unos cuantos ejercicios propuestos, sin solución (y para los que además no existirá una solución única):
 
 > **Ejercicios propuestos:**
 >
-> - (6.19.1) Crea un proyecto "SistemaDomotico", que simule un sistema domótico para automatizar ciertas funciones en una casa: apertura y cierre de ventanas y puertas, encendido de calefacción, etc. Además de esos elementos físicos de la casa, también existirá un panel de control, desde el que el usuario podría controlar el resto de elementos, así como programar el comportamiento del sistema (por ejemplo, subir una persiana inmediatamente o hacer que la calefacción se encienda todos los días desde las 19h hasta las 23h, a una cierta temperatura).
-> - (6.19.2) Completa el proyecto "Libro" (ejercicio 6.15.4), añadiendo en `Documento` un método `virtual bool Contiene(string texto)` que devuelva `true` si `texto` aparece en el título o en el autor, y sobrescríbelo con `override` en `Articulo` (apoyándote en `base.Contiene(texto)`) para comprobar también la procedencia. El `Main` deberá permitir al usuario realizar búsquedas sobre el array de documentos aprovechando este polimorfismo.
+> - (6.19.1) Crea un proyecto "SistemaDomotico", que simule un sistema domótico para automatizar ciertas {{< g "funcion" "funciones" >}} en una casa: apertura y cierre de ventanas y puertas, encendido de calefacción, etc. Además de esos elementos físicos de la casa, también existirá un panel de control, desde el que el usuario podría controlar el resto de elementos, así como programar el comportamiento del sistema (por ejemplo, subir una persiana inmediatamente o hacer que la calefacción se encienda todos los días desde las 19h hasta las 23h, a una cierta temperatura).
+> - (6.19.2) Completa el proyecto "Libro" (ejercicio 6.15.4), añadiendo en `Documento` un método `virtual bool Contiene(string texto)` que devuelva `true` si `texto` aparece en el título o en el autor, y sobrescríbelo con `override` en `Articulo` (apoyándote en `base.Contiene(texto)`) para comprobar también la procedencia. El `Main` deberá permitir al usuario realizar búsquedas sobre el array de documentos aprovechando este {{< g "polimorfismo" "polimorfismo" >}}.
 > - (6.19.3) Añade al proyecto "Libro" cualquier otra funcionalidad que te parezca interesante, como la de modificar datos, borrarlos u ordenarlos (para ordenarlos con `Array.Sort` puedes hacer que `Documento` implemente `IComparable<Documento>`, tal como viste en el apartado 6.18.2).
 > - (6.19.4) Crea en el proyecto "Libro" una clase ListaDeDocumentos, que oculte a Main los detalles de que internamente se trata de un array: deberá permitir opciones como añadir un documento, obtener los datos de uno de ellos, buscar entre la lista de todos ellos, etc. Los detalles de diseño quedan a tu criterio. Por ejemplo, puedes hacer que la búsqueda devuelva un array con los números de ficha encontrados, o un array con el contenido de esas fichas, o el contenido de la siguiente ficha que cumpla con esos criterios (en ese caso, quizá te interese distinguir entre un método "BuscarPrimero", que localice la primera aparición, y otro "BuscarSiguiente" que trate de encontrar a partir de la posición actual).
-> - (6.19.5) Amplía el esqueleto de ConsoleInvaders (6.16.4), con una nueva clase "BloqueDeEnemigos", que será la que contenga el array de 3x10 enemigos, de modo que se simplifique la lógica de la clase Partida. Esta clase tendrá un método Dibujar, que mostrará todo el array en pantalla, y un método Mover, que moverá todo el bloque hacia la derecha y la izquierda de forma alternativa (comprobando la X mínima y máxima de los enemigos del bloque para invertir la dirección al llegar a los bordes). En cada pasada por el bucle de juego deberás llamar a Mover, de modo que los enemigos permanecerán quietos si nuestra nave no se mueve, y se moverán cuando pulsemos las teclas para desplazar nuestra nave.
+> - (6.19.5) Amplía el esqueleto de ConsoleInvaders (6.16.4), con una nueva clase "BloqueDeEnemigos", que será la que contenga el array de 3x10 enemigos, de modo que se simplifique la lógica de la clase Partida. Esta clase tendrá un método Dibujar, que mostrará todo el array en pantalla, y un método Mover, que moverá todo el bloque hacia la derecha y la izquierda de forma alternativa (comprobando la X mínima y máxima de los enemigos del bloque para invertir la dirección al llegar a los bordes). En cada pasada por el {{< g "bucle" "bucle" >}} de juego deberás llamar a Mover, de modo que los enemigos permanecerán quietos si nuestra nave no se mueve, y se moverán cuando pulsemos las teclas para desplazar nuestra nave.
 > - (6.19.6) Amplía la versión 6.19.5 de ConsoleInvaders para que los enemigos se muevan "solos". La forma es no hacer siempre "Console.ReadKey();", que deja el programa bloqueado hasta que se pulse una tecla, sino mirar el teclado sólo cuando haya teclas disponibles, lo que se puede saber con "if (Console.KeyAvailable)" (verás más herramientas de consola en el Tema 9). El juego irá demasiado rápido si no fuerzas una pausa (por ejemplo, de 100 milisegundos) al final de cada pasada por el bucle principal, para lo que puedes usar "`Thread.Sleep(100);`" (que necesita al principio del programa "`using System.Threading;`" y que veremos con más detalle más adelante). **Mejora anti-parpadeo (borrado selectivo):** al redibujar de forma continua notarás parpadeo si mantienes `Console.Clear()` dentro del bucle; para evitarlo, añade un método `Borrar()` en `Sprite` que escriba `new string(' ', imagen.Length)` en la posición actual `(x, y)`, haz `Console.Clear()` una sola vez al iniciar la partida y sigue el ciclo *Borrar posición anterior → Mover → Dibujar* (acordándote en los pasos siguientes de llamar también a `Borrar()` justo antes de desactivar un sprite al llegar a un borde o tras una colisión).
 > - (6.19.7) Añade un atributo `protected bool activo` (inicialmente `true`, con su propiedad `Activo`) a la clase `Sprite` de forma que `Dibujar()` solo dibuje los sprites activos. A continuación, crea una clase `Disparo` (que herede de `Sprite`) en ConsoleInvaders: cuando el usuario pulse Espacio, se activará encima de la nave y se moverá hacia arriba hasta desaparecer por la parte superior de la pantalla. Existirá un único disparo, inicialmente desactivado (`activo = false`), no se podrá volver a disparar mientras esté activo y volverá a desactivarse al alcanzar el borde superior.
-> - (6.19.8) En ConsoleInvaders, crea un método "ColisionaCon" en la clase Sprite, que reciba otro Sprite como parámetro y devuelva el valor booleano "true" si ambos sprites están **activos** y "chocando", o "false" en caso contrario (si alguno tiene `activo == false`, no puede colisionar). Tendrás que pensar qué relación habrá entre sus coordenadas X e Y de consola (teniendo en cuenta el ancho en caracteres de cada sprite) para que "choquen".
+> - (6.19.8) En ConsoleInvaders, crea un método "ColisionaCon" en la clase Sprite, que reciba otro Sprite como {{< g "parametro" "parámetro" >}} y devuelva el valor {{< g "booleano" "booleano" >}} "true" si ambos sprites están **activos** y "chocando", o "false" en caso contrario (si alguno tiene `activo == false`, no puede colisionar). Tendrás que pensar qué relación habrá entre sus coordenadas X e Y de consola (teniendo en cuenta el ancho en caracteres de cada sprite) para que "choquen".
 > - (6.19.9) En ConsoleInvaders, crea una clase `Ovni` que herede de `Sprite` (o de `Enemigo`, llamando a `: base(x, y)`) y que comience desactivada (`activo = false`). Su método `Mover` hará que avance hacia la derecha si está activo (desactivándose al salir por el borde derecho) o, en caso contrario, generará un número al azar con `Random` para decidir si debe activarse en la parte superior izquierda.
 > - (6.19.10) En ConsoleInvaders, añade una clase "Marcador", que almacene y muestre en la parte superior de la pantalla la puntuación actual (inicialmente 0) y la cantidad de vidas restantes (que por ahora será 3), con métodos como `IncrementarPuntos(int puntos)` y `RestarVida()`.
 > - (6.19.11) En ConsoleInvaders, comprueba colisiones entre el disparo y el Ovni. Si hay colisión, ambos se desactivarán (`Activo = false`) y se sumarán 50 puntos en el `Marcador`.
 > - (6.19.12) En ConsoleInvaders, comprueba colisiones entre el disparo y el bloque de enemigos. Si el disparo toca algún enemigo activo, ambos se desactivarán y el jugador sumará puntos en el `Marcador` (10 puntos por enemigo, o 10/20/30 según el tipo de enemigo como en el apartado 6.1).
 > - (6.19.13) En ConsoleInvaders, añade la posibilidad de que algunos enemigos al azar puedan disparar (sus disparos "van hacia abajo"; piensa si crear una nueva clase o ampliar las funcionalidades de la clase Disparo que ya tienes). Ajusta la frecuencia de disparos, de modo que el juego continúe siendo jugable. Si uno de esos disparos impacta con la nave, se perderá una vida y el disparo desaparecerá. Si se pierden las 3 vidas, acaba la partida y se volverá a la pantalla de presentación.
-> - (6.19.14) En ConsoleInvaders, crea la estructura que sea necesaria para almacenar las "mejores puntuaciones" (por ejemplo un array de enteros, o de "struct" si también vas a pedir su nombre al usuario), que se actualizarán al terminar cada partida y se mostrarán en la pantalla de bienvenida.
+> - (6.19.14) En ConsoleInvaders, crea la estructura que sea necesaria para almacenar las "mejores puntuaciones" (por ejemplo un array de enteros, o de "{{< g "struct" "struct" >}}" si también vas a pedir su nombre al usuario), que se actualizarán al terminar cada partida y se mostrarán en la pantalla de bienvenida.
 > - (6.19.15) En ConsoleInvaders, añade las "torres defensivas", que protegen al jugador y que se van rompiendo poco a poco cada vez que un disparo (del jugador o de los enemigos) impacta con ellas.
