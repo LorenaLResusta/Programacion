@@ -1,5 +1,5 @@
 +++
-title = "Apuntes"
+title = "Teoría"
 weight = 1
 +++
 
@@ -18,10 +18,6 @@ Por ejemplo, un programa que simplemente guardara un valor `2` en la posición d
 ```
 
 Prácticamente ilegible. Por eso, en la práctica se emplean lenguajes más parecidos al lenguaje humano, llamados **lenguajes de alto nivel**. Normalmente son muy parecidos al idioma inglés, aunque siguen unas reglas mucho más estrictas.
-
-> **Ejercicios propuestos:**
->
-> - (1.1.1.1) Hay fragmentos del anterior programa en código máquina que sí se podrían llegar a entender si los analizas con atención. Con la ayuda de alguna calculadora que sea capaz de convertir números en el sistema binario a números en el sistema decimal (la propia calculadora de Windows puede ser suficiente), mira cuál de los bloques de 4 cifras anteriores equivale al número `2` (el valor que se deseaba guardar) y cuál equivale al número `1` (la posición de memoria en la que se deseaba guardar ese valor).
 
 ### 1.1.2. Lenguajes de alto nivel y de bajo nivel {#sec-1-1-2}
 
@@ -128,10 +124,6 @@ Resulta bastante más difícil de seguir, y aun así todavía no es lo que el or
 
 > **Nota:** los colores de los ejemplos anteriores (resaltado de sintaxis) son una ayuda que proporcionan los entornos de programación para que nos resulte más fácil leer el código y detectar errores. Los colores concretos dependen del entorno de desarrollo utilizado y suelen ser personalizables por el usuario.
 
-> **Ejercicios propuestos:**
->
-> - (1.1.2.1) Analiza el programa que está escrito en lenguaje C#. ¿Qué cambio esperas que se deba realizar para escribir `"Hasta luego"` en vez de `"Hola"`?
-
 ### 1.1.3. Ensambladores, compiladores e intérpretes {#sec-1-1-3}
 
 Las órdenes que nosotros hemos escrito (lo que se conoce como **programa fuente**) deben convertirse a lo que el ordenador comprende (obteniendo un **programa ejecutable**).
@@ -155,13 +147,6 @@ En principio un intérprete es más sencillo que un compilador, por lo que eran 
 Actualmente existe una alternativa intermedia entre compilador e intérprete: lenguajes que no se compilan a un ejecutable ligado a un ordenador concreto, sino a un ejecutable «genérico» capaz de funcionar en distintos sistemas siempre que exista una **máquina virtual** capaz de entenderlo. Es la idea que aplica Java (ficheros fuente `.java` compilados a `.class` ejecutados sobre la máquina virtual Java). A cambio, esa capa intermedia suele hacer que el programa sea algo más lento que su equivalente compilado de forma nativa.
 
 Esta misma idea se sigue en **C#**, que se apoya en el entorno de ejecución de la plataforma **.NET** (multiplataforma y de código abierto en sus versiones modernas para Windows, Linux y macOS). Además, en la primera evaluación también podremos compilar programas sencillos de consola mediante el compilador clásico incluido en **.NET Framework** (Windows) o el **proyecto Mono** (Linux) integrados con el editor Geany.
-
-> **Ejercicios propuestos:**
->
-> - (1.1.3.1) Localiza en Internet el intérprete de BASIC llamado Bywater Basic para tu sistema operativo y prueba el primer programa de ejemplo del apartado anterior (también puedes usar un ordenador clásico o un BASIC moderno como Basic256). *(Nota: ejercicio opcional; puedes omitirlo si no encuentras ningún intérprete de BASIC.)*
-> - (1.1.3.2) Localiza en Internet el compilador de Pascal llamado Free Pascal, instálalo y prueba el segundo programa de ejemplo. *(Nota: ejercicio opcional; puedes omitirlo si no deseas instalar software que no volverás a utilizar.)*
-> - (1.1.3.3) Localiza un compilador de C para tu sistema operativo (en Linux o Unix suele estar ya instalado) y prueba el tercer programa de ejemplo. *(Nota: ejercicio opcional.)*
-> - (1.1.3.4) Descarga un intérprete de Python (ya viene preinstalado en Linux) o busca en Internet `"try Python web"` para probarlo desde el navegador, y prueba el quinto programa de ejemplo. *(Nota: ejercicio opcional.)*
 
 ### 1.1.4. Pseudocódigo y algoritmo {#sec-1-1-4}
 
@@ -196,15 +181,7 @@ Fin Si
 
 Como se aprecia en el ejemplo, el pseudocódigo es menos detallado que un lenguaje real y busca concretar las ideas antes que la sintaxis exacta: ese «Conectar con central de cobros» correspondería a muchas instrucciones individuales en cualquier lenguaje de programación.
 
-> **Ejercicios propuestos:**
->
-> - (1.1.4.1) ¿Qué esperas que escriba en pantalla el siguiente pseudocódigo? Localiza en Internet el intérprete de pseudocódigo llamado **PSeInt** y prueba a escribirlo y lanzarlo. *(Nota: ejercicio opcional.)*
->
->   ``` sample-output
->   Proceso EjemploDeSuma
->       Escribir 2+3
->   FinProceso
->   ```
+{{< practicasec "ud01" "p-1-1" >}}
 
 ## 1.2. ¿Qué es C#? ¿Qué entorno usaremos? {#sec-1-2}
 
@@ -222,9 +199,7 @@ Los **pasos** que seguiremos para crear un programa en C# serán:
 
 La mayoría de los entornos actuales permiten realizar los tres pasos desde una única aplicación, donde escribimos, compilamos y depuramos el código en caso de error.
 
-> **Ejercicios propuestos:**
->
-> - (1.2.1) Investiga en qué año se crearon los lenguajes C, C++, Java y C#.
+{{< practicasec "ud01" "p-1-2" >}}
 
 ## 1.3. Escribir un texto en C# {#sec-1-3}
 
@@ -267,10 +242,6 @@ public class Ejemplo_01_03a2
 
 Al principio gran parte de este esqueleto es casi un «acto de fe»; poco a poco iremos detallando el porqué de `static`, `void` y `class`. De momento nos limitaremos a reutilizar esta estructura y rellenar el cuerpo de `Main`.
 
-> **Ejercicio propuesto:**
->
-> - (1.3.1) Crea un programa en C# que te salude por tu nombre (por ejemplo, `"Hola, Nacho"`).
-
 Sólo un par de detalles sintácticos importantes antes de seguir adelante:
 
 - Cada orden de C# debe terminar con un **punto y coma (`;`)**.
@@ -297,6 +268,8 @@ class Ejemplo_01_03c {
 ```
 
 Finalmente, hay que recordar que C# **distingue entre mayúsculas y minúsculas**: `WriteLine` es una orden válida, pero `writeLine`, `WRITELINE` o `Writeline` provocarán un error de compilación.
+
+{{< practicasec "ud01" "p-1-3" >}}
 
 ## 1.4. Cómo probar este programa {#sec-1-4}
 
@@ -368,10 +341,6 @@ En el terminal ejecutaremos tres pasos:
 
 *Compilación con `mcs` y ejecución con `mono` desde el terminal.*
 
-> **Ejercicio propuesto:**
->
-> - (1.4.1.1) Si vas a utilizar Linux, instala el software de desarrollo y después crea y prueba un programa en C# que escriba en pantalla `"Bienvenido a Linux"`.
-
 La forma más cómoda de trabajar durante la 1ª Evaluación es usar **Geany**, un editor ligero que permite compilar y ejecutar desde el propio entorno (instalable desde Synaptic o con `sudo apt install geany`):
 
 ![Editor Geany en Linux con el archivo saludo.cs abierto](01_toma_de_contacto_img/13_geany_linux_editor.png)
@@ -389,10 +358,6 @@ También dispone de un botón **Ejecutar** que lanza el programa en una ventana 
 ![Ventana de terminal abierta por Geany mostrando Hola y Press return to continue](01_toma_de_contacto_img/15_geany_linux_ejecucion.png)
 
 *Ejecución de un programa desde Geany en Linux.*
-
-> **Ejercicio propuesto:**
->
-> - (1.4.1.2) Si vas a utilizar Linux, instala también Geany y crea y prueba un programa en C# que escriba en pantalla `"Bienvenido a Linux y a Geany"`.
 
 ### 
 
@@ -444,10 +409,6 @@ De igual modo, en la casilla **Ejecutar** debe figurar `"%e.exe"` (con comillas,
 ![Consola cmd.exe lanzada desde Geany en Windows mostrando Hola](01_toma_de_contacto_img/34_geany_windows_ejecucion.png)
 
 *Ejecución desde Geany en Windows.*
-
-> **Ejercicio propuesto:**
->
-> - (1.4.2.1) Si vas a utilizar Geany en Windows, descárgalo y configúralo. Después crea y prueba un programa en C# que escriba en pantalla `"Bienvenido a C#"`.
 
 ### 
 
@@ -539,9 +500,7 @@ Visual Studio es muy cómodo para proyectos grandes (autocompletado, depuración
 - Requiere bastantes recursos de disco, memoria RAM y procesador.
 - Obliga a crear un proyecto independiente para cada ejercicio, lo que puede generar decenas de carpetas mientras practicas los primeros temas.
 
-> **Ejercicio propuesto:**
->
-> - (1.4.3.1) Si vas a emplear Visual Studio, instálalo y después crea y prueba un programa en C# que escriba en pantalla `"Bienvenido a Visual Studio"` (recuerda pulsar `Ctrl+F5` para que haga una pausa al final sin necesidad de emplear `ReadLine`).
+{{< practicasec "ud01" "p-1-4" >}}
 
 ## 1.5. Mostrar números enteros en pantalla {#sec-1-5}
 
@@ -563,10 +522,7 @@ class Ejemplo_01_05a
 
 > **Recomendación:** no «copies y pegues» aunque dos ejercicios se parezcan. Volver a teclear cada nuevo ejercicio te ayudará a memorizar las estructuras básicas del lenguaje ahora que estás empezando.
 
-> **Ejercicios propuestos:**
->
-> - (1.5.1) Crea un programa que diga el resultado de sumar `118` y `56`.
-> - (1.5.2) Crea un programa que diga el resultado de sumar `12345` y `67890`.
+{{< practicasec "ud01" "p-1-5" >}}
 
 ## 1.6. Operaciones aritméticas básicas {#sec-1-6}
 
@@ -600,13 +556,6 @@ class Ejemplo_01_06_01a
 > **Nota:** lo habitual es que un programa conste de varias órdenes, que se ejecutan secuencialmente de arriba abajo, una tras otra.
 
 Por ahora nos centraremos en los números enteros. Ten en cuenta que la división de dos números enteros produce otro número entero sin decimales: por ejemplo, `15 / 2` da como resultado `7`. Si necesitaras una división con decimales, al menos uno de los dos operandos debería llevar parte decimal, como en `15.0 / 2` o `15 / 2.0`.
-
-> **Ejercicios propuestos:**
->
-> - (1.6.1.1) Haz un programa que calcule el producto de los números `12` y `13`.
-> - (1.6.1.2) Un programa que calcule la diferencia (resta) entre `321` y `213`.
-> - (1.6.1.3) Un programa que calcule el resultado de dividir `301` entre `3`.
-> - (1.6.1.4) Un programa que calcule el resto de la división de `301` entre `3`.
 
 ### 1.6.2. Orden de prioridad de los operadores {#sec-1-6-2}
 
@@ -657,6 +606,8 @@ class Ejemplo_01_06_03a
 }
 ```
 
+{{< practicasec "ud01" "p-1-6" >}}
+
 ## 1.7. Introducción a las variables: int {#sec-1-7}
 
 En programas reales rara vez trabajamos únicamente con números prefijados: los datos suelen depender de lo que teclee el usuario o de cálculos anteriores. Por eso necesitamos reservar zonas de memoria con nombre donde guardar datos y resultados temporales. A esas zonas de memoria con nombre les llamamos **{{< g "variable" "variables" >}}**.
@@ -672,10 +623,6 @@ int primerNumero;
 ```
 
 Esta orden reserva espacio para un número entero al que nos referiremos como `primerNumero`.
-
-> **Ejercicio propuesto:**
->
-> - (1.7.1.1) Amplía el `Ejemplo_01_06_02a` para declarar tres variables llamadas `n1`, `n2` y `n3`.
 
 ### 1.7.2. Asignación de valores {#sec-1-7-2}
 
@@ -717,11 +664,6 @@ Después ya podemos operar con las variables igual que con los números:
 ```csharp
 suma = primerNumero + segundoNumero;
 ```
-
-> **Ejercicios propuestos:**
->
-> - (1.7.2.1) Amplía el ejercicio 1.7.1.1 para que las tres variables `n1`, `n2` y `n3` estén declaradas en la misma línea y tengan valores iniciales.
-> - (1.7.2.2) Amplía el ejercicio 1.7.2.1 declarando también una variable `suma` y guardando en ella el resultado de sumar `n1`, `n2` y `n3`.
 
 ### 1.7.3. Mostrar el valor de una variable en pantalla {#sec-1-7-3}
 
@@ -781,14 +723,6 @@ La salida producida por este programa será:
 La suma de 234 y 567 es 801
 ```
 
-> **Ejercicios propuestos:**
->
-> - (1.7.3.1) Crea un programa que calcule el producto de los números `121` y `132`, usando variables.
-> - (1.7.3.2) Crea un programa que calcule la suma de `285` y `1396`, usando variables.
-> - (1.7.3.3) Crea un programa que calcule el resto de dividir `3784` entre `16`, usando variables.
-> - (1.7.3.4) Amplía el ejercicio 1.7.2.1 para que se muestre el resultado de la operación `n1 + n2 * n3`.
-> - (1.7.3.5) Amplía el ejercicio 1.7.2.2 para que se muestre la suma de los tres números.
-
 {{< animacion titulo="Una variable es una caja con nombre" alto="230" >}}
 nodos:
   - {id: cod, x: 320, y: 28, t: "int edad;", forma: etiqueta, w: 300, h: 28, c: 1}
@@ -823,6 +757,8 @@ pasos:
     viaje: [{de: var, a: sal, t: "19", c: 3}]
 {{< /animacion >}}
 
+{{< practicasec "ud01" "p-1-7" >}}
+
 ## 1.8. Identificadores {#sec-1-8}
 
 Los nombres de variables (llamados **{{< g "identificador" "identificadores" >}}**) pueden estar formados por letras, números o el símbolo de subrayado (`_`) y deben comenzar siempre por una letra o por un subrayado. No pueden contener espacios intermedios. Además, las vocales acentuadas y la letra `ñ` no son estándar en todos los lenguajes, por lo que debemos evitarlas en los identificadores.
@@ -851,12 +787,7 @@ primernumero = 234; // Error: variable no declarada
 
 el compilador protestará diciendo que no conoce esas variables, porque la declarada se llamaba exactamente `primerNumero`.
 
-> **Ejercicios propuestos:**
->
-> - (1.8.1) Crea un programa que calcule el producto de los números `87` y `94`, usando variables llamadas `numero1` y `numero2`.
-> - (1.8.2) Intenta crear una nueva versión del programa anterior usando esta vez variables llamadas `1numero` y `2numero`, y comprueba qué ocurre al compilar.
-> - (1.8.3) Intenta crear una nueva versión usando variables llamadas `numero 1` y `numero 2`.
-> - (1.8.4) Crea una nueva versión usando esta vez variables llamadas `número1` y `número2` y observa cómo se comporta tu compilador.
+{{< practicasec "ud01" "p-1-8" >}}
 
 ## 1.9. Comentarios {#sec-1-9}
 
@@ -933,9 +864,7 @@ class Ejemplo_01_09b
 
 A partir de ahora nuestros programas comenzarán con un comentario que resuma su objetivo y podrán incluir comentarios intermedios donde ayuden a la lectura.
 
-> **Ejercicio propuesto:**
->
-> - (1.9.1) Crea un programa que convierta una cantidad prefijada de metros (por ejemplo, `3000`) a millas. La equivalencia es `1 milla = 1609 metros`. Usa comentarios donde te parezca adecuado.
+{{< practicasec "ud01" "p-1-9" >}}
 
 ## 1.10. Datos por el usuario: ReadLine {#sec-1-10}
 
@@ -977,12 +906,7 @@ class Ejemplo_01_10a
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (1.10.1) Crea un programa que calcule el producto de dos números introducidos por el usuario.
-> - (1.10.2) Crea un programa que calcule la división de dos números introducidos por el usuario, así como el resto de esa división.
-> - (1.10.3) Suma tres números tecleados por el usuario.
-> - (1.10.4) Pide al usuario una cantidad de «millas náuticas» y muestra la equivalencia en metros, usando: `1 milla náutica = 1852 metros`.
+{{< practicasec "ud01" "p-1-10" >}}
 
 ## 1.11. using System {#sec-1-11}
 
@@ -1040,10 +964,7 @@ class Ejemplo_01_11b
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (1.11.1) Crea una nueva versión del programa que calcula el producto de dos números introducidos por el usuario (1.10.1), empleando `using System`. El programa deberá contener un comentario al principio que recuerde cuál es su objetivo.
-> - (1.11.2) Crea una nueva versión del programa que calcula la división de dos números introducidos por el usuario, así como el resto de esa división (1.10.2), empleando `using System`. Deberás incluir un comentario con tu nombre y la fecha en que has realizado el programa.
+{{< practicasec "ud01" "p-1-11" >}}
 
 ## 1.12. Escribir sin avanzar de línea {#sec-1-12}
 
@@ -1103,20 +1024,4 @@ class Ejemplo_01_12b
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (1.12.1) El usuario tecleará dos números (`a` y `b`), y el programa mostrará el resultado de la operación `(a+b)*(a-b)` y el resultado de la operación `a² - b²`. Ambos resultados se deben mostrar en la misma línea.
->
-> - (1.12.2) Pide al usuario un número y muestra su tabla de multiplicar usando `{0}`, `{1}` y `{2}`. Por ejemplo, si el número es el `3`, debería escribirse algo como:
->
->   ``` sample-output
->   3 x 0 = 0
->   3 x 1 = 3
->   3 x 2 = 6
->   ...
->   3 x 10 = 30
->   ```
->
-> - (1.12.3) Crea una variante del programa anterior que pida al usuario un número y muestre su tabla de multiplicar, pero esta vez sin utilizar `{0}`, `{1}` y `{2}`, sino `Write`.
->
-> - (1.12.4) Crea un programa que convierta de grados Celsius (centígrados) a Kelvin y a Fahrenheit: pedirá al usuario la cantidad de grados centígrados y usará las siguientes fórmulas de conversión: `kelvin = celsius + 273` y `fahrenheit = celsius * 18 / 10 + 32`. Emplea `Write` en vez de `"{0}"` cuando debas mostrar varios datos en la misma línea.
+{{< practicasec "ud01" "p-1-12" >}}

@@ -1,5 +1,5 @@
 +++
-title = "Apuntes"
+title = "Teoría"
 weight = 1
 +++
 
@@ -59,12 +59,6 @@ if (numero > 0)
 ```
 
 Un poco más adelante hablaremos del tamaño recomendado para esas tabulaciones.
-
-> **Ejercicios propuestos:**
->
-> - (2.1.1.1) Crea un programa que pida al usuario un número entero y diga si es par *(pista: habrá que comprobar si el resto que se obtiene al dividir entre dos es cero: `if (x % 2 == 0) ...`)*.
-> - (2.1.1.2) Crea un programa que pida al usuario dos números enteros y diga cuál es el mayor de ellos.
-> - (2.1.1.3) Crea un programa que pida al usuario dos números enteros y diga si el primero es múltiplo del segundo *(pista: igual que en el ejercicio 2.1.1.1, habrá que ver si el resto de la división es cero: `a % b == 0`)*.
 
 ### 2.1.2. if y sentencias compuestas {#sec-2-1-2}
 
@@ -130,10 +124,6 @@ class Ejemplo_02_01_02b
     }
 }
 ```
-
-> **Ejercicios propuestos:**
->
-> - (2.1.2.1) Crea un programa que pida al usuario un número entero. Si es múltiplo de 10, informará al usuario y pedirá un segundo número, para decir a continuación si este segundo número también es múltiplo de 10.
 
 ### 2.1.3. Operadores relacionales: \<, \<=, \>, \>=, ==, != {#sec-2-1-3}
 
@@ -210,11 +200,6 @@ class Ejemplo_02_01_03b
     }
 }
 ```
-
-> **Ejercicios propuestos:**
->
-> - (2.1.3.1) Crea un programa que multiplique dos números enteros de la siguiente forma: pedirá al usuario un primer número entero. Si el número que se teclee es 0, escribirá en pantalla `"El producto de 0 por cualquier número es 0"`. Si se ha tecleado un número distinto de cero, se pedirá al usuario un segundo número y se mostrará el producto de ambos.
-> - (2.1.3.2) Crea un programa que pida al usuario dos números enteros. Si el segundo no es cero, mostrará el resultado de dividir el primero entre el segundo. Por el contrario, si el segundo número es cero, escribirá `"Error: No se puede dividir entre cero"`.
 
 ### 2.1.4. if-else {#sec-2-1-4}
 
@@ -307,11 +292,6 @@ class Ejemplo_02_01_04c
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.1.4.1) Mejora la solución al ejercicio 2.1.3.1, usando `else`.
-> - (2.1.4.2) Mejora la solución al ejercicio 2.1.3.2, usando `else`.
-
 ### 2.1.5. Operadores lógicos: &&, \|\|, ! {#sec-2-1-5}
 
 Las condiciones se pueden **encadenar** con «y», «o», «no». Por ejemplo, una partida de un juego puede acabar si nos quedamos sin vidas **o** si superamos el último nivel. Y podemos avanzar al nivel siguiente si hemos llegado hasta la puerta **y** hemos encontrado la llave. O deberemos volver a pedir una contraseña si **no** es correcta **y no** hemos agotado los intentos.
@@ -393,19 +373,6 @@ Es frecuente analizar el comportamiento de estos conectores lógicos usando **ta
 
 Como la mejor forma de entender este tipo de expresiones es practicándolas, vamos a ver unos cuantos ejercicios propuestos:
 
-> **Ejercicios propuestos:**
->
-> - (2.1.5.1) Crea un programa que pida al usuario un número entero y responda si es múltiplo de 2 o de 3.
-> - (2.1.5.2) Crea un programa que pida al usuario un número entero y responda si es múltiplo de 2 y de 3 simultáneamente.
-> - (2.1.5.3) Crea un programa que pida al usuario un número entero y responda si es múltiplo de 2 pero no de 3.
-> - (2.1.5.4) Crea un programa que pida al usuario un número entero y responda si no es múltiplo de 2 ni de 3.
-> - (2.1.5.5) Crea un programa que pida al usuario dos números enteros y diga si ambos son pares.
-> - (2.1.5.6) Crea un programa que pida al usuario dos números enteros y diga si (al menos) uno es par.
-> - (2.1.5.7) Crea un programa que pida al usuario dos números enteros y diga si uno y sólo uno es par.
-> - (2.1.5.8) Crea un programa que pida al usuario dos números enteros y diga `"Uno de los números es positivo"`, `"Los dos números son positivos"` o bien `"Ninguno de los números es positivo"`, según corresponda.
-> - (2.1.5.9) Crea un programa que pida al usuario tres números y muestre cuál es el mayor de los tres.
-> - (2.1.5.10) Crea un programa que pida al usuario dos números enteros y diga si son iguales o, en caso contrario, cuál es el mayor de ellos.
-
 ### 2.1.6. El peligro de la asignación en un «if» {#sec-2-1-6}
 
 Cuidado con el comparador de igualdad: hay que recordar que el formato es `if (a == b) ...`. Si no nos acordamos y escribimos `if (a = b)`, estamos intentando asignar a `a` el valor de `b`.
@@ -443,10 +410,6 @@ class Ejemplo_02_01_06a
 ```
 
 > **Nota:** en lenguajes como C y C++, en los que sí existe este riesgo de asignar un valor en vez de comparar, hay autores que recomiendan plantear la comparación al revés, colocando el número en el lado izquierdo (`if (0 == numero) ...`), de modo que si olvidamos el doble signo de `=`, obtendríamos una asignación no válida y el programa no compilaría. Aun así, la mayoría de entornos de desarrollo modernos en C y C++ detectan las asignaciones dentro de un `if` y muestran un mensaje de aviso (pero no un «error fatal»: la compilación continúa y se crea un ejecutable; por eso, en estos lenguajes es vital prestar atención a los mensajes de aviso, no sólo a los errores).
-
-> **Ejercicios propuestos:**
->
-> - (2.1.6.1) Crea una variante del ejemplo `Ejemplo_02_01_06a`, en la que la comparación de igualdad sea correcta y en la que las {{< g "variable" "variables" >}} aparezcan en el lado derecho de la comparación y los números en el lado izquierdo.
 
 ### 2.1.7. Operador condicional: ? {#sec-2-1-7}
 
@@ -573,11 +536,6 @@ class Ejemplo_02_01_08c
 > ```
 >
 > **Nota 1ª Evaluación (Geany):** la interpolación `$"..."` requiere C# 6 o superior. Si en Windows compilas con `csc.exe` clásico (.NET Framework 4.x, C# 5), utiliza el formato tradicional `"{0}"`; en Visual Studio / .NET moderno funciona sin problemas.
-
-> **Ejercicios propuestos:**
->
-> - (2.1.7.1) Crea un programa que use el operador condicional para mostrar el valor absoluto de un número de la siguiente forma: si el número es positivo, se mostrará tal cual; si es negativo, se mostrará cambiado de signo.
-> - (2.1.7.2) Usa el operador condicional para calcular el menor de dos números.
 
 ### 2.1.8. switch {#sec-2-1-8}
 
@@ -845,16 +803,7 @@ class Ejemplo_02_01_09e
 >
 > **Nota 1ª Evaluación (Geany):** los patrones relacionales y las expresiones `switch` (C# 8/9+) requieren Visual Studio / .NET moderno y no compilan con el compilador clásico usado en Geany (`csc.exe` / `mcs`). Durante el 1º trimestre utiliza el `switch` clásico con `case` y `break`.
 
-> **Ejercicios propuestos:**
->
-> - (2.1.8.1) Crea un programa que pida un número del 1 al 10 al usuario, y escriba el nombre de ese número, usando `switch` (por ejemplo, si introduce `"1"`, el programa escribirá `"uno"`).
-> - (2.1.8.2) Crea un programa que lea una letra tecleada por el usuario y diga si se trata de un signo de puntuación (`.`, `,`, `;`, `:`), una cifra numérica (del 0 al 9) o algún otro carácter, usando `switch` *(pista: necesitarás usar un dato de tipo `char`)*.
-> - (2.1.8.3) Crea un programa que lea una letra tecleada por el usuario y diga si se trata de una vocal, una cifra numérica o una consonante, usando `switch`.
-> - (2.1.8.4) Repite el ejercicio 2.1.8.1, empleando `if` en lugar de `switch`.
-> - (2.1.8.5) Repite el ejercicio 2.1.8.2, empleando `if` en lugar de `switch` *(pista: como las cifras numéricas del 0 al 9 están ordenadas, no hace falta comprobar los 10 valores, sino que se puede hacer con `if ((simbolo >= '0') && (simbolo <= '9'))`)*.
-> - (2.1.8.6) Repite el ejercicio 2.1.8.3, empleando `if` en lugar de `switch`.
-> - (2.1.8.7) Pide al usuario el número de un día de la semana y escribe su nombre (por ejemplo, si escribe `2`, la respuesta debería ser `"Martes"`). Hazlo primero con `if` y después con `switch`.
-> - (2.1.8.8) Pide al usuario un número de mes y escribe su nombre (por ejemplo, si escribe `3`, la respuesta debería ser `"Marzo"`), usando `switch`.
+{{< practicasec "ud02" "p-2-1" >}}
 
 ## 2.2. Estructuras repetitivas {#sec-2-2}
 
@@ -913,13 +862,6 @@ class Ejemplo_02_02_01_01a
 
 En este ejemplo, si se introduce 0 la primera vez, la condición es falsa y ni siquiera se entra al bloque del `while`, terminando el programa inmediatamente.
 
-> **Ejercicios propuestos:**
->
-> - (2.2.1.1.1) Crea un programa que pida al usuario su contraseña (numérica). Deberá terminar cuando introduzca como contraseña el número `1111`, pero volvérsela a pedir tantas veces como sea necesario.
-> - (2.2.1.1.2) Crea un «calculador de cuadrados»: pedirá al usuario un número y mostrará su cuadrado. Se repetirá mientras el número introducido no sea cero (usa `while` para conseguirlo).
-> - (2.2.1.1.3) Crea un programa que pida de forma repetitiva pares de números al usuario. Tras introducir cada par de números, responderá si el primero es múltiplo del segundo. Se repetirá mientras los dos números sean distintos de cero (terminará cuando uno de ellos sea cero).
-> - (2.2.1.1.4) Crea una versión mejorada del programa anterior que, tras introducir cada par de números, responderá si el primero es múltiplo del segundo, o el segundo es múltiplo del primero, o ninguno de ellos es múltiplo del otro.
-
 #### 2.2.1.2. Contadores usando un bucle «while» {#sec-2-2-1-2}
 
 Ahora que sabemos «repetir» cosas, podemos utilizarlo también para **contar**. Por ejemplo, si queremos contar del 1 al 5, usaríamos una {{< g "variable" "variable" >}} que empezase en 1, que aumentaría una unidad en cada repetición y se repetiría hasta llegar al valor 5, así:
@@ -974,13 +916,6 @@ class Ejemplo_02_02_01_02b
     }
 }
 ```
-
-> **Ejercicios propuestos:**
->
-> - (2.2.1.2.1) Crea un programa que escriba en pantalla los números del 1 al 10, usando `while`.
-> - (2.2.1.2.2) Crea un programa que escriba en pantalla los números pares del 26 al 10 (descendiendo), usando `while`.
-> - (2.2.1.2.3) Crea un programa que calcule cuántas cifras tiene un número entero positivo *(pista: se puede hacer dividiendo varias veces entre 10)*.
-> - (2.2.1.2.4) Haz un programa que muestre tantos asteriscos (en la misma línea) como indique el usuario.
 
 ### 2.2.2. do... while {#sec-2-2-2}
 
@@ -1064,14 +999,6 @@ class Ejemplo_02_02_02b
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.2.2.1) Crea un programa que pida números positivos al usuario, y vaya calculando y mostrando la suma de todos ellos (terminará cuando se teclee un número negativo o cero).
-> - (2.2.2.2) Crea un programa que escriba en pantalla los números del 1 al 10, usando `do..while`.
-> - (2.2.2.3) Crea un programa que escriba en pantalla los números pares del 26 al 10 (descendiendo), usando `do..while`.
-> - (2.2.2.4) Crea un programa que pida al usuario su identificador y su contraseña (ambos numéricos), y no le permita seguir hasta que introduzca como identificador `1234` y como contraseña `1111`.
-> - (2.2.2.5) Crea un programa que pida al usuario su identificador y su contraseña, y no le permita seguir hasta que introduzca como nombre `"Pedro"` y como contraseña `"Peter"`.
-
 ### 2.2.3. for {#sec-2-2-3}
 
 Ésta es la orden que usaremos habitualmente para crear partes del programa que **se repitan un cierto número de veces**. El formato de `for` es:
@@ -1124,15 +1051,6 @@ class Ejemplo_02_02_03a
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.2.3.1) Crea un programa que muestre los números del 10 al 20, ambos incluidos, usando `for`.
-> - (2.2.3.2) Crea un programa que escriba en pantalla los números del 1 al 50 que sean múltiplos de 3 *(pista: habrá que recorrer todos esos números y ver si el resto de la división entre 3 resulta 0)*.
-> - (2.2.3.3) Crea un programa que muestre los números del 100 al 200 (ambos incluidos) que sean divisibles entre 7 y a la vez entre 3.
-> - (2.2.3.4) Crea un programa que muestre la tabla de multiplicar del 9.
-> - (2.2.3.5) Crea un programa que muestre los primeros ocho números pares: `2 4 6 8 10 12 14 16` *(pista: en cada pasada habrá que aumentar de 2 en 2, o bien mostrar el doble del valor que hace de contador)*.
-> - (2.2.3.6) Crea un programa que muestre los números del 15 al 5, descendiendo *(pista: en cada pasada habrá que descontar 1, por ejemplo haciendo `i = i - 1`, que se puede abreviar `i--`)*.
-
 > **Nota sobre incrementos y decrementos abreviados:** como veremos con más detalle en el próximo tema, existe una notación abreviada para incrementar en varias unidades el valor de una variable: `i = i + 5` se puede escribir como `i += 5` (sin separación entre `+` y `=`), y lo mismo para decrementar: `i = i - 4` se puede escribir como `i -= 4`. Así, se pueden mostrar los números pares del 2 al 10 con:
 >
 > **Incremento de 2 en 2**
@@ -1174,11 +1092,6 @@ while (1 == 1)
 
 > **C# moderno — `while (true)`:** en el ejemplo anterior se escribe `1 == 1` porque el tipo {{< g "booleano" "booleano" >}} (`bool`) se estudia en el Tema 3, pero en C# real la forma idiomática y universal de expresar un bucle infinito es `while (true)`.
 
-> **Ejercicios propuestos:**
->
-> - (2.2.4.1) Crea un programa que contenga un bucle sin fin que escriba `"Hola "` en pantalla, sin avanzar de línea.
-> - (2.2.4.2) Crea un programa que contenga un bucle sin fin que muestre los números enteros positivos a partir del uno, separados por un espacio en blanco.
-
 ### 2.2.5. Bucles anidados {#sec-2-2-5}
 
 Los bucles se pueden **anidar** (incluir uno dentro de otro), de modo que podríamos escribir las tablas de multiplicar del 1 al 5 con:
@@ -1207,12 +1120,6 @@ class Ejemplo_02_02_05a
 ```
 
 Es decir: tenemos varias tablas, del 1 al 5, y para cada tabla queremos ver el resultado que se obtiene al multiplicar por los números del 1 al 10.
-
-> **Ejercicios propuestos:**
->
-> - (2.2.5.1) Crea un programa que escriba 4 veces los números del 1 al 5, en una misma línea, usando `for`: `12345123451234512345`.
-> - (2.2.5.2) Crea un programa que escriba 4 veces los números del 1 al 5, en una misma línea, usando `while`: `12345123451234512345`.
-> - (2.2.5.3) Crea un programa que, para los números entre el 10 y el 20 (ambos incluidos), diga si son divisibles entre 5, si son divisibles entre 6 y si son divisibles entre 7, usando dos bucles anidados.
 
 ### 2.2.6. Repetir sentencias compuestas {#sec-2-2-6}
 
@@ -1284,24 +1191,6 @@ que tendría como resultado:
 **********
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.2.6.1) Crea un programa que escriba 4 líneas de texto, cada una de las cuales estará formada por los números del 1 al 5.
->
-> - (2.2.6.2) Crea un programa que pida al usuario el ancho (por ejemplo, 4) y el alto (por ejemplo, 3) y escriba un rectángulo formado por esa cantidad de asteriscos:
->
->   ``` sample-output
->   ****
->   ****
->   ****
->   ```
->
-> - (2.2.6.3) Haz un programa que dibuje un cuadrado de asteriscos, cuyo ancho (y alto, que tendrá el mismo valor) será introducido por el usuario.
->
-> - (2.2.6.4) Crea un triángulo de asteriscos, que mostrará uno en la primera fila, dos en la segunda, tres en la tercera y así sucesivamente, hasta llegar al tamaño indicado por el usuario.
->
-> - (2.2.6.5) Dibuja un triángulo de asteriscos descendente. Por ejemplo, si el usuario escoge `4` como tamaño, la primera fila tendrá 4 asteriscos, la segunda tendrá 3, la siguiente tendrá 2 y la última tendrá 1.
-
 ### 2.2.7. Contar con letras {#sec-2-2-7}
 
 Para «contar» no necesariamente hay que usar números. Por ejemplo, podemos usar letras si el contador lo declaramos como `char` (pronto hablaremos más de ese tipo de datos) y los valores inicial y final se detallan entre comillas simples, así:
@@ -1351,11 +1240,6 @@ class Ejemplo_02_02_07b
     }
 }
 ```
-
-> **Ejercicios propuestos:**
->
-> - (2.2.7.1) Crea un programa que muestre las letras de la `Z` (mayúscula) a la `A` (mayúscula, descendiendo).
-> - (2.2.7.2) Crea un programa que muestre 5 veces las letras de la `L` (mayúscula) a la `N` (mayúscula), en la misma línea, empleando dos `for` anidados.
 
 ### 2.2.8. Declarar variables en un «for» {#sec-2-2-8}
 
@@ -1455,11 +1339,6 @@ class Ejemplo_02_02_08c
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.2.8.1) Crea un programa que escriba 6 líneas de texto, cada una de las cuales estará formada por los números del 1 al 7. Debes usar dos variables llamadas `linea` y `numero`, y ambas deben estar declaradas en el `for`.
-> - (2.2.8.2) Crea un programa que pida al usuario el ancho (por ejemplo, 4) y el alto (por ejemplo, 3) y escriba un rectángulo formado por esa cantidad de asteriscos, como en el ejercicio 2.2.6.2. Deberás usar las variables `ancho` y `alto` para los datos que pidas al usuario, y las variables `filaActual` y `columnaActual` (declaradas en el `for`) para el bloque repetitivo.
-
 ### 2.2.9. Las llaves son recomendables {#sec-2-2-9}
 
 Como ya hemos comentado, las llaves no son necesarias cuando una orden `for`, `while`, `do-while` o `if` va a repetir una única sentencia, sino sólo cuando se repite un bloque de dos o más sentencias. Pero un error frecuente consiste en repetir inicialmente una única orden, añadir después una segunda orden repetitiva y olvidar las llaves. Otro error (menos frecuente) es querer incluir varias órdenes dentro de una de estas estructuras, tabular estas nuevas órdenes más a la derecha pero olvidar las llaves. Por eso, en programas no triviales es muy recomendable incluir siempre las llaves, aunque esperemos repetir sólo una orden.
@@ -1516,11 +1395,6 @@ class Ejemplo_02_02_09b
     }
 }
 ```
-
-> **Ejercicios propuestos:**
->
-> - (2.2.9.1) Crea un programa que pida un número al usuario y escriba los múltiplos de 9 que haya entre 1 y ese número. Debes usar llaves en todas las estructuras de control, aunque sólo incluyan una sentencia.
-> - (2.2.9.2) Crea un programa que pida al usuario dos números y escriba sus divisores comunes. Debes usar llaves en todas las estructuras de control, aunque sólo incluyan una sentencia.
 
 ### 2.2.10. Interrumpir un bucle: break {#sec-2-2-10}
 
@@ -1612,13 +1486,6 @@ class Ejemplo_02_02_10c
 
 (Sí, en la mayoría de los casos, un `for` se puede convertir en un `while`; veremos más detalles dentro de muy poco.)
 
-> **Ejercicios propuestos:**
->
-> - (2.2.10.1) Crea un programa que pida al usuario dos números y escriba su máximo común divisor *(pista: una solución lenta pero sencilla es probar con un `for` todos los números descendiendo a partir del menor de ambos, hasta llegar a 1; cuando encuentres un número que sea divisor de ambos, interrumpe la búsqueda con `break`)*.
-> - (2.2.10.2) Crea un programa que pida al usuario dos números y escriba su mínimo común múltiplo *(pista: una solución lenta pero sencilla es probar con un `for` todos los números a partir del mayor de ambos, de forma creciente; cuando encuentres un número que sea múltiplo de ambos, interrumpes la búsqueda con `break`)*.
-> - (2.2.10.3) Crea una versión alternativa del ejercicio 2.2.10.1 (máximo común divisor) usando `while`, en vez de `for` y `break`.
-> - (2.2.10.4) Crea una versión alternativa del ejercicio 2.2.10.2 (mínimo común múltiplo) usando `while`, en vez de `for` y `break`.
-
 ### 2.2.11. Forzar la siguiente iteración: continue {#sec-2-2-11}
 
 Podemos saltar alguna repetición de un bucle con la orden `continue`:
@@ -1676,13 +1543,6 @@ class Ejemplo_02_02_11b
     }
 }
 ```
-
-> **Ejercicios propuestos:**
->
-> - (2.2.11.1) Crea un programa que escriba los números del 20 al 10, descendiendo, excepto el 13, usando `continue`.
-> - (2.2.11.2) Crea un programa que escriba los números pares del 2 al 106, excepto los que sean múltiplos de 10, usando `continue`.
-> - (2.2.11.3) Crea una versión alternativa del ejercicio 2.2.11.1, que no utilice `continue` sino el `if` contrario.
-> - (2.2.11.4) Crea una versión alternativa del ejercicio 2.2.11.2, que no emplee `continue` sino el `if` contrario.
 
 ### 2.2.12. Equivalencia entre «for» y «while» {#sec-2-2-12}
 
@@ -1755,11 +1615,6 @@ class Ejemplo_02_02_12b
 ```
 
 En este caso, el `for` muestra todos los valores menos el 5, pero en el `while` se provoca un **bucle sin fin** y el programa se queda «colgado» tras escribir el número 4, porque cuando se llega al número 5, la orden `continue` hace que dicho valor no se escriba, pero que tampoco se incremente la variable, de modo que nunca se llega a pasar del valor 5.
-
-> **Ejercicios propuestos:**
->
-> - (2.2.12.1) Crea un programa que escriba los números del 100 al 200, separados por un espacio, sin avanzar de línea, usando `for`. En la siguiente línea, vuelve a escribirlos usando `while`.
-> - (2.2.12.2) Crea un programa que escriba los números pares del 20 al 10, descendiendo, excepto el 14, primero con `for` y luego con `while`.
 
 ### 2.2.13. Ejercicios resueltos sobre bucles {#sec-2-2-13}
 
@@ -2004,10 +1859,6 @@ class Ejemplo_02_02_14c
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.2.14.1) Crea un programa que escriba los números del 1 al 10, separados por un espacio, sin avanzar de línea. No puedes usar `for`, ni `while`, ni `do..while`, sólo `if` y `goto`.
-
 ### 2.2.15. «for» y el operador coma (ampliación) {#sec-2-2-15}
 
 Cuando hemos empleado la orden `for`, siempre hemos usado una única variable como contador. Esto es, con diferencia, lo más habitual, pero no tiene por qué ocurrir siempre. Vamos a verlo con un ejemplo:
@@ -2085,6 +1936,8 @@ pasos:
     resaltar: [cond, fin]
 {{< /animacion >}}
 
+{{< practicasec "ud02" "p-2-2" >}}
+
 ## 2.3. foreach {#sec-2-3}
 
 Nos queda por ver otra orden que permite hacer cosas repetitivas: `foreach` (se traduciría «para cada»). La veremos con detalle más adelante, cuando manejemos estructuras de datos más complejas, que es en las que nos resultará útil para extraer los datos de uno en uno. De momento, el único dato compuesto que hemos visto (y todavía con muy poco detalle) es la {{< g "string" "cadena de texto" >}}, `string`, de la que podríamos obtener las letras una a una con `foreach` así:
@@ -2112,9 +1965,7 @@ class Ejemplo_02_04a
 }
 ```
 
-> **Ejercicios propuestos:**
->
-> - (2.3.1) Crea un programa que cuente cuántas veces aparece la letra `'a'` en una frase que teclee el usuario, utilizando `foreach`.
+{{< practicasec "ud02" "p-2-3" >}}
 
 ## 2.4. Recomendación de uso para los distintos tipos de bucle {#sec-2-4}
 
@@ -2314,10 +2165,7 @@ Como se ve en este ejemplo, si no vamos a usar detalles adicionales del error qu
 >
 > **Nota 1ª Evaluación (Geany):** declarar `out int numero` dentro de la llamada requiere C# 7+ (Visual Studio / .NET moderno). En Geany clásico, declara antes `int numero;` y escribe `int.TryParse(Console.ReadLine(), out numero)`.
 
-> **Ejercicios propuestos:**
->
-> - (2.5.1) Crea un programa que pregunte al usuario su edad y su año de nacimiento. Si la edad que introduce no es un número válido, mostrará un mensaje de aviso y se detendrá. Lo mismo ocurrirá si el año de nacimiento no es un número válido.
-> - (2.5.2) Crea un programa que pregunte al usuario su edad y su año de nacimiento. Si la edad que introduce no es un número válido, mostrará un mensaje de aviso, pero aun así le preguntará su año de nacimiento.
+{{< practicasec "ud02" "p-2-5" >}}
 
 ## 2.6. Conceptos básicos sobre depuración {#sec-2-6}
 
