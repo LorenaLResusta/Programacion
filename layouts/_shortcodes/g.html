@@ -1,8 +1,8 @@
-{{- /* Burbuja de glosario. Uso: {{< g "bucle" >}} o {{< g "bucle" "bucles" >}}. Datos: data/glosario.json (s = ruta de la página, con #ancla opcional) */ -}}
+{{- /* Burbuja de glosario. Uso: {{< g "variable" >}} o {{< g "variable" "variables" >}}. Datos: data/glosario.json (s = ruta de la página de teoría, con #ancla). */ -}}
 {{- $k := .Get 0 -}}
 {{- $d := index hugo.Data.glosario $k -}}
 {{- if not $d }}{{ errorf "glosario: no existe el término %q" $k }}{{ end -}}
 {{- $txt := .Get 1 | default $d.t -}}
 {{- $parts := split $d.s "#" -}}
 {{- $p := site.GetPage (printf "/%s" (index $parts 0)) -}}
-<span class="adg" tabindex="0" role="button" aria-label="{{ $d.t }}: ver definición"><span class="adg-t">{{ $txt }}</span><span class="adg-b" role="tooltip"><strong>{{ $d.t }}</strong>{{ $d.d }}{{ with $p }}<a href="{{ .RelPermalink }}{{ if gt (len $parts) 1 }}#{{ index $parts 1 }}{{ end }}">Ver en la teoría · {{ with .Parent }}{{ if .Title }}{{ .Title }} · {{ end }}{{ end }}{{ .Title }} →</a>{{ end }}</span></span>
+<span class="adg" tabindex="0" role="button" aria-label="{{ $d.t }}: ver definición"><span class="adg-t">{{ $txt }}</span><span class="adg-b" role="tooltip"><strong>{{ $d.t }}</strong>{{ $d.d }}{{ with $p }}<a href="{{ .RelPermalink }}{{ if gt (len $parts) 1 }}#{{ index $parts 1 }}{{ end }}">Ver en la teoría · {{ .Title }} →</a>{{ end }}</span></span>
