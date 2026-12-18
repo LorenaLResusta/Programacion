@@ -859,6 +859,41 @@ El formato con `TryParse` es más compacto, más rápido y encaja de forma muy n
 >
 > - (5.7.4.1) Crea un programa que pida tu edad tantas veces como sea necesario hasta que introduzcas un valor numérico aceptable, usando `int.TryParse`.
 
+{{< animacion titulo="Por valor o por referencia" alto="250" >}}
+nodos:
+  - {id: t1, x: 160, y: 28, t: "Main", forma: texto, w: 100, h: 20}
+  - {id: t2, x: 480, y: 28, t: "Duplicar(...)", forma: texto, w: 140, h: 20}
+  - {id: x, x: 160, y: 90, t: "x", sub: "5", w: 120, h: 56, c: 1}
+  - {id: p, x: 480, y: 90, t: "n", sub: "", w: 120, h: 56, c: 2}
+  - {id: cod, x: 320, y: 165, t: "", forma: etiqueta, w: 480, h: 28, c: 1}
+  - {id: res, x: 320, y: 220, t: "", forma: etiqueta, w: 520, h: 30, c: 3}
+flechas:
+  - {id: f1, de: x, a: p}
+pasos:
+  - texto: "`Main` tiene una variable `x = 5` y llama a `Duplicar(x)`, una función que hace `n = n * 2`."
+    mostrar: [t1, t2, x, cod]
+    cambiar: {cod: "int x = 5;  Duplicar(x);"}
+  - texto: "**Por valor** (lo normal): al llamar, la función recibe una **copia** del valor. Son dos cajas distintas."
+    mostrar: [p, f1]
+    cambiar: {p: {sub: "5 (copia)"}}
+    viaje: [{de: x, a: p, t: "5", c: 1}]
+  - texto: "La función duplica su copia…"
+    cambiar: {p: {sub: "10"}}
+    resaltar: [p]
+  - texto: "…pero al terminar, la copia desaparece y **`x` sigue valiendo 5**. La función no pudo cambiar la variable original."
+    ocultar: [p, f1]
+    mostrar: [res]
+    cambiar: {res: "Por valor: x sigue valiendo 5"}
+    resaltar: [x]
+  - texto: "Con **`ref`** (`Duplicar(ref x)`) la función no recibe una copia, sino **la propia caja**: `n` y `x` son el mismo sitio de memoria."
+    mostrar: [p, f1]
+    cambiar: {cod: "int x = 5;  Duplicar(ref x);", p: {t: "n  (= x)", sub: "5"}, res: ""}
+    resaltar: [p, x]
+  - texto: "Al duplicar `n` se modifica `x`: ahora vale **10**. Usa `ref` o `out` cuando una función deba cambiar o devolver varios valores."
+    cambiar: {p: {sub: "10"}, x: {sub: "10"}, res: "Por referencia: x vale 10"}
+    resaltar: [x, p, res]
+{{< /animacion >}}
+
 ## 5.8. El orden no importa {#sec-5-8}
 
 En algunos lenguajes (como C o Pascal), una función debe declararse antes de la primera línea que la invoca. En C# el orden dentro de la clase no importa: podemos escribir `Main` primero y las funciones auxiliares después (como en esta variante del ejemplo `05_07_02a`):

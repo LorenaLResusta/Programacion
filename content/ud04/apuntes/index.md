@@ -430,6 +430,36 @@ class Ejemplo_04_01_05b
 > - (4.1.5.1) Crea un programa con un array de los nombres de los meses del año y permite al usuario verlos de enero a diciembre o de diciembre a enero, usando una constante para el tamaño.
 > - (4.1.5.2) Crea una versión del ejercicio anterior usando `.Length` en lugar de la constante.
 
+{{< animacion titulo="Un array y sus índices" alto="230" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "int[] n = new int[5];", forma: etiqueta, w: 340, h: 28, c: 1}
+  - {id: c0, x: 100, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c1, x: 190, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c2, x: 280, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c3, x: 370, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c4, x: 460, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: i0, x: 100, y: 150, t: "n[0]", forma: texto, w: 70, h: 18}
+  - {id: i1, x: 190, y: 150, t: "n[1]", forma: texto, w: 70, h: 18}
+  - {id: i2, x: 280, y: 150, t: "n[2]", forma: texto, w: 70, h: 18}
+  - {id: i3, x: 370, y: 150, t: "n[3]", forma: texto, w: 70, h: 18}
+  - {id: i4, x: 460, y: 150, t: "n[4]", forma: texto, w: 70, h: 18}
+  - {id: msg, x: 320, y: 205, t: "", forma: etiqueta, w: 520, h: 30, c: 3}
+pasos:
+  - texto: "Un **array** es una fila de cajas del mismo tipo. `new int[5]` reserva **5 casillas**, todas con el valor 0. Se numeran desde el **0**."
+    mostrar: [cod, c0, c1, c2, c3, c4, i0, i1, i2, i3, i4, msg]
+    cambiar: {msg: "5 casillas: índices del 0 al 4"}
+  - texto: "`n[2] = 7;` escribe en la casilla de **índice 2**, que es la tercera."
+    cambiar: {cod: "n[2] = 7;", c2: "7", msg: "La tercera casilla vale 7"}
+    resaltar: [c2, i2]
+  - texto: "`Console.WriteLine(n[2]);` **lee** esa casilla: el contenido no cambia."
+    cambiar: {cod: "Console.WriteLine(n[2]);", msg: "Se muestra 7"}
+    viaje: [{de: c2, a: msg, t: "7", c: 3}]
+  - texto: "El último índice válido es **tamaño − 1**. `n[5]` no existe: el programa se detiene con una excepción."
+    cambiar: {cod: "n[5] = 1;", msg: "IndexOutOfRangeException"}
+    resaltar: [msg]
+    viaje: [{de: cod, a: i4, t: "5", c: 6}]
+{{< /animacion >}}
+
 ## 4.2. Arrays bidimensionales {#sec-4-2}
 
 En C# existen dos formas de declarar tablas de dos dimensiones (recuerda que los corchetes van siempre en el **tipo**, no detrás del nombre de la {{< g "variable" "variable" >}}):

@@ -2052,6 +2052,39 @@ i vale 5 y j vale 11
 
 > **Nota:** en el lenguaje C se puede «rizar el rizo» todavía un poco más: la condición de terminación también podría tener una coma (`for (i=0, j=1; i<=5, j<=30; i++, j+=2)`). Esto **no es válido en C#**, ya que la condición debe ser un booleano (algo que tenga como resultado «verdadero» o «falso»), y la coma no es un operador válido para operaciones booleanas.
 
+{{< animacion titulo="Un bucle for paso a paso" alto="250" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "for (int i = 1; i <= 3; i++) suma += i;", forma: etiqueta, w: 420, h: 28, c: 1}
+  - {id: vi, x: 120, y: 120, t: "i", sub: "1", w: 110, h: 56, c: 1}
+  - {id: vs, x: 120, y: 200, t: "suma", sub: "0", w: 110, h: 56, c: 2}
+  - {id: cond, x: 330, y: 120, t: "¿i <= 3?", forma: circulo, r: 40, c: 5}
+  - {id: cuerpo, x: 330, y: 205, t: "suma += i", sub: "ejecuta el cuerpo", w: 160, h: 52, c: 4}
+  - {id: fin, x: 540, y: 120, t: "Fin del bucle", sub: "suma vale 6", w: 140, h: 52, c: 3}
+flechas:
+  - {id: f1, de: cond, a: cuerpo}
+  - {id: f2, de: cond, a: fin, discont: true}
+pasos:
+  - texto: "El `for` empieza **inicializando** `i = 1`. La variable `suma` ya vale 0."
+    mostrar: [cod, vi, vs]
+    resaltar: [vi]
+  - texto: "Antes de cada vuelta se **comprueba la condición**: 1 <= 3 es verdadera, así que se entra en el cuerpo."
+    mostrar: [cond, f1, cuerpo]
+    resaltar: [cond]
+  - texto: "Vuelta 1: `suma += i` suma 1. Después `i++` aumenta `i` a 2."
+    cambiar: {vs: {sub: "1"}, vi: {sub: "2"}}
+    resaltar: [cuerpo, vs]
+  - texto: "Vuelta 2: la condición (2 <= 3) se cumple; `suma` pasa a 3 e `i` a 3."
+    cambiar: {vs: {sub: "3"}, vi: {sub: "3"}}
+    resaltar: [cuerpo, vs]
+  - texto: "Vuelta 3: 3 <= 3 todavía es verdadera; `suma` pasa a 6 e `i` a 4."
+    cambiar: {vs: {sub: "6"}, vi: {sub: "4"}}
+    resaltar: [cuerpo, vs]
+  - texto: "Ahora 4 <= 3 es **falsa**: el bucle termina y el programa sigue después. Si la condición nunca fuese falsa, tendrías un **bucle infinito**."
+    mostrar: [f2, fin]
+    cambiar: {cond: "¿4 <= 3?"}
+    resaltar: [cond, fin]
+{{< /animacion >}}
+
 ## 2.3. foreach {#sec-2-3}
 
 Nos queda por ver otra orden que permite hacer cosas repetitivas: `foreach` (se traduciría «para cada»). La veremos con detalle más adelante, cuando manejemos estructuras de datos más complejas, que es en las que nos resultará útil para extraer los datos de uno en uno. De momento, el único dato compuesto que hemos visto (y todavía con muy poco detalle) es la {{< g "string" "cadena de texto" >}}, `string`, de la que podríamos obtener las letras una a una con `foreach` así:

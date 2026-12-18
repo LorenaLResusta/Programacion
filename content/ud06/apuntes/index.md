@@ -560,6 +560,31 @@ Verás que, hasta ahora, ninguno de nuestros "class" empieza con la palabra "**p
 > - (6.4.2) Amplía el proyecto del ejercicio 6.3.2 (Libro): crea una clase "Documento", de la que Libro heredará todos sus atributos y métodos. Ahora la clase Libro contendrá sólo un atributo "paginas", número entero, con sus correspondientes Get y Set.
 > - (6.4.3) Amplía el esqueleto del ConsoleInvaders (ejercicio 6.3.5): Crea una clase "Sprite", de la que heredarán "Nave" y "Enemigo". La nueva clase contendrá todos los atributos y métodos que son comunes a las antiguas (todos los existentes, por ahora). A cambio, verás que tanto la nave como el enemigo tendrán la misma “imagen”, pero eso lo solucionaremos pronto.
 
+{{< animacion titulo="Herencia: la clase hija aprovecha a la clase padre" alto="260" >}}
+nodos:
+  - {id: animal, x: 320, y: 55, t: "Animal", sub: "string nombre · Comer()", w: 220, h: 62, c: 4}
+  - {id: perro, x: 150, y: 190, t: "Perro", sub: "+ Ladrar()", w: 210, h: 62, c: 1}
+  - {id: gato, x: 490, y: 190, t: "Gato", sub: "+ Maullar()", w: 210, h: 62, c: 5}
+  - {id: msg, x: 320, y: 245, t: "", forma: etiqueta, w: 560, h: 26, c: 3}
+flechas:
+  - {id: f1, de: perro, a: animal}
+  - {id: f2, de: gato, a: animal}
+pasos:
+  - texto: "Todos los animales comparten datos y acciones: un nombre y `Comer()`. Se escriben **una sola vez** en la clase padre `Animal`."
+    mostrar: [animal]
+    resaltar: [animal]
+  - texto: "`class Perro : Animal` crea una clase **hija**. La flecha apunta al padre: «un Perro **es un** Animal»."
+    mostrar: [perro, f1]
+  - texto: "`Perro` **hereda** `nombre` y `Comer()` sin volver a escribirlos y añade lo suyo: `Ladrar()`."
+    cambiar: {perro: {sub: "hereda todo + Ladrar()"}, msg: "Un Perro puede comer y ladrar"}
+    mostrar: [msg]
+    resaltar: [perro]
+  - texto: "`Gato` hereda lo mismo y añade `Maullar()`. Si cambias `Comer()` en `Animal`, **cambia para todos**."
+    mostrar: [gato, f2]
+    cambiar: {gato: {sub: "hereda todo + Maullar()"}, msg: "Cambiar Animal cambia a Perro y a Gato"}
+    viaje: [{de: animal, a: perro, t: "Comer()", c: 2}, {de: animal, a: gato, t: "Comer()", c: 2}]
+{{< /animacion >}}
+
 ## 6.5. Visibilidad {#sec-6-5}
 
 Nuestro ejemplo todavía es poco versátil. Los **métodos** de una "**Puerta**", como "*Abrir()*" y "*Cerrar()*", son públicos, por lo que serán accesibles desde otras clases, pero, por el contrario, los **atributos** de una "Puerta", como el "ancho", el "alto" y el "color", no son accesibles desde ninguna otra clase, ni siquiera desde la clase Porton, porque no tienen ningún indicador de acceso, lo que en C# equivale a decir que son privados (lo que se podría haber detallado de forma explícita con la palabra "**private**").

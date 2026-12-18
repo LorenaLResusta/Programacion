@@ -789,6 +789,40 @@ La suma de 234 y 567 es 801
 > - (1.7.3.4) Amplía el ejercicio 1.7.2.1 para que se muestre el resultado de la operación `n1 + n2 * n3`.
 > - (1.7.3.5) Amplía el ejercicio 1.7.2.2 para que se muestre la suma de los tres números.
 
+{{< animacion titulo="Una variable es una caja con nombre" alto="230" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "int edad;", forma: etiqueta, w: 300, h: 28, c: 1}
+  - {id: mem, x: 150, y: 120, t: "Memoria del programa", forma: texto, w: 220, h: 20}
+  - {id: var, x: 150, y: 168, t: "edad", sub: "?", w: 150, h: 60, c: 1}
+  - {id: calc, x: 320, y: 168, t: "18 + 1", forma: etiqueta, w: 110, h: 28, c: 5}
+  - {id: pan, x: 510, y: 120, t: "Pantalla", forma: texto, w: 120, h: 20}
+  - {id: sal, x: 510, y: 168, t: "", forma: etiqueta, w: 150, h: 36, c: 3}
+flechas:
+  - {id: f1, de: calc, a: var}
+  - {id: f2, de: var, a: sal}
+pasos:
+  - texto: "`int edad;` **declara** la variable: el programa reserva un trozo de memoria, lo llama `edad` y dice que guardará enteros. Todavía no tiene ningún valor."
+    mostrar: [cod, mem, var]
+    resaltar: [var]
+  - texto: "`edad = 18;` **asigna** un valor: se guarda el 18 dentro de la caja."
+    cambiar: {cod: "edad = 18;", var: {sub: "18"}}
+    resaltar: [var]
+  - texto: "En `edad = edad + 1;` primero se **calcula** la parte derecha con el valor actual (18 + 1)…"
+    cambiar: {cod: "edad = edad + 1;"}
+    mostrar: [calc]
+    resaltar: [calc]
+  - texto: "…y el resultado **sustituye** al valor anterior. La caja solo guarda un valor: el 18 se ha perdido."
+    mostrar: [f1]
+    cambiar: {var: {sub: "19"}}
+    viaje: [{de: calc, a: var, t: "19", c: 6}]
+    resaltar: [var]
+  - texto: "`Console.WriteLine(edad);` **lee** el valor de la caja (sin borrarlo) y lo muestra en pantalla."
+    cambiar: {cod: "Console.WriteLine(edad);", sal: "19"}
+    mostrar: [pan, sal, f2]
+    ocultar: [calc, f1]
+    viaje: [{de: var, a: sal, t: "19", c: 3}]
+{{< /animacion >}}
+
 ## 1.8. Identificadores {#sec-1-8}
 
 Los nombres de variables (llamados **{{< g "identificador" "identificadores" >}}**) pueden estar formados por letras, números o el símbolo de subrayado (`_`) y deben comenzar siempre por una letra o por un subrayado. No pueden contener espacios intermedios. Además, las vocales acentuadas y la letra `ñ` no son estándar en todos los lenguajes, por lo que debemos evitarlas en los identificadores.

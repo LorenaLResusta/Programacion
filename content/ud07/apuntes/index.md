@@ -159,6 +159,36 @@ La implementación de una pila en C# incorpora también métodos adicionales muy
 > - (7.2.2) Crea una clase que imite el comportamiento de una pila, pero usando internamente un array (si no lo consigues, no te preocupes; en un apartado posterior veremos una forma de hacerlo).
 > - (7.2.3) La "notación polaca inversa" es una forma de expresar operaciones que consiste en indicar los operandos antes del correspondiente operador. Por ejemplo, en vez de "3+4" se escribiría "3 4 +". Es una notación que no necesita paréntesis y que se puede resolver usando una pila: si se recibe un dato numérico, éste se guarda en la pila; si se recibe un operador, se obtienen los dos operandos que hay en la cima de la pila, se realiza la operación y se apila su resultado. El proceso termina cuando sólo hay un dato en la pila. Por ejemplo, "3 4 +" se convierte en: apilar 3, apilar 4, sacar dos datos y sumarlos, guardar 7, terminado. Impleméntalo y comprueba si el resultado de "3 4 6 5 - + \* 6 +" es 21.
 
+{{< animacion titulo="Una pila: el último en entrar es el primero en salir" alto="260" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "Stack<string> pila = new Stack<string>();", forma: etiqueta, w: 440, h: 28, c: 1}
+  - {id: base, x: 320, y: 232, t: "fondo de la pila", forma: texto, w: 200, h: 18}
+  - {id: a, x: 320, y: 195, t: "A", w: 160, h: 34, c: 1}
+  - {id: b, x: 320, y: 155, t: "B", w: 160, h: 34, c: 2}
+  - {id: c, x: 320, y: 115, t: "C", w: 160, h: 34, c: 5}
+  - {id: sal, x: 530, y: 115, t: "", forma: etiqueta, w: 150, h: 30, c: 3}
+  - {id: cima, x: 140, y: 115, t: "cima →", forma: texto, w: 100, h: 20}
+pasos:
+  - texto: "Una **pila** es una colección con un solo extremo abierto: la **cima**. Empieza vacía."
+    mostrar: [cod, base]
+  - texto: "`pila.Push(\"A\")` **apila** A. Ahora A está en la cima."
+    mostrar: [a]
+    cambiar: {cod: "pila.Push(\"A\");"}
+    resaltar: [a]
+  - texto: "`Push(\"B\")` y `Push(\"C\")`: cada elemento nuevo se coloca **encima** del anterior."
+    mostrar: [b, c, cima]
+    cambiar: {cod: "pila.Push(\"B\"); pila.Push(\"C\");"}
+    resaltar: [c]
+  - texto: "`pila.Pop()` **desapila** y devuelve el de la cima: sale **C**, el último que entró (LIFO)."
+    ocultar: [c]
+    mostrar: [sal]
+    cambiar: {cod: "string x = pila.Pop();", sal: "x = \"C\"", cima: "cima →"}
+    viaje: [{de: c, a: sal, t: "C", c: 3}]
+  - texto: "`pila.Peek()` solo **mira** la cima (ahora B) sin sacarla. Una pila es útil para deshacer acciones o recorrer en orden inverso."
+    cambiar: {cod: "pila.Peek();  // B", sal: "B (sigue dentro)"}
+    resaltar: [b]
+{{< /animacion >}}
+
 ## 7.3. Colas en C#: Queue\<T\> {#sec-7-3}
 
 Podemos crear colas con la clase genérica `Queue<T>`. En una cola introducimos elementos por el final o cola (`Enqueue`, encolar) y los extraemos por el extremo opuesto, el frente o cabeza (`Dequeue`, desencolar). Este tipo de estructuras se denota mediante las siglas **FIFO** (*First In, First Out*: lo primero en entrar es lo primero en salir).
