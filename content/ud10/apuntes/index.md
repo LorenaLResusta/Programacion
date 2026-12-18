@@ -9,11 +9,11 @@ weight = 1
 
 Para que la información utilizada por un programa esté disponible para una ejecución posterior, utilizamos la **persistencia**.
 
-En programación, la persistencia es la acción de preservar la información de un objeto de forma permanente (guardado), pero a su vez también se refiere a poder recuperar la información del mismo (leerlo) para que pueda ser nuevamente utilizado.
+En programación, la persistencia es la acción de preservar la información de un {{< g "clase" "objeto" >}} de forma permanente (guardado), pero a su vez también se refiere a poder recuperar la información del mismo (leerlo) para que pueda ser nuevamente utilizado.
 
 ### 10.2 Serialización / Deserialización {#sec-10-2}
 
-La **serialización** consiste en un proceso de codificación de un objeto en un medio de almacenamiento como puede ser un archivo, ya sea en un formato de texto humanamente legible (como XML o JSON) o en formato binario.
+La **{{< g "serializacion" "serialización" >}}** consiste en un proceso de codificación de un objeto en un medio de almacenamiento como puede ser un archivo, ya sea en un formato de texto humanamente legible (como XML o JSON) o en formato binario.
 
 La **deserialización** consiste en el proceso contrario: a partir de un archivo se puede crear un nuevo objeto que es idéntico en todo al original.
 
@@ -53,7 +53,7 @@ En este método, se usa un formato de texto para escribir y leer objetos desde u
 
 #### 10.4.1 Serializar sin clases derivadas {#sec-10-4-1}
 
-A diferencia de la antigua serialización binaria (`BinaryFormatter`, hoy obsoleta y retirada en .NET por motivos de seguridad), no necesitamos marcar la clase con `[Serializable]` y podemos serializar arrays de objetos o listas con genéricos.
+A diferencia de la antigua serialización binaria (`BinaryFormatter`, hoy obsoleta y retirada en .NET por motivos de seguridad), no necesitamos marcar la clase con `[Serializable]` y podemos serializar {{< g "array" "arrays" >}} de objetos o listas con genéricos.
 
 Para crear un objeto serializador y serializar utilizamos:
 
@@ -158,7 +158,7 @@ Hay que tener en cuenta lo siguiente:
 
 1.  Todas las clases deben ser `public`.
 2.  Añadir constructor vacío para todas las clases (lo exige la librería `System.Xml.Serialization`).
-3.  Cuando llamamos al constructor para crear un objeto `XmlSerializer` le pasamos dos parámetros: el tipo base y un array con los tipos derivados.
+3.  Cuando llamamos al constructor para crear un objeto `XmlSerializer` le pasamos dos {{< g "parametro" "parámetros" >}}: el tipo base y un array con los tipos derivados.
 
 **Constructor XmlSerializer con tipos derivados (C#)**
 
@@ -580,7 +580,7 @@ class Program
 > - **Guardar:** ordenar y guardar en `./datos/animales.json` (crear carpeta con `Directory.CreateDirectory` si no existe).
 > - **Cargar:** leer del fichero al iniciar el programa.
 > - **Listar:** mostrar todos los animales.
-> - **Buscar:** por nombre, peso, color (solo gatos) o raza (solo perros) — puedes apoyarte en *pattern matching* (`a is Gato g`) o LINQ (`animales.OfType<Gato>()`).
+> - **Buscar:** por nombre, peso, color (solo gatos) o raza (solo perros) — puedes apoyarte en *pattern matching* (`a is Gato g`) o {{< g "linq" "LINQ" >}} (`animales.OfType<Gato>()`).
 > - **Borrar:** eliminar el fichero.
 
 > **Nota sobre tildes en JSON:** por defecto, `System.Text.Json` escapa caracteres no ASCII como `"Pérez"` a `"P\u00E9rez"` (es JSON 100 % válido y al deserializar se recupera la tilde exacta). Si prefieres ver las tildes literales en el fichero, añade `Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping` (en `System.Text.Encodings.Web`) dentro de `JsonSerializerOptions`.

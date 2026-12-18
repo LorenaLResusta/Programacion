@@ -138,7 +138,7 @@ Las órdenes que nosotros hemos escrito (lo que se conoce como **programa fuente
 
 Si elegimos un lenguaje de bajo nivel, como el ensamblador (en inglés *Assembly*, abreviado *Asm*), la traducción es sencilla, y de realizarla se encargan herramientas llamadas **ensambladores** (*Assembler*).
 
-Cuando el lenguaje empleado es de alto nivel, la traducción es más compleja y a veces implica varios pasos: generar un «código objeto» que todavía no es utilizable, recopilar varios fuentes distintos e incluir funcionalidades adicionales procedentes de otras bibliotecas. Las herramientas encargadas de todo este proceso son los **compiladores** (junto con el enlazador).
+Cuando el lenguaje empleado es de alto nivel, la traducción es más compleja y a veces implica varios pasos: generar un «código objeto» que todavía no es utilizable, recopilar varios fuentes distintos e incluir funcionalidades adicionales procedentes de otras bibliotecas. Las herramientas encargadas de todo este proceso son los **{{< g "compilador" "compiladores" >}}** (junto con el enlazador).
 
 ![Diagrama del proceso de compilación y enlazado: Código fuente pasa por el Compilador a Código objeto, y junto con Bibliotecas adicionales pasa por el Enlazador para generar el Programa ejecutable](01_toma_de_contacto_img/01_compilacion_enlazado.png)
 
@@ -165,7 +165,7 @@ Esta misma idea se sigue en **C#**, que se apoya en el entorno de ejecución de 
 
 ### 1.1.4. Pseudocódigo y algoritmo {#sec-1-1-4}
 
-A pesar de que los lenguajes de alto nivel se acercan al lenguaje natural (inglés), es habitual no usar inicialmente ningún lenguaje de programación concreto al plantear los pasos de un problema, sino emplear un lenguaje ficticio menos estricto, muchas veces en español. Este lenguaje recibe el nombre de **pseudocódigo**.
+A pesar de que los lenguajes de alto nivel se acercan al lenguaje natural (inglés), es habitual no usar inicialmente ningún lenguaje de programación concreto al plantear los pasos de un problema, sino emplear un lenguaje ficticio menos estricto, muchas veces en español. Este lenguaje recibe el nombre de **{{< g "algoritmo" "pseudocódigo" >}}**.
 
 La secuencia de pasos para resolver un problema es lo que se conoce como **algoritmo**. De forma más estricta, un algoritmo debe estar formado por un número finito de pasos y poderse resolver en un tiempo finito. Por tanto, un **programa** de ordenador es un algoritmo expresado usando un lenguaje de programación.
 
@@ -212,7 +212,7 @@ Como se aprecia en el ejemplo, el pseudocódigo es menos detallado que un lengua
 
 Fue creado por Microsoft cerca del año 2000 para realizar programas sobre su plataforma **.NET**, y posteriormente fue estandarizado por ECMA y por ISO. Hoy .NET es una plataforma moderna, gratuita y multiplataforma (Windows, Linux y macOS), y en Linux también disponemos de la implementación clásica **Mono** para compilar ficheros sueltos rápidamente.
 
-Durante la **1ª Evaluación** (Temas 1 al 5) utilizaremos **Geany** junto con el compilador de línea de órdenes. Al ser un editor ligero sin autocompletado agresivo ni estructura compleja de proyectos, te ayudará a afianzar la sintaxis real de C# desde cero. A partir de la **2ª Evaluación** pasaremos a emplear **Visual Studio Community** (gratuito para educación y desarrolladores individuales) con **.NET 8 LTS** (o superior), que ofrece depuración avanzada y herramientas profesionales para proyectos con múltiples clases y formularios.
+Durante la **1ª Evaluación** (Temas 1 al 5) utilizaremos **Geany** junto con el compilador de línea de órdenes. Al ser un editor ligero sin autocompletado agresivo ni estructura compleja de proyectos, te ayudará a afianzar la sintaxis real de C# desde cero. A partir de la **2ª Evaluación** pasaremos a emplear **Visual Studio Community** (gratuito para educación y desarrolladores individuales) con **.NET 8 LTS** (o superior), que ofrece {{< g "depuracion" "depuración" >}} avanzada y herramientas profesionales para proyectos con múltiples clases y formularios.
 
 Los **pasos** que seguiremos para crear un programa en C# serán:
 
@@ -451,7 +451,7 @@ De igual modo, en la casilla **Ejecutar** debe figurar `"%e.exe"` (con comillas,
 
 ### 
 
-A partir de la **2ª Evaluación** (y para proyectos con varias clases, depuración paso a paso o interfaces Windows Forms) utilizaremos **Visual Studio Community** (gratuito para educación y desarrolladores individuales, recomendado 8 GB de RAM o más):
+A partir de la **2ª Evaluación** (y para proyectos con varias clases, depuración paso a paso o interfaces {{< g "windowsforms" "Windows Forms" >}}) utilizaremos **Visual Studio Community** (gratuito para educación y desarrolladores individuales, recomendado 8 GB de RAM o más):
 
 [https://visualstudio.microsoft.com/es/vs/community/](https://visualstudio.microsoft.com/es/vs/community/)
 
@@ -643,7 +643,7 @@ class Ejemplo_01_06_02a
 
 ### 1.6.3. Introducción a los problemas de desbordamiento {#sec-1-6-3}
 
-El espacio disponible para almacenar números es limitado. Si el resultado de una operación es «demasiado grande» para el tipo de dato empleado, obtendremos un error o un resultado incorrecto. Por eso en los primeros ejemplos usaremos valores moderados; más adelante veremos los límites exactos y cómo evitar el desbordamiento. Como anticipo, el siguiente programa ni siquiera compila porque el compilador detecta que el producto excede el rango permitido:
+El espacio disponible para almacenar números es limitado. Si el resultado de una operación es «demasiado grande» para el tipo de dato empleado, obtendremos un error o un resultado incorrecto. Por eso en los primeros ejemplos usaremos valores moderados; más adelante veremos los límites exactos y cómo evitar el {{< g "desbordamiento" "desbordamiento" >}}. Como anticipo, el siguiente programa ni siquiera compila porque el compilador detecta que el producto excede el rango permitido:
 
 **Ejemplo_01_06_03a.cs (error de desbordamiento)**
 
@@ -659,7 +659,7 @@ class Ejemplo_01_06_03a
 
 ## 1.7. Introducción a las variables: int {#sec-1-7}
 
-En programas reales rara vez trabajamos únicamente con números prefijados: los datos suelen depender de lo que teclee el usuario o de cálculos anteriores. Por eso necesitamos reservar zonas de memoria con nombre donde guardar datos y resultados temporales. A esas zonas de memoria con nombre les llamamos **variables**.
+En programas reales rara vez trabajamos únicamente con números prefijados: los datos suelen depender de lo que teclee el usuario o de cálculos anteriores. Por eso necesitamos reservar zonas de memoria con nombre donde guardar datos y resultados temporales. A esas zonas de memoria con nombre les llamamos **{{< g "variable" "variables" >}}**.
 
 ### 1.7.1. Definición de variables: números enteros {#sec-1-7-1}
 
@@ -789,9 +789,43 @@ La suma de 234 y 567 es 801
 > - (1.7.3.4) Amplía el ejercicio 1.7.2.1 para que se muestre el resultado de la operación `n1 + n2 * n3`.
 > - (1.7.3.5) Amplía el ejercicio 1.7.2.2 para que se muestre la suma de los tres números.
 
+{{< animacion titulo="Una variable es una caja con nombre" alto="230" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "int edad;", forma: etiqueta, w: 300, h: 28, c: 1}
+  - {id: mem, x: 150, y: 120, t: "Memoria del programa", forma: texto, w: 220, h: 20}
+  - {id: var, x: 150, y: 168, t: "edad", sub: "?", w: 150, h: 60, c: 1}
+  - {id: calc, x: 320, y: 168, t: "18 + 1", forma: etiqueta, w: 110, h: 28, c: 5}
+  - {id: pan, x: 510, y: 120, t: "Pantalla", forma: texto, w: 120, h: 20}
+  - {id: sal, x: 510, y: 168, t: "", forma: etiqueta, w: 150, h: 36, c: 3}
+flechas:
+  - {id: f1, de: calc, a: var}
+  - {id: f2, de: var, a: sal}
+pasos:
+  - texto: "`int edad;` **declara** la variable: el programa reserva un trozo de memoria, lo llama `edad` y dice que guardará enteros. Todavía no tiene ningún valor."
+    mostrar: [cod, mem, var]
+    resaltar: [var]
+  - texto: "`edad = 18;` **asigna** un valor: se guarda el 18 dentro de la caja."
+    cambiar: {cod: "edad = 18;", var: {sub: "18"}}
+    resaltar: [var]
+  - texto: "En `edad = edad + 1;` primero se **calcula** la parte derecha con el valor actual (18 + 1)…"
+    cambiar: {cod: "edad = edad + 1;"}
+    mostrar: [calc]
+    resaltar: [calc]
+  - texto: "…y el resultado **sustituye** al valor anterior. La caja solo guarda un valor: el 18 se ha perdido."
+    mostrar: [f1]
+    cambiar: {var: {sub: "19"}}
+    viaje: [{de: calc, a: var, t: "19", c: 6}]
+    resaltar: [var]
+  - texto: "`Console.WriteLine(edad);` **lee** el valor de la caja (sin borrarlo) y lo muestra en pantalla."
+    cambiar: {cod: "Console.WriteLine(edad);", sal: "19"}
+    mostrar: [pan, sal, f2]
+    ocultar: [calc, f1]
+    viaje: [{de: var, a: sal, t: "19", c: 3}]
+{{< /animacion >}}
+
 ## 1.8. Identificadores {#sec-1-8}
 
-Los nombres de variables (llamados **identificadores**) pueden estar formados por letras, números o el símbolo de subrayado (`_`) y deben comenzar siempre por una letra o por un subrayado. No pueden contener espacios intermedios. Además, las vocales acentuadas y la letra `ñ` no son estándar en todos los lenguajes, por lo que debemos evitarlas en los identificadores.
+Los nombres de variables (llamados **{{< g "identificador" "identificadores" >}}**) pueden estar formados por letras, números o el símbolo de subrayado (`_`) y deben comenzar siempre por una letra o por un subrayado. No pueden contener espacios intermedios. Además, las vocales acentuadas y la letra `ñ` no son estándar en todos los lenguajes, por lo que debemos evitarlas en los identificadores.
 
 Por eso, no son nombres de variable válidos (o recomendables):
 
@@ -802,7 +836,7 @@ Año1        (tiene una eñe)
 MásDatos    (tiene una vocal acentuada)
 ```
 
-> **Nota:** aunque algunos compiladores modernos de C# (como Visual Studio) sí aceptan tildes o eñes en los nombres de variable, durante este curso no consideraremos válido un identificador como `año`, ya que no es portable a la mayoría de lenguajes y herramientas.
+> **Nota:** aunque algunos {{< g "compilador" "compiladores" >}} modernos de C# (como Visual Studio) sí aceptan tildes o eñes en los nombres de variable, durante este curso no consideraremos válido un identificador como `año`, ya que no es portable a la mayoría de lenguajes y herramientas.
 
 Tampoco podemos utilizar como identificadores las **palabras reservadas** de C# (por ejemplo, `int`, `class`, `static`, `void`...), porque tienen un significado fijo en el lenguaje.
 
@@ -980,7 +1014,7 @@ class Ejemplo_01_11a
 }
 ```
 
-Si además declaramos varias variables del mismo tipo en una única línea, el programa queda aún más compacto:
+Si además declaramos varias {{< g "variable" "variables" >}} del mismo tipo en una única línea, el programa queda aún más compacto:
 
 **Ejemplo_01_11b.cs**
 

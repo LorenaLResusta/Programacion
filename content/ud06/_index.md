@@ -3,7 +3,7 @@ title = "Tema 6. Programación orientada a objetos"
 weight = 6
 +++
 
-Clases, herencia, polimorfismo, propiedades, asociación, clases abstractas e interfaces.
+Clases, {{< g "herencia" "herencia" >}}, {{< g "polimorfismo" "polimorfismo" >}}, {{< g "propiedad" "propiedades" >}}, asociación, {{< g "clase" "clases" >}} abstractas e {{< g "abstracta" "interfaces" >}}.
 
 ### Material del tema
 
@@ -18,4 +18,4 @@ Clases, herencia, polimorfismo, propiedades, asociación, clases abstractas e in
 
 ## Bibliografía
 
-- Cabanes, N., Iborra, N. y Blasco, J. *Tema 6 — Programación orientada a objetos (C#)*. Apuntes de Programación de 1.º DAM y DAW, I.E.S. San Vicente. <https://fxblascob.github.io/programacion/06_poo/06_poo.html>
+- Cabanes, N., Iborra, N. y Blasco, J. *Tema 6 — Programación {{< g "poo" "orientada a objetos" >}} (C#)*. Apuntes de Programación de 1.º DAM y DAW, I.E.S. San Vicente. <https://fxblascob.github.io/programacion/06_poo/06_poo.html>

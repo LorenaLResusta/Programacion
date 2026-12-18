@@ -13,7 +13,7 @@ Cuando queramos manipular un fichero, siempre deberemos hacerlo **en tres pasos*
 
 Eso sí, no siempre será posible completar esas operaciones, por lo que además tendremos que comprobar si ha surgido algún error en el proceso. Por ejemplo, puede ocurrir que intentemos abrir un fichero que realmente no exista, o que tratemos de escribir en un dispositivo que sea sólo de lectura.
 
-Vamos a ver un primer fuente, que cree un fichero de texto y escriba algo en él, todavía sin comprobación de errores:
+Vamos a ver un primer fuente, que cree un {{< g "fichero" "fichero de texto" >}} y escriba algo en él, todavía sin comprobación de errores:
 
 **Ejemplo_08_01a.cs**
 
@@ -41,7 +41,7 @@ class Ejemplo_08_01a
 
 Hay varias cosas que comentar sobre este programa:
 
-- `StreamWriter` es la clase que representa a un fichero de texto en el que podemos escribir información.
+- `StreamWriter` es la {{< g "clase" "clase" >}} que representa a un fichero de texto en el que podemos escribir información.
 - El fichero de texto lo creamos con el método (estático) `CreateText`, que pertenece a la clase `File`.
 - Para escribir en el fichero, empleamos `Write` y `WriteLine`, al igual que hacemos en la consola.
 - Finalmente, debemos cerrar el fichero con `Close`, o de lo contrario podría quedar algún dato sin guardar.
@@ -237,7 +237,7 @@ class Ejemplo_08_03a
 }
 ```
 
-En principio, la estructura más natural para repetir una estructura como ésta, en la que intentamos leer y después comprobamos si se ha podido conseguir, es un bucle `do-while`, como en el ejemplo anterior. También se puede plantear como un `while` si la primera lectura se hace antes de la zona repetitiva del programa, así:
+En principio, la estructura más natural para repetir una estructura como ésta, en la que intentamos leer y después comprobamos si se ha podido conseguir, es un {{< g "bucle" "bucle" >}} `do-while`, como en el ejemplo anterior. También se puede plantear como un `while` si la primera lectura se hace antes de la zona repetitiva del programa, así:
 
 **Ejemplo_08_03b.cs**
 
@@ -315,7 +315,7 @@ class Ejemplo_08_04a
 }
 ```
 
-También podemos usar un constructor para añadir datos a un fichero existente, pero entonces tendremos que emplear un segundo parámetro booleano, que será `true` para añadir (o `false` para sobreescribir el fichero, si ya existiera):
+También podemos usar un constructor para añadir datos a un fichero existente, pero entonces tendremos que emplear un segundo {{< g "parametro" "parámetro" >}} {{< g "booleano" "booleano" >}}, que será `true` para añadir (o `false` para sobreescribir el fichero, si ya existiera):
 
 **Ejemplo_08_04b.cs**
 
@@ -349,7 +349,7 @@ class Ejemplo_08_04b
 
 ## 8.5. Leer a un array y guardar desde un array {#sec-8-5}
 
-En la clase `File` existen dos métodos estáticos que permiten guardar todo un array de strings a fichero con una única orden (`WriteAllLines`) y cargar todo el contenido de un fichero en un array de strings con una única orden (`ReadAllLines`):
+En la clase `File` existen dos métodos estáticos que permiten guardar todo un {{< g "array" "array" >}} de strings a fichero con una única orden (`WriteAllLines`) y cargar todo el contenido de un fichero en un array de strings con una única orden (`ReadAllLines`):
 
 **Ejemplo_08_05a.cs**
 
@@ -376,7 +376,7 @@ class Ejemplo_08_05a
 }
 ```
 
-Además, `File.WriteAllLines` (y `File.AppendAllLines` para añadir líneas al final) acepta cualquier `IEnumerable<string>`, por lo que funciona exactamente igual pasándole un `List<string>` o el resultado de una consulta LINQ. Si el fichero es muy grande y no quieres cargarlo entero en RAM, utiliza `File.ReadLines(ruta)`, que lee las líneas de forma perezosa una a una.
+Además, `File.WriteAllLines` (y `File.AppendAllLines` para añadir líneas al final) acepta cualquier `IEnumerable<string>`, por lo que funciona exactamente igual pasándole un `List<string>` o el resultado de una consulta {{< g "linq" "LINQ" >}}. Si el fichero es muy grande y no quieres cargarlo entero en RAM, utiliza `File.ReadLines(ruta)`, que lee las líneas de forma perezosa una a una.
 
 > **Ejercicios propuestos:**
 >
@@ -386,7 +386,7 @@ Además, `File.WriteAllLines` (y `File.AppendAllLines` para añadir líneas al f
 
 ## 8.6. Leer y escribir con una única cadena de texto {#sec-8-6}
 
-De forma alternativa, también se puede leer todo un fichero **a una única cadena de texto**, que contendrá saltos de línea intermedios (`\n`, `\r` o ambos, según el sistema operativo), usando dos construcciones alternativas: o bien con el método `ReadToEnd` de la clase `StreamReader`:
+De forma alternativa, también se puede leer todo un fichero **a una única {{< g "string" "cadena de texto" >}}**, que contendrá saltos de línea intermedios (`\n`, `\r` o ambos, según el sistema operativo), usando dos construcciones alternativas: o bien con el método `ReadToEnd` de la clase `StreamReader`:
 
 **Lectura con StreamReader.ReadToEnd**
 
@@ -445,7 +445,7 @@ string nombreFichero = @"d:\ejemplos\ejemplo1.txt";
 
 Hasta ahora, estamos intentando abrir ficheros para lectura, pero sin comprobar realmente si el fichero existe o no, lo que puede suponer que nuestro programa falle en caso de que el fichero no se encuentre donde nosotros esperamos o de que introduzcamos un nombre incorrecto.
 
-Una primera solución es comprobar si está, antes de intentar abrirlo, usando `File.Exists(nombre)`, que devuelve un valor booleano:
+Una primera solución es comprobar si está, antes de intentar abrirlo, usando `File.Exists(nombre)`, que devuelve un valor {{< g "booleano" "booleano" >}}:
 
 **Ejemplo_08_08a.cs**
 
@@ -489,7 +489,7 @@ class Ejemplo_08_08a
 >
 > - (8.8.1) Mejora el ejercicio 8.5.1 (buscar texto en un fichero) para que compruebe antes si el fichero existe, y muestre un mensaje de aviso en caso de que no sea así.
 
-Otra forma de comprobar si un fichero existe o no, es usar **excepciones**, con las que ya nos habíamos encontrado en el tema 2 y que veremos con más detalle en el próximo apartado.
+Otra forma de comprobar si un fichero existe o no, es usar **{{< g "excepcion" "excepciones" >}}**, con las que ya nos habíamos encontrado en el tema 2 y que veremos con más detalle en el próximo apartado.
 
 ## 8.9. Más comprobaciones de errores: excepciones {#sec-8-9}
 
@@ -497,7 +497,7 @@ Otra forma de comprobar si un fichero existe o no, es usar **excepciones**, con 
 
 Por ello, una forma más eficaz de comprobar si ha existido algún tipo de error es revisar las posibles «excepciones», con las que ya tuvimos un contacto en el tema de control de flujo.
 
-Típicamente, los pasos que puedan ser problemáticos irán dentro del bloque `try` (combinado con `using` para asegurar que el fichero se cierre incluso si se produce un error) y las acciones correctoras y/o mensajes de error estarán en el bloque `catch`. Así, un primer ejemplo, que mostrara todo el contenido de un fichero de texto y que en caso de error se limitase a mostrar un mensaje y a abandonar el programa, podría ser:
+Típicamente, los pasos que puedan ser problemáticos irán dentro del bloque `try` (combinado con `using` para asegurar que el fichero se cierre incluso si se produce un error) y las acciones correctoras y/o mensajes de error estarán en el bloque `catch`. Así, un primer ejemplo, que mostrara todo el contenido de un {{< g "fichero" "fichero de texto" >}} y que en caso de error se limitase a mostrar un mensaje y a abandonar el programa, podría ser:
 
 **Ejemplo_08_09a.cs**
 
@@ -607,4 +607,4 @@ Hay que recordar que, como ya vimos, se puede usar `try...catch` para comprobar 
 > - (8.9.1) Un programa que pida al usuario el nombre de un fichero de origen y el de un fichero de destino, y que vuelque al segundo fichero el contenido del primero, convertido a mayúsculas. Se debe controlar los posibles errores, como que el fichero de origen no exista, o que el fichero de destino no se pueda crear.
 > - (8.9.2) Un programa que pida al usuario repetidamente pares de números y la operación a realizar con ellos (`+`, `-`, `*`, `/`) y guarde en un fichero `"calculadora.txt"` el resultado de dichos cálculos (con la forma `"15 * 6 = 90"`). Debe controlar los posibles errores, como que los datos no sean numéricos, la división entre cero, o que el fichero no se haya podido crear.
 
-> **Siguiente paso — guardar objetos sin formatos manuales:** en los ejercicios `8.1.2` y `8.1.3` habrás comprobado que diseñar y leer a mano ficheros de texto para guardar objetos (libros, fichas…) es laborioso y propenso a errores. En el [Tema 10: Serialización en C#](https://lorenalresusta.github.io/Programacion/ud10/apuntes/) verás cómo guardar y recuperar listas completas de objetos en formato estándar **JSON** o **XML** con muy pocas líneas de código.
+> **Siguiente paso — guardar {{< g "clase" "objetos" >}} sin formatos manuales:** en los ejercicios `8.1.2` y `8.1.3` habrás comprobado que diseñar y leer a mano ficheros de texto para guardar objetos (libros, fichas…) es laborioso y propenso a errores. En el [Tema 10: Serialización en C#](https://lorenalresusta.github.io/Programacion/ud10/apuntes/) verás cómo guardar y recuperar listas completas de objetos en formato estándar **JSON** o **XML** con muy pocas líneas de código.

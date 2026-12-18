@@ -7,13 +7,13 @@ weight = 2
 
 ### 1.1. A modo de introducción {#sec-1-1}
 
-Las **expresiones lambda** son funciones sin nombre ni modificadores de acceso que pueden devolver un valor o no devolver nada. Permiten escribir lógica breve y pasarla inmediatamente como argumento a otro método sin tener que declarar un método auxiliar independiente.
+Las **{{< g "lambda" "expresiones lambda" >}}** son {{< g "funcion" "funciones" >}} sin nombre ni modificadores de acceso que pueden devolver un valor o no devolver nada. Permiten escribir lógica breve y pasarla inmediatamente como argumento a otro método sin tener que declarar un método auxiliar independiente.
 
 Un método tradicional en C# está formado por cuatro elementos:
 
 - El tipo que devuelve el método (o `void`).
 - El nombre del método.
-- La lista de parámetros.
+- La lista de {{< g "parametro" "parámetros" >}}.
 - El cuerpo del método con las instrucciones a ejecutar.
 
 **Método tradicional en C#**
@@ -63,10 +63,10 @@ x => x * x
 }
 ```
 
-- **Lista de parámetros:** se escribe a la izquierda de `=>`. Si no hay parámetros se ponen paréntesis vacíos `()`; con un único parámetro sin tipo explícito, los paréntesis son opcionales (`x => x * x`).
+- **{{< g "lista" "Lista" >}} de parámetros:** se escribe a la izquierda de `=>`. Si no hay parámetros se ponen paréntesis vacíos `()`; con un único parámetro sin tipo explícito, los paréntesis son opcionales (`x => x * x`).
 - **El operador `=>`:** indica que se trata de una expresión lambda. Tiene la misma precedencia que la asignación (`=`) y es asociativo por la derecha.
 - **Cuerpo de la función:** a la derecha de `=>` escribimos una única expresión o un bloque entre llaves `{ ... }`. Dentro de un bloque podemos indentar y formatear las instrucciones como en cualquier método ordinario, terminando cada sentencia con punto y coma (`;`).
-- **Inferencia de tipos y `ref`:** normalmente podemos omitir el tipo de los parámetros porque el compilador lo deduce del contexto. Sin embargo, si pasamos un parámetro por referencia con `ref`, `out` o `in`, C# exige declarar los tipos de forma explícita.
+- **Inferencia de tipos y `ref`:** normalmente podemos omitir el tipo de los parámetros porque el compilador lo deduce del contexto. Sin embargo, si pasamos un parámetro {{< g "referencia" "por referencia" >}} con `ref`, `out` o `in`, C# exige declarar los tipos de forma explícita.
 
 #### 1.1.2. Puntos importantes {#sec-1-1-2}
 
@@ -85,7 +85,7 @@ Func<int, int, int> suma = (a, b) => a + b;
 
 ### 1.1.3. Tipos funcionales predefinidos: Action, Func y Predicate {#sec-1-1-3}
 
-Para guardar una expresión lambda en una variable o pasarla como parámetro a otro método, C# utiliza **delegados** (tipos que representan una función con una firma concreta). En lugar de definirlos manualmente, .NET ofrece tres **delegados genéricos predefinidos** que aparecen constantemente al usar `List<T>` y LINQ:
+Para guardar una expresión lambda en una {{< g "variable" "variable" >}} o pasarla como parámetro a otro método, C# utiliza **delegados** (tipos que representan una función con una firma concreta). En lugar de definirlos manualmente, .NET ofrece tres **delegados genéricos predefinidos** que aparecen constantemente al usar `List<T>` y {{< g "linq" "LINQ" >}}:
 
 - **`Action`:** representa funciones que **no devuelven ningún valor** (`void`). Puede recibir de 0 a 16 parámetros.
 
@@ -163,7 +163,7 @@ Func<int, int, bool> comparar = (x, y) =>
 
 ### 1.2. Lambdas con tipos genéricos y ordenación {#sec-1-2}
 
-Al ser tipos genéricos, `Action`, `Func` y `Predicate` permiten trabajar con cualquier tipo `T` (`int`, `double`, `string` o nuestras propias clases) con una sintaxis muy limpia. Normalmente el compilador infiere los tipos de forma automática, aunque también pueden escribirse de manera explícita:
+Al ser tipos genéricos, `Action`, `Func` y `Predicate` permiten trabajar con cualquier tipo `T` (`int`, `double`, `string` o nuestras propias {{< g "clase" "clases" >}}) con una sintaxis muy limpia. Normalmente el compilador infiere los tipos de forma automática, aunque también pueden escribirse de manera explícita:
 
 **Expresiones lambda con tipos genéricos**
 
@@ -240,7 +240,7 @@ int borrados = values.RemoveAll(v => v.Contains("value"));   // borra los tres (
 
 Hacia 2007, al desarrollar aplicaciones en C#/.NET existía un problema recurrente: consultar datos exigía aprender lenguajes y APIs completamente distintos según el origen de la información:
 
-- **Colecciones en memoria:** recorridos manuales, bucles y métodos propios de colecciones genéricas.
+- **Colecciones en memoria:** recorridos manuales, {{< g "bucle" "bucles" >}} y métodos propios de colecciones genéricas.
 - **Bases de datos relacionales:** conectores de ADO.NET y cadenas SQL escritas como texto sin comprobación en compilación.
 - **Ficheros XML:** clases como `XmlDocument` y consultas en `XPath`.
 
@@ -258,7 +258,7 @@ LINQ ofrece **comprobación de tipos en tiempo de compilación** (si te equivoca
 
 #### 2.1.1. Ejemplos de expresiones lambda en LINQ {#sec-2-1-1}
 
-El uso más habitual de las expresiones lambda en C# está ligado a los operadores de consulta de LINQ. Veamos un primer ejemplo sobre un array de enteros:
+El uso más habitual de las expresiones lambda en C# está ligado a los operadores de consulta de LINQ. Veamos un primer ejemplo sobre un {{< g "array" "array" >}} de enteros:
 
 **Consultas LINQ sencillas sobre un array**
 
@@ -604,7 +604,7 @@ List<string> autoresUnicos = arrayLibros
 > - Ejercicio 5 Partiendo de la lista `List<Alumno>` del apartado 2.1.2, utiliza sintaxis de métodos LINQ para obtener:
 >   - Los nombres (solo `string`) de los alumnos mayores de edad, ordenados alfabéticamente.
 >   - La edad media de toda la clase (`Average`) y el alumno de mayor edad (usando `OrderByDescending(a => a.Edad).First()` o `MaxBy(a => a.Edad)` en .NET 6+).
->   - Un booleano indicando si existe algún alumno menor de 18 años (`Any`).
+>   - Un {{< g "booleano" "booleano" >}} indicando si existe algún alumno menor de 18 años (`Any`).
 > - Ejercicio 6 Partiendo del array `arrayLibros` del apartado 2.2, escribe consultas LINQ para:
 >   - Buscar un libro por su `Id` usando `SingleOrDefault` y mostrar su título o un mensaje si no existe.
 >   - Mostrar todos los libros ordenados primero por `Autor` y después por `Titulo`.

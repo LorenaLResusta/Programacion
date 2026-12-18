@@ -10,7 +10,7 @@ title = "Programación"
 | Código | 0485 |
 | Lenguaje | C# (.NET) |
 
-El módulo de **Programación** enseña a escribir programas desde cero: estructuras de control, tipos de datos, arrays y cadenas, funciones y programación orientada a objetos. Después trabaja las colecciones dinámicas, la programación funcional con lambdas y LINQ, los ficheros, la serialización, el acceso a bases de datos y, al final, el consumo de API REST y las aplicaciones web MVC.
+El módulo de **Programación** enseña a escribir programas desde cero: estructuras de control, tipos de datos, {{< g "array" "arrays" >}} y cadenas, funciones y programación {{< g "poo" "orientada a objetos" >}}. Después trabaja las colecciones dinámicas, la programación funcional con lambdas y {{< g "linq" "LINQ" >}}, los ficheros, la {{< g "serializacion" "serialización" >}}, el acceso a bases de datos y, al final, el consumo de API REST y las aplicaciones web MVC.
 
 Es la base de casi todos los módulos de segundo curso, como Acceso a datos, Desarrollo de interfaces o Desarrollo web en entorno servidor.
 

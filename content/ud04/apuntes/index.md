@@ -7,7 +7,7 @@ weight = 1
 
 ### 4.1.1. Definición de un array y acceso a los datos {#sec-4-1-1}
 
-Un **array** (tabla o vector) es un conjunto de elementos del **mismo tipo** almacenados bajo un mismo nombre, a los que se accede mediante su índice numérico. En C# los índices comienzan siempre en **0** (un array de 4 elementos tiene índices `0, 1, 2, 3`). Por convenio, sus nombres se escriben en plural:
+Un **{{< g "array" "array" >}}** (tabla o vector) es un conjunto de elementos del **mismo tipo** almacenados bajo un mismo nombre, a los que se accede mediante su índice numérico. En C# los índices comienzan siempre en **0** (un array de 4 elementos tiene índices `0, 1, 2, 3`). Por convenio, sus nombres se escriben en plural:
 
 **Declaración y acceso a elementos de un array**
 
@@ -50,7 +50,7 @@ class Ejemplo_04_01_01a
 > **Ejercicios propuestos:**
 >
 > - (4.1.1.1) Crea un programa que pida al usuario 4 números, los memorice en un array, calcule su media aritmética y después muestre en pantalla la media y los datos tecleados.
-> - (4.1.1.2) Crea un programa que pida al usuario 5 números reales (`float`) y luego los muestre en el orden contrario al que se introdujeron.
+> - (4.1.1.2) Crea un programa que pida al usuario 5 {{< g "real" "números reales" >}} (`float`) y luego los muestre en el orden contrario al que se introdujeron.
 
 ### 4.1.2. Valor inicial de un array {#sec-4-1-2}
 
@@ -83,7 +83,7 @@ class Ejemplo_04_01_02a
 
 ### 4.1.3. Recorriendo los elementos de una tabla {#sec-4-1-3}
 
-Para evitar repetir acceso a cada posición manualmente, recorremos el array con un bucle `for` (la forma más idiomática es `for (int i = 0; i < 5; i++)`):
+Para evitar repetir acceso a cada posición manualmente, recorremos el array con un {{< g "bucle" "bucle" >}} `for` (la forma más idiomática es `for (int i = 0; i < 5; i++)`):
 
 **Ejemplo_04_01_03a.cs**
 
@@ -279,7 +279,7 @@ class Ejemplo_04_01_04a
 
 10 15 12 15 encontrado en la posición 2 El máximo es 15 Añadiendo 6 al final 10 15 12 6 Borrando el segundo dato 10 12 6 Insertando 30 en la posición 3 10 12 30 6
 
-Veamos explícitamente la diferencia entre una búsqueda incorrecta con `else` y una búsqueda correcta con variable booleana testigo o contador:
+Veamos explícitamente la diferencia entre una búsqueda incorrecta con `else` y una búsqueda correcta con {{< g "variable" "variable" >}} booleana testigo o contador:
 
 **Ejemplo_04_01_04b.cs**
 
@@ -364,7 +364,7 @@ class Ejemplo_04_01_04c
 
 ### 4.1.5. Constantes y tamaño del array (.Length ) {#sec-4-1-5}
 
-En arrays sobredimensionados es buena práctica declarar la capacidad máxima como constante (`const int MAXIMO = 5;`). Si vamos a recorrer un array completo, es aún más seguro usar su propiedad **`.Length`**:
+En arrays sobredimensionados es buena práctica declarar la capacidad máxima como {{< g "constante" "constante" >}} (`const int MAXIMO = 5;`). Si vamos a recorrer un array completo, es aún más seguro usar su propiedad **`.Length`**:
 
 **Ejemplo_04_01_05a.cs**
 
@@ -430,12 +430,42 @@ class Ejemplo_04_01_05b
 > - (4.1.5.1) Crea un programa con un array de los nombres de los meses del año y permite al usuario verlos de enero a diciembre o de diciembre a enero, usando una constante para el tamaño.
 > - (4.1.5.2) Crea una versión del ejercicio anterior usando `.Length` en lugar de la constante.
 
+{{< animacion titulo="Un array y sus índices" alto="230" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "int[] n = new int[5];", forma: etiqueta, w: 340, h: 28, c: 1}
+  - {id: c0, x: 100, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c1, x: 190, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c2, x: 280, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c3, x: 370, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: c4, x: 460, y: 110, t: "0", w: 76, h: 52, c: 1}
+  - {id: i0, x: 100, y: 150, t: "n[0]", forma: texto, w: 70, h: 18}
+  - {id: i1, x: 190, y: 150, t: "n[1]", forma: texto, w: 70, h: 18}
+  - {id: i2, x: 280, y: 150, t: "n[2]", forma: texto, w: 70, h: 18}
+  - {id: i3, x: 370, y: 150, t: "n[3]", forma: texto, w: 70, h: 18}
+  - {id: i4, x: 460, y: 150, t: "n[4]", forma: texto, w: 70, h: 18}
+  - {id: msg, x: 320, y: 205, t: "", forma: etiqueta, w: 520, h: 30, c: 3}
+pasos:
+  - texto: "Un **array** es una fila de cajas del mismo tipo. `new int[5]` reserva **5 casillas**, todas con el valor 0. Se numeran desde el **0**."
+    mostrar: [cod, c0, c1, c2, c3, c4, i0, i1, i2, i3, i4, msg]
+    cambiar: {msg: "5 casillas: índices del 0 al 4"}
+  - texto: "`n[2] = 7;` escribe en la casilla de **índice 2**, que es la tercera."
+    cambiar: {cod: "n[2] = 7;", c2: "7", msg: "La tercera casilla vale 7"}
+    resaltar: [c2, i2]
+  - texto: "`Console.WriteLine(n[2]);` **lee** esa casilla: el contenido no cambia."
+    cambiar: {cod: "Console.WriteLine(n[2]);", msg: "Se muestra 7"}
+    viaje: [{de: c2, a: msg, t: "7", c: 3}]
+  - texto: "El último índice válido es **tamaño − 1**. `n[5]` no existe: el programa se detiene con una excepción."
+    cambiar: {cod: "n[5] = 1;", msg: "IndexOutOfRangeException"}
+    resaltar: [msg]
+    viaje: [{de: cod, a: i4, t: "5", c: 6}]
+{{< /animacion >}}
+
 ## 4.2. Arrays bidimensionales {#sec-4-2}
 
-En C# existen dos formas de declarar tablas de dos dimensiones (recuerda que los corchetes van siempre en el **tipo**, no detrás del nombre de la variable):
+En C# existen dos formas de declarar tablas de dos dimensiones (recuerda que los corchetes van siempre en el **tipo**, no detrás del nombre de la {{< g "variable" "variable" >}}):
 
 - **Arrays rectangulares (`int[,]`):** todas las filas tienen la misma cantidad de columnas (por ejemplo, `int[,] datosAlumnos = new int[2, 20];`). Se recorren consultando el tamaño de cada dimensión con `GetLength(0)` (filas) y `GetLength(1)` (columnas).
-- **Arrays de arrays o *jagged arrays* (`int[][]`):** un array cuyos elementos son a su vez arrays que pueden tener distinto tamaño entre sí (por ejemplo, `int[][] notas = new int[3][];`). Se recorren usando `notas.Length` y `notas[i].Length`.
+- **Arrays de {{< g "array" "arrays" >}} o *jagged arrays* (`int[][]`):** un array cuyos elementos son a su vez arrays que pueden tener distinto tamaño entre sí (por ejemplo, `int[][] notas = new int[3][];`). Se recorren usando `notas.Length` y `notas[i].Length`.
 
 **Ejemplo_04_02a.cs**
 
@@ -535,7 +565,7 @@ class Ejemplo_04_02b
 > **Ejercicios propuestos:**
 >
 > - (4.2.1) Pide al usuario dos bloques de 10 enteros (usando un array bidimensional) y muestra el mayor valor de cada bloque.
-> - (4.2.2) Pide al usuario dos bloques de 6 cadenas de texto. Después pide una nueva cadena y comprueba si aparece en alguno de los dos bloques.
+> - (4.2.2) Pide al usuario dos bloques de 6 {{< g "string" "cadenas de texto" >}}. Después pide una nueva cadena y comprueba si aparece en alguno de los dos bloques.
 > - (4.2.3) Pregunta al usuario el tamaño de dos bloques de enteros (pueden ser distintos, usa `int[][]`), pide sus datos y muestra el mayor de cada bloque.
 > - (4.2.4) *(Álgebra matricial)* Calcula el determinante de una matriz 2×2.
 > - (4.2.5) *(Álgebra matricial)* Calcula el determinante de una matriz 3×3.
@@ -777,7 +807,7 @@ class Ejemplo_04_04_03a
 > - (4.4.3.2) Pide una frase al usuario y muéstrala en orden inverso (de la última letra a la primera).
 > - (4.4.3.3) Pide una frase y una letra e indica si esa letra aparece en la frase.
 > - (4.4.3.4) Suma dos números enteros muy grandes (p. ej., de 50 cifras) leídos como `string`, operando cifra a cifra con acarreo.
-> - (4.4.3.5) Multiplica dos enteros muy grandes (p. ej., de 50 cifras) leídos como `string`, simulando el algoritmo manual.
+> - (4.4.3.5) Multiplica dos enteros muy grandes (p. ej., de 50 cifras) leídos como `string`, simulando el {{< g "algoritmo" "algoritmo" >}} manual.
 
 ### 4.4.4 y 4.4.5. Subcadenas ( Substring ) y búsqueda ( IndexOf , Contains )
 
@@ -908,7 +938,7 @@ class Ejemplo_04_04_06a
 
 El texto es: Hola, que tal estas La primera letra es: H Las tres primeras letras son: Hol La longitud del texto es: 19 La posición de "que" es: 6 La última "a" está en la posición: 17 En mayúsculas: HOLA, QUE TAL ESTAS En minúsculas: hola, que tal estas Si insertamos ", tío": Hola, tío, que tal estas Si borramos las 6 primeras letras: que tal estas Si cambiamos "estas" por "estamos": Hola, que tal estamos Sin espacios en extremos: "hola"
 
-Para trocear una cadena en palabras o campos usamos **`Split`** (con un carácter, un array de delimitadores o sin parámetros para separar por cualquier espacio en blanco; añadiendo `StringSplitOptions.RemoveEmptyEntries` evitamos cadenas vacías si hay varios espacios seguidos). El paso inverso se realiza con **`string.Join`**:
+Para trocear una cadena en palabras o campos usamos **`Split`** (con un carácter, un array de delimitadores o sin {{< g "parametro" "parámetros" >}} para separar por cualquier espacio en blanco; añadiendo `StringSplitOptions.RemoveEmptyEntries` evitamos cadenas vacías si hay varios espacios seguidos). El paso inverso se realiza con **`string.Join`**:
 
 **Ejemplo_04_04_07a.cs**
 
@@ -1045,7 +1075,7 @@ class Ejemplo_04_04_08a
 
 ### 4.4.9 y 4.4.10. StringBuilder y cadenas repetitivas {#sec-4-4-9}
 
-Cuando necesitamos modificar una cadena carácter a carácter o construir textos largos dentro de un bucle de forma eficiente, utilizamos **`StringBuilder`** (en `System.Text`), y al terminar la convertimos a `string` con `.ToString()`:
+Cuando necesitamos modificar una cadena carácter a carácter o construir textos largos dentro de un {{< g "bucle" "bucle" >}} de forma eficiente, utilizamos **`StringBuilder`** (en `System.Text`), y al terminar la convertimos a `string` con `.ToString()`:
 
 **Ejemplo_04_04_09a.cs**
 
@@ -1072,7 +1102,7 @@ class Ejemplo_04_04_09a
 
 Por último, si solo queremos repetir un mismo carácter `n` veces (por ejemplo, para subrayar un título), podemos usar el constructor `new string(char, int)`:
 
-**Cadenas repetitivas con new string(char, int)**
+**Cadenas repetitivas con new string({{< g "char" "char" >}}, int)**
 
 ```csharp
 // Crea "**********" directamente sin bucle
@@ -1088,7 +1118,7 @@ string asteriscos = new string('*', 10);
 
 ## 4.5. Recorriendo arrays y cadenas con foreach {#sec-4-5}
 
-Cuando queremos leer todos los elementos de un array (de una o varias dimensiones) o de una cadena sin necesitar su índice, el bucle `foreach (tipo variable in coleccion)` es mucho más limpio y evita errores de límites:
+Cuando queremos leer todos los elementos de un {{< g "array" "array" >}} (de una o varias dimensiones) o de una cadena sin necesitar su índice, el {{< g "bucle" "bucle" >}} `foreach (tipo variable in coleccion)` es mucho más limpio y evita errores de límites:
 
 **Ejemplo_04_05a.cs**
 
@@ -1146,7 +1176,7 @@ class Ejemplo_04_05b
 
 > **Dos limitaciones importantes de `foreach`:**
 >
-> - **Solo lectura:** la variable de iteración no permite modificar los elementos del array (ni sirve para rellenarlo con `Console.ReadLine()`). Para modificar datos usa un bucle `for`.
+> - **Solo lectura:** la {{< g "variable" "variable" >}} de iteración no permite modificar los elementos del array (ni sirve para rellenarlo con `Console.ReadLine()`). Para modificar datos usa un bucle `for`.
 > - **Arrays sobredimensionados:** `foreach` recorre siempre la *capacidad total* del array (incluidas las posiciones aún vacías con `0` o `null`). Cuando uses un contador `cantidad`, recorre los datos con `for (int i = 0; i < cantidad; i++)`.
 
 > **Ejercicios propuestos:**
@@ -1246,7 +1276,7 @@ class Ejemplo_04_06a
 }
 ```
 
-Este programa funcional es un excelente punto de partida que se puede mejorar añadiendo más campos a cada ficha, paginación al listar, validaciones de entrada, búsqueda parcial, borrado, modificación, ordenación y, en temas posteriores, funciones, POO y persistencia en ficheros.
+Este programa funcional es un excelente punto de partida que se puede mejorar añadiendo más campos a cada ficha, paginación al listar, validaciones de entrada, búsqueda parcial, borrado, modificación, ordenación y, en temas posteriores, {{< g "funcion" "funciones" >}}, POO y persistencia en ficheros.
 
 > **Ejercicios propuestos:**
 >
@@ -1258,7 +1288,7 @@ Este programa funcional es un excelente punto de partida que se puede mejorar a�
 > - (4.6.6) Amplía 4.6.5 para realizar búsqueda incremental letra a letra (`"j"`, `"ju"`, `"jua"`...).
 > - (4.6.7) Amplía `04_06a` para permitir borrar una ficha desplazando las posteriores hacia atrás y decrementando `numeroFichas`.
 > - (4.6.8) Mejora `04_06a` para modificar una ficha por su número, permitiendo pulsar Intro vacío para conservar el valor anterior.
-> - (4.6.9) Amplía `04_06a` para ordenar las fichas alfabéticamente por nombre aplicando un algoritmo de ordenación del apartado siguiente.
+> - (4.6.9) Amplía `04_06a` para ordenar las fichas alfabéticamente por nombre aplicando un {{< g "algoritmo" "algoritmo" >}} de ordenación del apartado siguiente.
 
 ## 4.7. Ordenaciones simples y búsqueda binaria (ampliación) {#sec-4-7}
 

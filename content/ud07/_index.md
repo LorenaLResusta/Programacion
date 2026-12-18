@@ -3,7 +3,7 @@ title = "Tema 7. Gestión dinámica de memoria y programación funcional"
 weight = 7
 +++
 
-Pilas, colas, listas, diccionarios, conjuntos y colecciones genéricas en C#.
+Pilas, {{< g "cola" "colas" >}}, listas, {{< g "diccionario" "diccionarios" >}}, conjuntos y colecciones genéricas en C#.
 
 ### Material del tema
 
@@ -18,4 +18,4 @@ Pilas, colas, listas, diccionarios, conjuntos y colecciones genéricas en C#.
 ## Bibliografía
 
 - Cabanes, N., Iborra, N. y Blasco, J. *Tema 7 — Gestión dinámica de memoria (C#)*. Apuntes de Programación de 1.º DAM y DAW, I.E.S. San Vicente. <https://fxblascob.github.io/programacion/07_estructuras_dinamicas/07_estructuras_dinamicas.html>
-- Cabanes, N., Iborra, N. y Blasco, J. *Programación funcional en C# — Expresiones Lambda y LINQ*. Apuntes de Programación de 1.º DAM y DAW, I.E.S. San Vicente. <https://fxblascob.github.io/programacion/07_estructuras_dinamicas/programacion_funcional.html>
+- Cabanes, N., Iborra, N. y Blasco, J. *Programación funcional en C# — Expresiones Lambda y {{< g "linq" "LINQ" >}}*. Apuntes de Programación de 1.º DAM y DAW, I.E.S. San Vicente. <https://fxblascob.github.io/programacion/07_estructuras_dinamicas/programacion_funcional.html>

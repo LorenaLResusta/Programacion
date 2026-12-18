@@ -5,7 +5,7 @@ weight = 1
 
 ## 1 Introducción (instalación y despliegue de las herramientas) {#sec-1}
 
-Este material tiene como finalidad servir de ejemplo para el diseño y la implementación de una aplicación de gestión con acceso a bases de datos utilizando para ello un entorno gráfico como Windows Forms.
+Este material tiene como finalidad servir de ejemplo para el diseño y la implementación de una aplicación de gestión con acceso a bases de datos utilizando para ello un entorno gráfico como {{< g "windowsforms" "Windows Forms" >}}.
 
 ### 1.1 Instalación del SGBD {#sec-1-1}
 
@@ -77,7 +77,7 @@ A partir del modelo E/R definimos el siguiente modelo relacional (con los nombre
 
 ![Diagrama de clases completo de la aplicación Academia](11_bases_de_datos_img/08_diagrama_clases.png)
 
-*Diagrama de clases completo del proyecto Academia (haz clic sobre la imagen para ampliarla).*
+*Diagrama de {{< g "clase" "clases" >}} completo del proyecto Academia (haz clic sobre la imagen para ampliarla).*
 
 ### 2.2 Capas de la programación {#sec-2-2}
 
@@ -240,7 +240,7 @@ namespace academia_03data
 
 ##### 2.3.2.1 La clase Alumno
 
-Una clase que contiene todas las propiedades de un alumno, junto con sus *getters* y *setters* y los constructores: uno sin parámetros y otro completo con todas las propiedades (en el mismo orden que las columnas de la tabla `alumnos`). Esta clase representa los datos que vemos en el formulario de un alumno:
+Una clase que contiene todas las propiedades de un alumno, junto con sus *getters* y *setters* y los constructores: uno sin {{< g "parametro" "parámetros" >}} y otro completo con todas las propiedades (en el mismo orden que las columnas de la tabla `alumnos`). Esta clase representa los datos que vemos en el formulario de un alumno:
 
 **Alumno.cs (C#)**
 
@@ -438,7 +438,7 @@ A partir de los ejemplos de código y del análisis propuesto, desarrolla la apl
 
 1.  Primero haz que funcione la parte del mantenimiento de alumnos. En segundo lugar implementa el mantenimiento de cursos y en tercer lugar implementa la parte de matrículas.
 
-2.  Una vez creado el proyecto, una buena idea para mantener la separación entre capas es tener las clases pertenecientes a cada una de ellas en carpetas diferentes; en el ejemplo tenemos:
+2.  Una vez creado el proyecto, una buena idea para mantener la separación entre capas es tener las {{< g "clase" "clases" >}} pertenecientes a cada una de ellas en carpetas diferentes; en el ejemplo tenemos:
 
     - `01view` → para las vistas, es decir, los formularios
     - `02application` → para las clases de la lógica de negocio

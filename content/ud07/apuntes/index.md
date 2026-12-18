@@ -5,7 +5,7 @@ weight = 1
 
 ## 7.1. ¿Por qué usar estructuras dinámicas? {#sec-7-1}
 
-Hasta ahora teníamos una serie de variables que declarábamos al principio del programa o de cada función. Estas variables, que reciben el nombre de **estáticas**, tienen un tamaño asignado desde el momento en que se crea el programa. Es el caso de los tipos de datos nativos del sistema (`byte`, `int`, `double`, etc.), así como de algunos datos compuestos: los arrays y los `struct`.
+Hasta ahora teníamos una serie de {{< g "variable" "variables" >}} que declarábamos al principio del programa o de cada {{< g "funcion" "función" >}}. Estas variables, que reciben el nombre de **estáticas**, tienen un tamaño asignado desde el momento en que se crea el programa. Es el caso de los tipos de datos nativos del sistema (`byte`, `int`, `double`, etc.), así como de algunos datos compuestos: los {{< g "array" "arrays" >}} y los `struct`.
 
 Este tipo de variables son sencillas de usar y rápidas... en caso de que sólo vayamos a manejar estructuras de datos que no cambien. A cambio, resultan poco eficientes si tenemos estructuras cuyo tamaño no sea siempre el mismo, por motivos que comentaremos a continuación.
 
@@ -19,8 +19,8 @@ La alternativa real es crear estructuras **dinámicas**, que puedan ir creciendo
 
 Algunos ejemplos de estructuras de este tipo son:
 
-- Las **pilas**. Una "pila de datos" se comportará de forma similar a una pila de libros: podemos apilar cosas en la cima, o extraer de la cima. Se supone que no se puede tomar elementos de otro sitio que no sea la cima, ni dejarlos en otro sitio distinto. De igual modo, se supone que la pila no tiene un tamaño máximo definido, sino que puede crecer arbitrariamente.
-- Las **colas**. Una "cola de datos" se comportará como las colas del cine (en teoría): la gente llega por un sitio (la cola) y sale por el opuesto (la cabeza). Al igual que antes, supondremos que un elemento no puede entrar ni salir en posiciones intermedias de la cola y que ésta puede crecer hasta un tamaño indefinido.
+- Las **{{< g "pila" "pilas" >}}**. Una "pila de datos" se comportará de forma similar a una pila de libros: podemos apilar cosas en la cima, o extraer de la cima. Se supone que no se puede tomar elementos de otro sitio que no sea la cima, ni dejarlos en otro sitio distinto. De igual modo, se supone que la pila no tiene un tamaño máximo definido, sino que puede crecer arbitrariamente.
+- Las **{{< g "cola" "colas" >}}**. Una "cola de datos" se comportará como las colas del cine (en teoría): la gente llega por un sitio (la cola) y sale por el opuesto (la cabeza). Al igual que antes, supondremos que un elemento no puede entrar ni salir en posiciones intermedias de la cola y que ésta puede crecer hasta un tamaño indefinido.
 - Las **listas**, más versátiles pero más complejas de programar, en las que se puede añadir elementos en cualquier posición y obtenerlos o borrarlos de cualquier posición.
 
 Y existen otras estructuras dinámicas más complejas y que nosotros no trataremos, como los **árboles**, en los que cada elemento puede tener varios sucesores (se parte de un elemento "raíz", y la estructura se va ramificando), o los **grafos**, formados por una serie de nodos unidos por aristas.
@@ -29,7 +29,7 @@ Todas estas estructuras tienen en común que, si se programan correctamente, pue
 
 ## 7.2. Pilas en C#: Stack\<T\> {#sec-7-2}
 
-Para crear una pila en C# moderno emplearemos la clase genérica `Stack<T>` (del espacio de nombres `System.Collections.Generic`), indicando entre ángulos el tipo de datos que va a almacenar (por ejemplo, `Stack<string>` o `Stack<int>`). Una pila permite introducir un nuevo elemento en la cima («apilar», `Push`) y extraer el elemento que hay en la cima («desapilar», `Pop`).
+Para crear una pila en C# moderno emplearemos la {{< g "clase" "clase" >}} genérica `Stack<T>` (del espacio de nombres `System.Collections.Generic`), indicando entre ángulos el tipo de datos que va a almacenar (por ejemplo, `Stack<string>` o `Stack<int>`). Una pila permite introducir un nuevo elemento en la cima («apilar», `Push`) y extraer el elemento que hay en la cima («desapilar», `Pop`).
 
 Este tipo de estructuras se denota mediante las siglas **LIFO** (*Last In, First Out*: lo último en entrar es lo primero en salir).
 
@@ -107,7 +107,7 @@ class Ejemplo_7_02b
 }
 ```
 
-Como se ve en el ejemplo anterior, hemos mirado el ".Count" antes de entrar al bucle "for", porque se trata de un valor que va cambiando a medida que se extraen datos de la pila. Por eso, será peligroso que .Count sea el límite de un bucle "for", o, de lo contrario, es probable que recorramos menos posiciones que el total existente en la pila. Como alternativa, se puede usar un "while", como muestra el siguiente ejemplo:
+Como se ve en el ejemplo anterior, hemos mirado el ".Count" antes de entrar al {{< g "bucle" "bucle" >}} "for", porque se trata de un valor que va cambiando a medida que se extraen datos de la pila. Por eso, será peligroso que .Count sea el límite de un bucle "for", o, de lo contrario, es probable que recorramos menos posiciones que el total existente en la pila. Como alternativa, se puede usar un "while", como muestra el siguiente ejemplo:
 
 **Ejemplo_7_02c.cs**
 
@@ -146,7 +146,7 @@ class Ejemplo_7_02c
 La implementación de una pila en C# incorpora también métodos adicionales muy útiles:
 
 - `Peek()`: mira el valor que hay en la cima sin extraerlo.
-- `TryPop(out T resultado)` y `TryPeek(out T resultado)`: intentan extraer o consultar la cima devolviendo `false` si la pila está vacía, en lugar de lanzar una excepción.
+- `TryPop(out T resultado)` y `TryPeek(out T resultado)`: intentan extraer o consultar la cima devolviendo `false` si la pila está vacía, en lugar de lanzar una {{< g "excepcion" "excepción" >}}.
 - `Clear()`: borra todo el contenido de la pila.
 - `Contains(valor)`: indica si un cierto elemento está en la pila.
 - `ToArray()`: devuelve toda la pila convertida a un array.
@@ -158,6 +158,36 @@ La implementación de una pila en C# incorpora también métodos adicionales muy
 > - (7.2.1) Crea un programa que pida al usuario 5 números enteros y luego los muestre en orden contrario, utilizando una pila.
 > - (7.2.2) Crea una clase que imite el comportamiento de una pila, pero usando internamente un array (si no lo consigues, no te preocupes; en un apartado posterior veremos una forma de hacerlo).
 > - (7.2.3) La "notación polaca inversa" es una forma de expresar operaciones que consiste en indicar los operandos antes del correspondiente operador. Por ejemplo, en vez de "3+4" se escribiría "3 4 +". Es una notación que no necesita paréntesis y que se puede resolver usando una pila: si se recibe un dato numérico, éste se guarda en la pila; si se recibe un operador, se obtienen los dos operandos que hay en la cima de la pila, se realiza la operación y se apila su resultado. El proceso termina cuando sólo hay un dato en la pila. Por ejemplo, "3 4 +" se convierte en: apilar 3, apilar 4, sacar dos datos y sumarlos, guardar 7, terminado. Impleméntalo y comprueba si el resultado de "3 4 6 5 - + \* 6 +" es 21.
+
+{{< animacion titulo="Una pila: el último en entrar es el primero en salir" alto="260" >}}
+nodos:
+  - {id: cod, x: 320, y: 28, t: "Stack<string> pila = new Stack<string>();", forma: etiqueta, w: 440, h: 28, c: 1}
+  - {id: base, x: 320, y: 232, t: "fondo de la pila", forma: texto, w: 200, h: 18}
+  - {id: a, x: 320, y: 195, t: "A", w: 160, h: 34, c: 1}
+  - {id: b, x: 320, y: 155, t: "B", w: 160, h: 34, c: 2}
+  - {id: c, x: 320, y: 115, t: "C", w: 160, h: 34, c: 5}
+  - {id: sal, x: 530, y: 115, t: "", forma: etiqueta, w: 150, h: 30, c: 3}
+  - {id: cima, x: 140, y: 115, t: "cima →", forma: texto, w: 100, h: 20}
+pasos:
+  - texto: "Una **pila** es una colección con un solo extremo abierto: la **cima**. Empieza vacía."
+    mostrar: [cod, base]
+  - texto: "`pila.Push(\"A\")` **apila** A. Ahora A está en la cima."
+    mostrar: [a]
+    cambiar: {cod: "pila.Push(\"A\");"}
+    resaltar: [a]
+  - texto: "`Push(\"B\")` y `Push(\"C\")`: cada elemento nuevo se coloca **encima** del anterior."
+    mostrar: [b, c, cima]
+    cambiar: {cod: "pila.Push(\"B\"); pila.Push(\"C\");"}
+    resaltar: [c]
+  - texto: "`pila.Pop()` **desapila** y devuelve el de la cima: sale **C**, el último que entró (LIFO)."
+    ocultar: [c]
+    mostrar: [sal]
+    cambiar: {cod: "string x = pila.Pop();", sal: "x = \"C\"", cima: "cima →"}
+    viaje: [{de: c, a: sal, t: "C", c: 3}]
+  - texto: "`pila.Peek()` solo **mira** la cima (ahora B) sin sacarla. Una pila es útil para deshacer acciones o recorrer en orden inverso."
+    cambiar: {cod: "pila.Peek();  // B", sal: "B (sigue dentro)"}
+    resaltar: [b]
+{{< /animacion >}}
 
 ## 7.3. Colas en C#: Queue\<T\> {#sec-7-3}
 
@@ -242,7 +272,7 @@ Como también ocurría con la pila, `Queue<T>` ofrece métodos adicionales:
 
 > **Ejercicios propuestos:**
 >
-> - (7.3.1) Crea un programa que pida al usuario 5 números reales de doble precisión, los guarde en una cola y luego los muestre en pantalla.
+> - (7.3.1) Crea un programa que pida al usuario 5 {{< g "real" "números reales" >}} de doble precisión, los guarde en una cola y luego los muestre en pantalla.
 > - (7.3.2) Crea un programa que pida frases al usuario, hasta que introduzca una frase vacía. En ese momento, mostrará todas las frases que se habían introducido.
 
 ## 7.4. Listas en C#: List\<T\> {#sec-7-4}
@@ -256,7 +286,7 @@ En un `List<T>` podemos:
 - Recuperar o modificar un elemento de cualquier posición usando corchetes (`miLista[i]`), igual que en los arrays.
 - Recorrer toda la lista con `foreach` o `for` (usando `Count`).
 - Buscar con `Contains(dato)`, `IndexOf(dato)` o mediante búsqueda binaria con `BinarySearch(dato)` si los datos están ordenados.
-- Eliminar elementos con `Remove(dato)` o `RemoveAt(posición)`, invertirla con `Reverse()` y ordenarla con `Sort()` (para tipos compuestos propios como clases o `struct` deberemos implementar `IComparable<T>` o pasar una expresión lambda de comparación).
+- Eliminar elementos con `Remove(dato)` o `RemoveAt(posición)`, invertirla con `Reverse()` y ordenarla con `Sort()` (para tipos compuestos propios como clases o `struct` deberemos implementar `IComparable<T>` o pasar una {{< g "lambda" "expresión lambda" >}} de comparación).
 
 Vamos a ver un ejemplo de la mayoría de sus posibilidades con `List<string>`:
 
@@ -469,7 +499,7 @@ class Ejemplo_7_04d
 }
 ```
 
-> **Para profundizar con lambdas y LINQ:** métodos como `Find`, `FindAll`, `RemoveAll`, `Sort` con lambdas y todas las consultas **LINQ** (`Where`, `Select`, `OrderBy`, `GroupBy`…) se desarrollan en el complemento de este tema: [Programación funcional en C# (Expresiones Lambda y LINQ)](https://lorenalresusta.github.io/Programacion/ud07/programacion-funcional/).
+> **Para profundizar con lambdas y {{< g "linq" "LINQ" >}}:** métodos como `Find`, `FindAll`, `RemoveAll`, `Sort` con lambdas y todas las consultas **LINQ** (`Where`, `Select`, `OrderBy`, `GroupBy`…) se desarrollan en el complemento de este tema: [Programación funcional en C# (Expresiones Lambda y LINQ)](https://lorenalresusta.github.io/Programacion/ud07/programacion-funcional/).
 
 > **Ejercicios propuestos:**
 >
@@ -481,7 +511,7 @@ class Ejemplo_7_04d
 
 ## 7.5. Diccionarios (1: SortedList\<TKey, TValue\> ) {#sec-7-5}
 
-En un **diccionario**, cada elemento está formado por una pareja de datos: una **clave** (única) y un **valor** (como en un diccionario tradicional: la palabra y su definición). Se pueden añadir elementos con `Add(clave, valor)` y acceder mediante corchetes:
+En un **{{< g "diccionario" "diccionario" >}}**, cada elemento está formado por una pareja de datos: una **clave** (única) y un **valor** (como en un diccionario tradicional: la palabra y su definición). Se pueden añadir elementos con `Add(clave, valor)` y acceder mediante corchetes:
 
 **Ejemplo C#**
 
@@ -533,12 +563,12 @@ class Ejemplo_7_05a
 
 Su resultado sería:
 
-Cantidad de palabras en el diccionario: 3 Lista de palabras y su significado: adiós = good bye hasta luego = see you later hola = hello Traducción de "hola": hello
+Cantidad de palabras en el diccionario: 3 {{< g "lista" "Lista" >}} de palabras y su significado: adiós = good bye hasta luego = see you later hola = hello Traducción de "hola": hello
 
 Otras posibilidades habituales de `SortedList<TKey, TValue>` son:
 
 - `ContainsKey(clave)` y `ContainsValue(valor)`: comprueban si existe una clave o un valor.
-- `TryGetValue(clave, out valor)`: obtiene el valor asociado a una clave sin lanzar excepción si no existe.
+- `TryGetValue(clave, out valor)`: obtiene el valor asociado a una clave sin lanzar {{< g "excepcion" "excepción" >}} si no existe.
 - `Keys[i]` y `Values[i]`: acceden a la clave o valor por su posición ordenada.
 - `IndexOfKey(clave)` e `IndexOfValue(valor)`: devuelven la posición de una clave o valor.
 - `Remove(clave)`, `RemoveAt(posición)` y `Clear()`: eliminan un elemento concreto o vacían toda la colección.
@@ -552,7 +582,7 @@ Otras posibilidades habituales de `SortedList<TKey, TValue>` son:
 
 ## 7.6. Diccionarios (2: Dictionary\<TKey, TValue\> ) {#sec-7-6}
 
-`Dictionary<TKey, TValue>` almacena parejas clave-valor igual que `SortedList<TKey, TValue>`, pero internamente utiliza una **tabla hash** (función de dispersión). Eso significa que los datos no se guardan ordenados y ocupa algo más de memoria, pero a cambio el acceso a partir de la clave es **muy rápido** (tiempo constante O(1)), mucho más rápido que una búsqueda secuencial o binaria en una lista.
+`Dictionary<TKey, TValue>` almacena parejas clave-valor igual que `SortedList<TKey, TValue>`, pero internamente utiliza una **tabla hash** ({{< g "funcion" "función" >}} de dispersión). Eso significa que los datos no se guardan ordenados y ocupa algo más de memoria, pero a cambio el acceso a partir de la clave es **muy rápido** (tiempo {{< g "constante" "constante" >}} O(1)), mucho más rápido que una búsqueda secuencial o binaria en una lista.
 
 Si accedemos mediante corchetes a una clave que no existe (`miDiccio["inexistente"]`), `Dictionary<TKey, TValue>` lanza una excepción `KeyNotFoundException` (y llamar a `Add` con una clave duplicada lanza `ArgumentException`). Para evitarlo podemos comprobar primero con `ContainsKey` o, mejor aún, utilizar **`TryGetValue(clave, out valor)`**, que realiza una sola búsqueda:
 
@@ -612,9 +642,9 @@ Dictionary<string, string> miDiccio = new Dictionary<string, string>(500);
 
 ## 7.7. Recorrido y enumeradores (ampliación) {#sec-7-7}
 
-En C# moderno, la forma habitual y recomendada de recorrer cualquier colección (pilas, colas, listas, diccionarios o conjuntos) es el bucle **`foreach`**. Además, al recorrer con `foreach` una pila o una cola, los datos **no se extraen** de la estructura:
+En C# moderno, la forma habitual y recomendada de recorrer cualquier colección ({{< g "pila" "pilas" >}}, {{< g "cola" "colas" >}}, listas, diccionarios o conjuntos) es el {{< g "bucle" "bucle" >}} **`foreach`**. Además, al recorrer con `foreach` una pila o una cola, los datos **no se extraen** de la estructura:
 
-**Ejemplo_7_07a.cs — foreach en Stack\<T\>**
+**Ejemplo_7_07a.cs — {{< g "foreach" "foreach" >}} en Stack\<T\>**
 
 ```csharp
 // Ejemplo_7_07a.cs
@@ -717,7 +747,7 @@ class Ejemplo_7_08a
 
 Además, los conjuntos incorporan operaciones matemáticas directas entre dos conjuntos: `UnionWith(otro)` (unión), `IntersectWith(otro)` (intersección) y `ExceptWith(otro)` (diferencia).
 
-> **Nota con clases propias:** con tipos básicos y `string`, `HashSet<T>` detecta duplicados por valor automáticamente. Si almacenas objetos de una clase propia (por ejemplo `HashSet<Alumno>`), por defecto comparará por *referencia en memoria* (dos `new Alumno(...)` con los mismos datos se considerarían distintos) salvo que sobrescribas `Equals` y `GetHashCode` (o uses un `record` en C# 9+).
+> **Nota con {{< g "clase" "clases" >}} propias:** con tipos básicos y `string`, `HashSet<T>` detecta duplicados por valor automáticamente. Si almacenas objetos de una clase propia (por ejemplo `HashSet<Alumno>`), por defecto comparará por *referencia en memoria* (dos `new Alumno(...)` con los mismos datos se considerarían distintos) salvo que sobrescribas `Equals` y `GetHashCode` (o uses un `record` en C# 9+).
 
 > **Ejercicios propuestos:**
 >
@@ -740,7 +770,7 @@ Además, los conjuntos incorporan operaciones matemáticas directas entre dos co
 
 Las estructuras dinámicas se pueden imitar usando estructuras estáticas sobredimensionadas, y esto puede ser un ejercicio de programación interesante. Por ejemplo, podríamos imitar una pila dando los siguientes pasos:
 
-- Utilizamos internamente un array más grande que la cantidad de datos que esperemos que vaya a almacenar la pila.
+- Utilizamos internamente un {{< g "array" "array" >}} más grande que la cantidad de datos que esperemos que vaya a almacenar la pila.
 - Creamos una función "Apilar", que añade en la primera posición libre del array (inicialmente la 0) y después incrementa esa posición, para que el siguiente dato se introduzca a continuación.
 - Creamos también una función "Desapilar", que devuelve el dato que hay en la última posición, y que disminuye el contador que indica la posición, de modo que el siguiente dato que se obtuviera sería el que se introdujo con anterioridad a éste.
 
