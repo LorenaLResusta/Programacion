@@ -422,6 +422,9 @@ pasos:
     viaje: [{de: cod, a: i4, t: "5", c: 6}]
 {{< /animacion >}}
 
+> [!WARNING]
+> **Error típico:** `IndexOutOfRangeException`. Un array de 5 elementos va de la posición 0 a la 4. Si tu bucle usa `i <= datos.Length`, se sale en la última vuelta: usa `<`.
+
 {{< practicasec "ud04-arrays-y-cadenas" "p-4-1" >}}
 
 ## 4.2. Arrays bidimensionales {#sec-4-2}
@@ -1003,6 +1006,9 @@ Por último, si solo queremos repetir un mismo carácter `n` veces (por ejemplo,
 string asteriscos = new string('*', 10);
 ```
 
+> [!TIP]
+> **Las cadenas no se modifican.** `texto.ToUpper();` por sí solo no cambia nada: guarda el resultado con `texto = texto.ToUpper();`. Lo mismo ocurre con `Replace`, `Trim` y `Substring`.
+
 {{< practicasec "ud04-arrays-y-cadenas" "p-4-4" >}}
 
 ## 4.5. Recorriendo arrays y cadenas con foreach {#sec-4-5}
@@ -1375,3 +1381,6 @@ class Ejemplo_04_07c
 > **Ordenar un array sobredimensionado con `Array.Sort`:** si tu array tiene capacidad 100 pero solo `cantidad` posiciones ocupadas, usa la sobrecarga `Array.Sort(datos, 0, cantidad)`; si llamaras a `Array.Sort(datos)` sin indicar el rango, movería los ceros vacíos del final al principio del array.
 
 {{< practicasec "ud04-arrays-y-cadenas" "p-4-7" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD04](/ud04-arrays-y-cadenas/ud04-juego/): quiz, parejas y caza de errores.

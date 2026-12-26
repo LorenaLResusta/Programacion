@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué indica `void` en una función?"
+  o: ["Que no devuelve ningún valor", "Que no tiene parámetros", "Que está vacía", "Que es privada"]
+  e: "Una función void hace algo, pero no entrega un resultado con return."
+  ref: sec-5-4
+- q: "`static int Doble(int n)` recibe una variable `x`. Si dentro se cambia `n`, ¿qué le pasa a `x`?"
+  o: ["Nada, n es una copia", "También cambia", "Se pone a 0", "Da un error"]
+  e: "Por defecto los parámetros se pasan por valor. Para cambiar el original se usa ref."
+  ref: sec-5-7
+- q: "¿Qué tiene que tener siempre una función recursiva para no repetirse sin fin?"
+  o: ["Un caso base", "Un bucle for", "Una variable global", "Dos parámetros"]
+  e: "El caso base es el que se resuelve sin volver a llamar a la función."
+  ref: sec-5-9
+- q: "¿Dónde se puede usar una variable local?"
+  o: ["Solo dentro del bloque donde se declara", "En todo el programa", "En todas las funciones", "Solo en Main"]
+  e: "Así dos funciones pueden usar el mismo nombre de variable sin molestarse."
+  ref: sec-5-5
+- q: "¿Qué diferencia hay entre `ref` y `out`?"
+  o: ["Con out no hace falta dar valor a la variable antes de llamar", "out es más rápido", "ref solo sirve para textos", "Son iguales"]
+  e: "Con out, la función está obligada a dar un valor. Es lo que hace int.TryParse."
+  ref: sec-5-7
+- q: "¿Qué ventaja da dividir un programa en funciones?"
+  o: ["Es más fácil de leer, probar y reutilizar", "Ocupa siempre menos memoria", "Evita usar variables", "No necesita compilarse"]
+  e: "Cada función resuelve una parte pequeña del problema y se puede comprobar por separado."
+  ref: sec-5-1
+- q: "Con `static void Saluda(string nombre = \"clase\")`, ¿qué pasa al llamar a `Saluda();`?"
+  o: ["Usa el valor «clase»", "No compila", "El nombre queda vacío", "Pide el nombre por teclado"]
+  e: "Es un parámetro con valor por defecto: se usa si no se indica otro."
+  ref: sec-5-11
+parejas:
+- ["return", "Devuelve un valor y termina la función"]
+- ["ref", "Permite modificar la variable original"]
+- ["Parámetro", "Dato que recibe una función"]
+- ["Recursividad", "Una función que se llama a sí misma"]
+- ["Variable global", "Se ve desde todas las funciones de la clase"]
+- ["Lambda", "Función breve sin nombre, con =>"]
+caza:
+  titulo: "Factorial recursivo"
+  lineas:
+  - ["static void Factorial(int n)", "Tiene que devolver el resultado: static int Factorial(int n)."]
+  - ["{"]
+  - ["    if (n <= 1)"]
+  - ["        return 0;", "El factorial de 0 y de 1 es 1. Con 0, todos los resultados serían 0."]
+  - ["    return n * Factorial(n);", "Se llama con el mismo número y no termina nunca: debe ser Factorial(n - 1)."]
+  - ["}"]
+  - ["static void Main()"]
+  - ["{"]
+  - ["    Console.WriteLine(Factorial(5));"]
+  - ["}"]

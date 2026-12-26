@@ -11,6 +11,7 @@ Persistencia de {{< g "clase" "objetos" >}} en texto plano, XML y JSON.
 |---|---|
 | [Teoría](/ud10-serializacion/ud10-teoria/) | Apuntes del tema |
 | [Prácticas](/ud10-serializacion/ud10-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud10-serializacion/ud10-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

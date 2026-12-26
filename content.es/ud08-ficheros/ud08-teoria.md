@@ -263,6 +263,9 @@ class Ejemplo_08_03b
 
 Por supuesto, en la práctica es recomendable envolver el `StreamReader` en un bloque `using` para asegurar que el fichero se cierre automáticamente al terminar.
 
+> [!TIP]
+> **¿No encuentras tu fichero?** Con una ruta relativa, el programa lo busca en la carpeta desde la que se ejecuta, por ejemplo `bin/Debug/...`. Escribe `Console.WriteLine(Path.GetFullPath("datos.txt"));` y verás la ruta exacta.
+
 {{< practicasec "ud08-ficheros" "p-8-3" >}}
 
 ## 8.4. Añadir a un fichero existente {#sec-8-4}
@@ -322,6 +325,9 @@ class Ejemplo_08_04b
     }
 }
 ```
+
+> [!WARNING]
+> **Cuidado:** `File.CreateText` sobre un fichero que ya existe **borra su contenido** sin preguntar. Si quieres conservarlo, usa `File.AppendText`.
 
 {{< practicasec "ud08-ficheros" "p-8-4" >}}
 
@@ -570,6 +576,9 @@ class Ejemplo_08_09b
 
 Hay que recordar que, como ya vimos, se puede usar `try...catch` para comprobar también otros errores relacionados con la entrada de datos, como los problemas de conversión de datos (por ejemplo, si esperamos que el usuario introduzca un número, pero, en lugar de ello, ha tecleado un texto).
 
-> **Siguiente paso — guardar {{< g "clase" "objetos" >}} sin formatos manuales:** en los ejercicios `8.1.2` y `8.1.3` habrás comprobado que diseñar y leer a mano ficheros de texto para guardar objetos (libros, fichas…) es laborioso y propenso a errores. En el [Tema 10: Serialización en C#](https://lorenalresusta.github.io/Programacion/ud10/apuntes/) verás cómo guardar y recuperar listas completas de objetos en formato estándar **JSON** o **XML** con muy pocas líneas de código.
+> **Siguiente paso — guardar {{< g "clase" "objetos" >}} sin formatos manuales:** en los ejercicios `8.1.2` y `8.1.3` habrás comprobado que diseñar y leer a mano ficheros de texto para guardar objetos (libros, fichas…) es laborioso y propenso a errores. En el [Tema 10: Serialización en C#](/ud10-serializacion/ud10-teoria/) verás cómo guardar y recuperar listas completas de objetos en formato estándar **JSON** o **XML** con muy pocas líneas de código.
 
 {{< practicasec "ud08-ficheros" "p-8-9" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD08](/ud08-ficheros/ud08-juego/): quiz, parejas y caza de errores.

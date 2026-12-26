@@ -11,6 +11,7 @@ Condiciones (if, else, switch, operador ternario), {{< g "bucle" "bucles" >}} (w
 |---|---|
 | [Teoría](/ud02-estructuras-de-control/ud02-teoria/) | Apuntes del tema |
 | [Prácticas](/ud02-estructuras-de-control/ud02-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud02-estructuras-de-control/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

@@ -11,6 +11,7 @@ Enteros, reales, formato, cambios de base, Math, caracteres, secuencias de escap
 |---|---|
 | [Teoría](/ud03-tipos-de-datos/ud03-teoria/) | Apuntes del tema |
 | [Prácticas](/ud03-tipos-de-datos/ud03-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud03-tipos-de-datos/ud03-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

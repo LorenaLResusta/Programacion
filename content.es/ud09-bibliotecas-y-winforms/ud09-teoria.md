@@ -351,6 +351,9 @@ class Ejemplo_09_03a
 }
 ```
 
+> [!TIP]
+> **Crea un solo `Random`** y reutilízalo en todo el programa. En versiones antiguas de .NET, crear uno en cada vuelta del bucle repite los mismos números. En .NET moderno puedes usar `Random.Shared`.
+
 {{< practicasec "ud09-bibliotecas-y-winforms" "p-9-3" >}}
 
 ## 9.4. Lectura de directorios {#sec-9-4}
@@ -549,6 +552,7 @@ class Ejemplo_09_05b
 }
 ```
 
+> [!IMPORTANT]
 > **Importante en .NET moderno:** en .NET Core / .NET 6+, `ProcessStartInfo.UseShellExecute` vale `false` por defecto (al contrario que en .NET Framework). Si quieres abrir un documento/URL con la aplicación por defecto del sistema o aplicar `WindowStyle`, debes establecer `UseShellExecute = true`. Además, `Process` implementa `IDisposable`, por lo que conviene liberarlo con `using`.
 
 {{< practicasec "ud09-bibliotecas-y-winforms" "p-9-5" >}}
@@ -589,6 +593,7 @@ class Ejemplo_09_06a
 }
 ```
 
+> [!NOTE]
 > **Nota sobre `Environment.ExitCode`:** esta propiedad representa el código de salida que devolverá **nuestro propio proceso** al sistema operativo cuando finalice (por defecto `0`, indicando éxito; cualquier otro valor suele indicar error). También ten en cuenta que `SpecialFolder.System` está pensado para Windows (en Linux devuelve una cadena vacía), mientras que `SpecialFolder.UserProfile` o `SpecialFolder.MyDocuments` funcionan en todos los sistemas.
 
 {{< practicasec "ud09-bibliotecas-y-winforms" "p-9-6" >}}
@@ -607,6 +612,7 @@ Los bloques fundamentales para empezar a construir patrones son:
 | `*`, `+`, `?`              | Cuantificadores: 0 o más (`*`), 1 o más (`+`), 0 o 1 (`?`)                | `-?\d+`: signo menos opcional seguido de cifras   |
 | `{n}`, `{n,m}`             | Repetición exacta (`n`) o rango (entre `n` y `m`)                         | `^\d{5}$`: exactamente 5 dígitos                  |
 
+> [!WARNING]
 > **Cuidado con la cadena vacía y las coincidencias parciales:** un patrón sin anclas como `[0-9]+` acepta `"abc123xyz"` porque encuentra cifras dentro. Y un patrón con `*` (como `^[0-9]*$`) o negado (`!Regex.IsMatch(s, "[^0-9]")`) acepta la cadena vacía `""`. Usa siempre anclas `^...$` junto con `+` o `{n}` cuando quieras validar una cadena completa no vacía.
 
 Veamos un ejemplo completo usando los métodos estáticos `Regex.IsMatch` y `Regex.Replace` (es buena práctica prefijar el patrón con `@` para evitar tener que duplicar las barras invertidas `\`):
@@ -666,6 +672,9 @@ class PruebaExprRegulares
 hola -\> entero: False 1942 -\> entero: True vacía -\> entero: False 23,45 -\> entero: False 23,45 -\> decimal: True 23,45,67 -\> decimal: False hola -\> alfabético: True hola1 -\> alfanumérico: True Teléfono: \*\*\*-\*\*\*-\*\*\*
 
 Las expresiones regulares son una herramienta muy potente con muchas más posibilidades (grupos de captura, `Regex.Matches`, `Regex.Split`...). Puedes ampliar información en la [referencia rápida de expresiones regulares en Microsoft Learn](https://learn.microsoft.com/es-es/dotnet/standard/base-types/regular-expression-language-quick-reference).
+
+> [!TIP]
+> **Prueba la expresión antes de programarla.** Escríbela en un probador como [regex101](https://regex101.com/), con el modo .NET, y añade textos que sí y que no deban cumplirla.
 
 {{< practicasec "ud09-bibliotecas-y-winforms" "p-9-7" >}}
 
@@ -795,3 +804,6 @@ Para probar el programa en un mismo equipo, lanzamos primero una instancia eligi
 Esta misma base sirve para comunicar dos ordenadores distintos (sustituyendo `127.0.0.1` por la IP del equipo destino), por ejemplo en un chat o en un juego multijugador sencillo. A un nivel más bajo también existen las clases `Socket` y `UdpClient` (para comunicaciones sin conexión mediante UDP).
 
 {{< practicasec "ud09-bibliotecas-y-winforms" "p-9-8" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD09](/ud09-bibliotecas-y-winforms/ud09-juego/): quiz, parejas y caza de errores.

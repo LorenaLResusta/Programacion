@@ -30,6 +30,9 @@ Y existen otras estructuras dinámicas más complejas y que nosotros no tratarem
 
 Todas estas estructuras tienen en común que, si se programan correctamente, pueden ir creciendo o decreciendo según haga falta, al contrario que un array, que tiene su tamaño (máximo) prefijado. Además, ciertas operaciones, como las inserciones en posiciones intermedias o los borrados, pueden ser más rápidas que en un array, porque no será necesario mover todos los datos que estaban almacenados a partir de esa posición.
 
+> [!TIP]
+> **Cómo elegir:** ¿buscas por una clave? `Dictionary`. ¿No quieres repetidos? `HashSet`. ¿Deshacer lo último? `Stack`. ¿Atender por orden de llegada? `Queue`. ¿Nada de eso? `List`.
+
 ## 7.2. Pilas en C#: Stack\<T\> {#sec-7-2}
 
 Para crear una pila en C# moderno emplearemos la {{< g "clase" "clase" >}} genérica `Stack<T>` (del espacio de nombres `System.Collections.Generic`), indicando entre ángulos el tipo de datos que va a almacenar (por ejemplo, `Stack<string>` o `Stack<int>`). Una pila permite introducir un nuevo elemento en la cima («apilar», `Push`) y extraer el elemento que hay en la cima («desapilar», `Pop`).
@@ -154,6 +157,7 @@ La implementación de una pila en C# incorpora también métodos adicionales muy
 - `Contains(valor)`: indica si un cierto elemento está en la pila.
 - `ToArray()`: devuelve toda la pila convertida a un array.
 
+> [!WARNING]
 > **Cuidado con pilas vacías:** llamar a `Pop()` o `Peek()` sobre una pila vacía lanza `InvalidOperationException`. Comprueba siempre `miPila.Count > 0` o utiliza `TryPop` / `TryPeek`.
 
 {{< animacion titulo="Una pila: el último en entrar es el primero en salir" alto="260" >}}
@@ -367,6 +371,7 @@ Contenido actual: Hola, soy yo La segunda palabra es: soy Contenido tras inserta
 
 El único detalle importante a recordar es que `BinarySearch` devuelve un número negativo en caso de que el dato no exista (y exige que la lista esté previamente ordenada).
 
+> [!WARNING]
 > **Cuidado al eliminar elementos durante un recorrido:** no puedes llamar a `Remove` o `RemoveAt` dentro de un bucle `foreach`, porque C# lanzará `InvalidOperationException` (*Collection was modified*). Para borrar varios elementos según una condición, recorre con un `for` hacia atrás (desde `Count - 1` hasta `0`) o usa directamente `miLista.RemoveAll(x => condición)`.
 
 La verdadera potencia de `List<T>` aparece cuando almacenamos tipos compuestos, como `struct` o, sobre todo, objetos de nuestras propias clases. Por ejemplo, el siguiente programa muestra una lista de `struct` (junto con la sintaxis de inicialización de propiedades/campos entre llaves):
@@ -496,6 +501,9 @@ class Ejemplo_7_04d
 ```
 
 > **Para profundizar con lambdas y {{< g "linq" "LINQ" >}}:** métodos como `Find`, `FindAll`, `RemoveAll`, `Sort` con lambdas y todas las consultas **LINQ** (`Where`, `Select`, `OrderBy`, `GroupBy`…) se desarrollan en el complemento de este tema: [Programación funcional en C# (Expresiones Lambda y LINQ)](/ud07-memoria-y-funcional/ud07-complemento/).
+
+> [!WARNING]
+> **Error típico:** borrar elementos de una lista dentro de un `foreach`. Salta `InvalidOperationException`. Recórrela con un `for` desde el final hacia el principio o usa `RemoveAll`.
 
 {{< practicasec "ud07-memoria-y-funcional" "p-7-4" >}}
 
@@ -730,6 +738,7 @@ class Ejemplo_7_08a
 
 Además, los conjuntos incorporan operaciones matemáticas directas entre dos conjuntos: `UnionWith(otro)` (unión), `IntersectWith(otro)` (intersección) y `ExceptWith(otro)` (diferencia).
 
+> [!NOTE]
 > **Nota con {{< g "clase" "clases" >}} propias:** con tipos básicos y `string`, `HashSet<T>` detecta duplicados por valor automáticamente. Si almacenas objetos de una clase propia (por ejemplo `HashSet<Alumno>`), por defecto comparará por *referencia en memoria* (dos `new Alumno(...)` con los mismos datos se considerarían distintos) salvo que sobrescribas `Equals` y `GetHashCode` (o uses un `record` en C# 9+).
 
 ### Resumen comparativo de colecciones genéricas ( System.Collections.Generic )
@@ -822,3 +831,6 @@ class PilaString
 ```
 
 {{< practicasec "ud07-memoria-y-funcional" "p-7-9" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD07](/ud07-memoria-y-funcional/ud07-juego/): quiz, parejas y caza de errores.

@@ -12,6 +12,7 @@ Pilas, {{< g "cola" "colas" >}}, listas, {{< g "diccionario" "diccionarios" >}},
 | [Teoría](/ud07-memoria-y-funcional/ud07-teoria/) | Apuntes del tema |
 | [Prácticas](/ud07-memoria-y-funcional/ud07-practicas/) | Ejercicios propuestos, enlazados con la teoría |
 | [Complemento](/ud07-memoria-y-funcional/ud07-complemento/) | Apuntes ampliados del tema |
+| [Juego](/ud07-memoria-y-funcional/ud07-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

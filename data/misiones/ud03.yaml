@@ -1,0 +1,46 @@
+quiz:
+- q: "¿Qué tipo conviene para guardar importes de dinero con exactitud?"
+  o: ["decimal", "float", "double", "int"]
+  e: "decimal trabaja en base 10 y evita los errores de redondeo de float y double."
+  ref: sec-3-2
+- q: "Un `byte` vale 255 y le sumas 1 con `++`. ¿Cuánto vale ahora, si no se activa la comprobación?"
+  o: ["0", "256", "-1", "255"]
+  e: "Un byte va de 0 a 255. Al pasarse, da la vuelta: es un desbordamiento."
+  ref: sec-3-1
+- q: "¿Cómo se escribe un carácter en C#?"
+  o: ["'a'", "\"a\"", "`a`", "(a)"]
+  e: "Las comillas simples son para char y las dobles para string."
+  ref: sec-3-3
+- q: "¿Qué hace `\\n` dentro de un texto?"
+  o: ["Salta de línea", "Escribe una ene", "Tabula", "Borra el texto anterior"]
+  e: "Es una secuencia de escape. La tabulación es \\t."
+  ref: sec-3-3
+- q: "¿Cuánto vale `resultado` en `double resultado = 5 / 2;`?"
+  o: ["2", "2.5", "3", "Da un error"]
+  e: "Primero se dividen dos enteros, que da 2, y después se guarda como double. Con 5.0 / 2 daría 2.5."
+  ref: sec-3-2
+- q: "¿Qué valores puede tener un `bool`?"
+  o: ["true y false", "0 y 1", "sí y no", "Cualquier entero"]
+  e: "En C# un bool solo es true o false; no se mezcla con los números."
+  ref: sec-3-5
+- q: "¿Qué ocurre si intentas cambiar el valor de una constante `const`?"
+  o: ["El programa no compila", "Cambia sin avisar", "Falla al ejecutar", "Se crea otra variable"]
+  e: "El compilador lo impide, y esa es su ventaja: el error se detecta antes de ejecutar."
+  ref: sec-3-6
+parejas:
+- ["double", "Número con decimales de uso general"]
+- ["char", "Un solo carácter"]
+- ["string", "Cadena de texto"]
+- ["enum", "Conjunto de constantes con nombre"]
+- ["var", "El compilador deduce el tipo"]
+- ["long", "Entero de 64 bits"]
+caza:
+  titulo: "Precio con IVA"
+  lineas:
+  - ["const double IVA = 0.21;"]
+  - ["string producto = 'Teclado';", "Un texto lleva comillas dobles; las simples son para un solo carácter."]
+  - ["double precio = 20.50;"]
+  - ["bool hayStock = \"true\";", "\"true\" es un texto. Un bool se escribe sin comillas: true."]
+  - ["double total = precio + precio * IVA;"]
+  - ["IVA = 0.10;", "IVA es una constante: no se le puede dar otro valor."]
+  - ["Console.WriteLine(total.ToString(\"0.00\"));"]

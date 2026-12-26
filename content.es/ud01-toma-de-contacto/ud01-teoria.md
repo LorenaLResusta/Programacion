@@ -125,7 +125,8 @@ Resulta bastante más difícil de seguir, y aun así todavía no es lo que el or
 1000 0011 1101 1000 1011 0100 0000 1001
 ```
 
-> **Nota:** los colores de los ejemplos anteriores (resaltado de sintaxis) son una ayuda que proporcionan los entornos de programación para que nos resulte más fácil leer el código y detectar errores. Los colores concretos dependen del entorno de desarrollo utilizado y suelen ser personalizables por el usuario.
+> [!NOTE]
+> Los colores de los ejemplos anteriores (resaltado de sintaxis) son una ayuda que proporcionan los entornos de programación para que nos resulte más fácil leer el código y detectar errores. Los colores concretos dependen del entorno de desarrollo utilizado y suelen ser personalizables por el usuario.
 
 ### 1.1.3. Ensambladores, compiladores e intérpretes {#sec-1-1-3}
 
@@ -229,6 +230,7 @@ Esto escribe `Hola` en la pantalla. Vamos a comentar cada elemento desde dentro 
 - `static void Main()`: `Main` indica cuál es el «cuerpo del programa», la parte principal por la que comienza la ejecución. Todos los programas deben tener un bloque `Main`. Más adelante veremos qué significan exactamente `static`, `void` y los paréntesis vacíos.
 - `class Ejemplo_01_03a`: por ahora pensaremos que `Ejemplo_01_03a` es el nombre de nuestro programa y que la palabra `class` es obligatoria.
 
+> [!NOTE]
 > **Nota sobre `public`:** en ocasiones verás programas con la palabra `public` delante de `class` y/o de `static void Main`. En programas sencillos no es necesaria (e incluso Microsoft recomienda omitirla en `Main`), aunque también resulta aceptable:
 
 **Ejemplo_01_03a2.cs**
@@ -503,6 +505,9 @@ Visual Studio es muy cómodo para proyectos grandes (autocompletado, depuración
 - Requiere bastantes recursos de disco, memoria RAM y procesador.
 - Obliga a crear un proyecto independiente para cada ejercicio, lo que puede generar decenas de carpetas mientras practicas los primeros temas.
 
+> [!TIP]
+> **Tu primer programa casi nunca compila a la primera, y es normal.** Lee solo el **primer** error de la lista: los demás suelen ser consecuencia de él. El mensaje indica la línea, aunque a veces el fallo está al final de la anterior (un `;` olvidado).
+
 {{< practicasec "ud01-toma-de-contacto" "p-1-4" >}}
 
 ## 1.5. Mostrar números enteros en pantalla {#sec-1-5}
@@ -523,7 +528,8 @@ class Ejemplo_01_05a
 }
 ```
 
-> **Recomendación:** no «copies y pegues» aunque dos ejercicios se parezcan. Volver a teclear cada nuevo ejercicio te ayudará a memorizar las estructuras básicas del lenguaje ahora que estás empezando.
+> [!TIP]
+> No «copies y pegues» aunque dos ejercicios se parezcan. Volver a teclear cada nuevo ejercicio te ayudará a memorizar las estructuras básicas del lenguaje ahora que estás empezando.
 
 {{< practicasec "ud01-toma-de-contacto" "p-1-5" >}}
 
@@ -556,7 +562,8 @@ class Ejemplo_01_06_01a
 }
 ```
 
-> **Nota:** lo habitual es que un programa conste de varias órdenes, que se ejecutan secuencialmente de arriba abajo, una tras otra.
+> [!NOTE]
+> Lo habitual es que un programa conste de varias órdenes, que se ejecutan secuencialmente de arriba abajo, una tras otra.
 
 Por ahora nos centraremos en los números enteros. Ten en cuenta que la división de dos números enteros produce otro número entero sin decimales: por ejemplo, `15 / 2` da como resultado `7`. Si necesitaras una división con decimales, al menos uno de los dos operandos debería llevar parte decimal, como en `15.0 / 2` o `15 / 2.0`.
 
@@ -775,7 +782,8 @@ Año1        (tiene una eñe)
 MásDatos    (tiene una vocal acentuada)
 ```
 
-> **Nota:** aunque algunos {{< g "compilador" "compiladores" >}} modernos de C# (como Visual Studio) sí aceptan tildes o eñes en los nombres de variable, durante este curso no consideraremos válido un identificador como `año`, ya que no es portable a la mayoría de lenguajes y herramientas.
+> [!NOTE]
+> Aunque algunos {{< g "compilador" "compiladores" >}} modernos de C# (como Visual Studio) sí aceptan tildes o eñes en los nombres de variable, durante este curso no consideraremos válido un identificador como `año`, ya que no es portable a la mayoría de lenguajes y herramientas.
 
 Tampoco podemos utilizar como identificadores las **palabras reservadas** de C# (por ejemplo, `int`, `class`, `static`, `void`...), porque tienen un significado fijo en el lenguaje.
 
@@ -909,6 +917,9 @@ class Ejemplo_01_10a
 }
 ```
 
+> [!WARNING]
+> **Error típico:** `int edad = Console.ReadLine();` no compila. `ReadLine` siempre devuelve texto, aunque el usuario teclee un número. Conviértelo: `Convert.ToInt32(Console.ReadLine())`.
+
 {{< practicasec "ud01-toma-de-contacto" "p-1-10" >}}
 
 ## 1.11. using System {#sec-1-11}
@@ -1028,3 +1039,6 @@ class Ejemplo_01_12b
 ```
 
 {{< practicasec "ud01-toma-de-contacto" "p-1-12" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD01](/ud01-toma-de-contacto/ud01-juego/): quiz, parejas y caza de errores.

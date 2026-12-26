@@ -11,6 +11,7 @@ Diseño modular, {{< g "parametro" "parámetros" >}}, retorno, ámbito de {{< g 
 |---|---|
 | [Teoría](/ud05-funciones/ud05-teoria/) | Apuntes del tema |
 | [Prácticas](/ud05-funciones/ud05-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud05-funciones/ud05-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

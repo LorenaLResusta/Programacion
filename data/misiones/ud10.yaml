@@ -1,0 +1,46 @@
+quiz:
+- q: "¿Qué es serializar un objeto?"
+  o: ["Convertirlo en datos que se pueden guardar o enviar", "Ordenar sus atributos", "Copiarlo en otra variable", "Borrarlo de la memoria"]
+  e: "Deserializar es el camino contrario: recuperar el objeto a partir de esos datos."
+  ref: sec-10-2
+- q: "¿Qué necesita una clase para que `XmlSerializer` pueda usarla?"
+  o: ["Ser pública y tener un constructor sin parámetros", "Ser abstracta", "Heredar de XmlClass", "No tener propiedades"]
+  e: "Al deserializar, primero se crea el objeto vacío y después se rellenan sus datos."
+  ref: sec-10-4-1
+- q: "¿Qué formato de texto usan hoy casi todas las API web?"
+  o: ["JSON", "CSV", "HTML", "PDF"]
+  e: "Ocupa menos que XML porque no repite etiquetas de cierre, y JavaScript lo entiende directamente."
+  ref: sec-10-5-1
+- q: "¿Qué significa «persistencia»?"
+  o: ["Que los datos sobreviven cuando el programa termina", "Que el programa no se cierra", "Que los datos no se pueden cambiar", "Que el programa insiste si falla"]
+  e: "Se consigue con ficheros o con bases de datos."
+  ref: sec-10-1
+- q: "Guardas objetos «a mano» separados por punto y coma. ¿Qué problema puede aparecer?"
+  o: ["Que un dato contenga un punto y coma", "Que el fichero no se pueda abrir", "Que solo admita números", "Que no se pueda leer línea a línea"]
+  e: "Los formatos como JSON y XML ya resuelven estos casos."
+  ref: sec-10-3
+- q: "¿Qué sucede con los atributos privados al serializar con `XmlSerializer`?"
+  o: ["No se guardan", "Se guardan cifrados", "Da un error", "Se convierten en públicos"]
+  e: "Solo se serializan los campos y propiedades públicos."
+  ref: sec-10-4-1
+- q: "¿Por qué no se debe usar `BinaryFormatter`?"
+  o: ["Porque es inseguro y se ha retirado de .NET", "Porque es muy lento", "Porque solo funciona en Linux", "Porque ocupa mucho"]
+  e: "Un fichero manipulado podía ejecutar código al deserializarlo."
+  ref: sec-10-4-1
+parejas:
+- ["Serializar", "De objeto a texto o fichero"]
+- ["Deserializar", "De fichero a objeto"]
+- ["{ }", "Objeto en JSON"]
+- ["[ ]", "Lista en JSON"]
+- ["<nombre>Ana</nombre>", "Dato en XML"]
+- ["JsonSerializer", "Clase de .NET para trabajar con JSON"]
+caza:
+  titulo: "Un JSON que no se puede leer"
+  lineas:
+  - ["{"]
+  - ["  \"nombre\": \"Ana\","]
+  - ["  'edad': 19,", "JSON solo admite comillas dobles."]
+  - ["  \"modulos\": [\"PRO\", \"BBDD\"]", "Falta la coma que separa este dato del siguiente."]
+  - ["  \"repite\": False,", "En JSON los booleanos van en minúscula: false."]
+  - ["  \"nota\": 8.5"]
+  - ["}"]

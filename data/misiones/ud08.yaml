@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Cuáles son los tres pasos para trabajar con un fichero?"
+  o: ["Abrir, leer o escribir, cerrar", "Crear, copiar, borrar", "Abrir, ordenar, imprimir", "Leer, compilar, cerrar"]
+  e: "Si te olvidas de cerrar, puede quedarse información sin guardar."
+  ref: sec-8-1
+- q: "¿Qué le pasa a un fichero que ya existe si usas `File.CreateText`?"
+  o: ["Se pierde lo que tenía", "Se añade al final", "Salta un error", "Se crea una copia"]
+  e: "CreateText empieza de cero. Para conservar el contenido se usa File.AppendText."
+  ref: sec-8-4
+- q: "¿Qué devuelve `ReadLine()` cuando ya no quedan líneas?"
+  o: ["null", "Un texto vacío", "0", "Una excepción"]
+  e: "Por eso el bucle de lectura se repite mientras la línea sea distinta de null."
+  ref: sec-8-3
+- q: "¿Qué instrucción comprueba si un fichero existe?"
+  o: ["File.Exists", "File.Open", "File.Find", "File.Test"]
+  e: "Devuelve true o false y evita un error al abrirlo."
+  ref: sec-8-8
+- q: "¿Qué ventaja tiene abrir el fichero con `using (...) { }`?"
+  o: ["Se cierra solo al terminar el bloque", "Es de solo lectura", "Cifra el contenido", "Crea una copia de seguridad"]
+  e: "Se cierra incluso si salta una excepción en mitad del bloque."
+  ref: sec-8-1
+- q: "¿Qué hace `File.ReadAllLines(\"datos.txt\")`?"
+  o: ["Devuelve un array con todas las líneas", "Lee solo la primera línea", "Cuenta las líneas", "Muestra el fichero en pantalla"]
+  e: "Es muy cómodo con ficheros pequeños; con ficheros enormes ocupa mucha memoria."
+  ref: sec-8-5
+- q: "¿Por qué conviene usar excepciones además de `File.Exists`?"
+  o: ["Porque pueden fallar más cosas: permisos, disco lleno, fichero en uso...", "Porque Exists no funciona", "Porque es obligatorio", "Porque así va más rápido"]
+  e: "Que el fichero exista no garantiza que se pueda leer o escribir."
+  ref: sec-8-9
+parejas:
+- ["StreamReader", "Lee de un fichero de texto"]
+- ["StreamWriter", "Escribe en un fichero de texto"]
+- ["AppendText", "Añade al final"]
+- ["Close", "Asegura que todo queda guardado"]
+- ["IOException", "Error al leer o escribir"]
+- ["..", "La carpeta superior"]
+caza:
+  titulo: "Mostrar un fichero línea a línea"
+  lineas:
+  - ["StreamWriter fichero = File.OpenText(\"notas.txt\");", "Para leer se usa StreamReader."]
+  - ["string linea;"]
+  - ["do"]
+  - ["{"]
+  - ["    linea = fichero.ReadLine();"]
+  - ["    if (linea != null)"]
+  - ["        Console.WriteLine(linea);"]
+  - ["} while (linea == null);", "Está al revés: hay que seguir mientras la línea NO sea null."]
+  - ["string[] copia = File.ReadAllLines(\"C:\\nuevo.txt\");", "\\n se interpreta como salto de línea: escribe \\\\ o pon @ delante del texto."]
+  - ["fichero.Close();"]

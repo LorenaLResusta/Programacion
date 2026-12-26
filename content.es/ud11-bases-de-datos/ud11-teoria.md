@@ -42,6 +42,9 @@ Para empezar importaremos una base de datos sencilla con tres tablas descargando
 
 *Interfaz de phpMyAdmin mostrando la pestaña **Importar** para cargar el script SQL de la base de datos `academia`.*
 
+> [!TIP]
+> **Prueba primero la consulta en phpMyAdmin.** Si allí falla, el problema es el SQL. Si allí funciona, busca en tu código C#. Así divides el problema en dos.
+
 ## 2 Proyecto completo Academia {#sec-2}
 
 ### 2.1 Análisis de la aplicación {#sec-2-1}
@@ -86,7 +89,12 @@ A partir del modelo E/R definimos el siguiente modelo relacional (con los nombre
 
 #### 2.2.1 Clases de la capa de presentación (formularios) {#sec-2-2-1}
 
-[TABLE]
+| Formulario | Diseño de la interfaz |
+|---|---|
+| **Pantalla principal**<br>`frmAcademia` | ![Formulario frmAcademia: pantalla principal](/img/ud11/11_bases_de_datos_img/09_frm_academia.png) |
+| **Mantenimiento de alumnos**<br>`frmAlumnos` | ![Formulario frmAlumnos: mantenimiento de alumnos](/img/ud11/11_bases_de_datos_img/10_frm_alumnos.png) |
+| **Mantenimiento de cursos**<br>`frmCursos` | ![Formulario frmCursos: mantenimiento de cursos](/img/ud11/11_bases_de_datos_img/11_frm_cursos.png) |
+| **Gestión de matrículas**<br>`frmMatriculas` | ![Formulario frmMatriculas: gestión de matrículas](/img/ud11/11_bases_de_datos_img/12_frm_matriculas.png) |
 
 #### 2.2.2 Clases de la capa de negocio {#sec-2-2-2}
 
@@ -121,6 +129,9 @@ Empezaremos a programar el sistema por la clase menos acoplada del sistema (meno
 
 - `Consulta()`: que devuelve un objeto `DataTable` o `null` dependiendo de que la consulta devuelva o no datos.
 - `Modificacion()`: que devuelve el número de registros afectados en un `INSERT`, `DELETE` o `UPDATE`.
+
+> [!CAUTION]
+> **Nunca unas lo que escribe el usuario a una consulta SQL.** Usa siempre parámetros (`@dni`). Es el fallo que permite la inyección SQL y uno de los más explotados.
 
 ##### 2.3.1.1 La clase **BaseDatos**
 
@@ -488,3 +499,6 @@ A partir de los ejemplos de código y del análisis propuesto, desarrolla la apl
     - Evento `Click` de los botones **Editar**, **Insertar** y **Borrar** (en `btnRemove_Click` pide confirmación al usuario mediante `MessageBox.Show` antes de llamar a `Remove()`).
     - Evento `Click` del botón **Buscar**.
     - Evento `CellClick` (o `CellContentClick`) que se produce al pulsar en una fila del `DataGridView` y que provocará que el alumno seleccionado se cargue en el objeto `GestionAlumnos.Alumno` y se mapee en los `TextBox` del formulario.
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD11](/ud11-bases-de-datos/ud11-juego/): quiz, parejas y caza de errores.

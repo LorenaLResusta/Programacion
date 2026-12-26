@@ -1,0 +1,47 @@
+quiz:
+- q: "En `int[] datos = new int[5];`, ¿cuál es la última posición válida?"
+  o: ["datos[4]", "datos[5]", "datos[6]", "datos[-1]"]
+  e: "Las posiciones empiezan en 0: con 5 elementos van de la 0 a la 4."
+  ref: sec-4-1
+- q: "¿Cómo se averigua cuántos elementos tiene el array `datos`?"
+  o: ["datos.Length", "datos.Total", "datos.Size", "Length(datos)"]
+  e: "En C# los arrays tienen la propiedad Length, sin paréntesis."
+  ref: sec-4-1
+- q: "¿Cómo se accede a la fila 2, columna 0 de un array bidimensional rectangular `t`?"
+  o: ["t[2, 0]", "t[2][0]", "t(2, 0)", "t[0, 2]"]
+  e: "En los arrays rectangulares los índices van juntos, separados por coma: fila y después columna."
+  ref: sec-4-2
+- q: "¿Para qué sirve un `struct`?"
+  o: ["Para agrupar varios datos de distinto tipo", "Para repetir instrucciones", "Para ordenar un array", "Para unir dos textos"]
+  e: "Por ejemplo, el nombre (string) y la edad (int) de una misma persona."
+  ref: sec-4-3
+- q: "¿Qué ocurre tras `texto.ToUpper();` si no guardas el resultado?"
+  o: ["texto no cambia", "texto queda en mayúsculas", "Da un error al compilar", "texto se borra"]
+  e: "Las cadenas no se modifican: ToUpper devuelve otra nueva. Hay que escribir texto = texto.ToUpper();"
+  ref: sec-4-4
+- q: "¿Qué devuelve `\"programa\".Substring(0, 3)`?"
+  o: ["pro", "prog", "gra", "rog"]
+  e: "Empieza en la posición 0 y toma 3 caracteres."
+  ref: sec-4-4
+- q: "¿Qué necesita una búsqueda binaria para funcionar?"
+  o: ["Que los datos estén ordenados", "Que haya menos de 100 datos", "Que no haya repetidos", "Que sean números pares"]
+  e: "En cada paso descarta la mitad de los datos, y eso solo es posible si están ordenados."
+  ref: sec-4-7
+parejas:
+- ["Split", "Parte un texto en trozos"]
+- ["Substring", "Extrae una parte del texto"]
+- ["StringBuilder", "Texto que sí se puede modificar"]
+- ["foreach", "Recorre todos los elementos sin usar índices"]
+- ["Length", "Cantidad de elementos"]
+- ["IndexOf", "Posición en la que aparece un texto"]
+caza:
+  titulo: "Buscar el mayor de un array"
+  lineas:
+  - ["int[] datos = { -7, -2, -9, -4 };"]
+  - ["int mayor = 0;", "Si todos son negativos, el resultado sería 0, que no está. Hay que empezar con datos[0]."]
+  - ["for (int i = 0; i <= datos.Length; i++)", "Se sale del array en la última vuelta: debe ser i < datos.Length."]
+  - ["{"]
+  - ["    if (datos[i] > mayor)"]
+  - ["        mayor = i;", "Guarda la posición en lugar del valor: mayor = datos[i]."]
+  - ["}"]
+  - ["Console.WriteLine(\"Mayor: \" + mayor);"]

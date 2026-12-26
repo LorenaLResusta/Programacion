@@ -1,0 +1,50 @@
+quiz:
+- q: "¿Cuál es la forma correcta de comprobar si `n` vale 5?"
+  o: ["if (n == 5)", "if (n = 5)", "if n == 5", "if (n equals 5)"]
+  e: "== compara y = asigna. Además, la condición siempre va entre paréntesis."
+  ref: sec-2-1-1
+- q: "¿Qué bucle ejecuta su cuerpo al menos una vez?"
+  o: ["do...while", "while", "for", "foreach"]
+  e: "do...while comprueba la condición al final, así que el cuerpo se ejecuta como mínimo una vez."
+  ref: sec-2-2-2
+- q: "¿Cuántas veces se repite `for (int i = 0; i < 5; i++)`?"
+  o: ["5", "4", "6", "Infinitas"]
+  e: "La variable i toma los valores 0, 1, 2, 3 y 4: cinco vueltas."
+  ref: sec-2-2-3
+- q: "Si `x` vale 3, ¿qué da `x > 0 && x < 3`?"
+  o: ["false", "true", "3", "Un error"]
+  e: "Con && deben cumplirse las dos condiciones, y 3 no es menor que 3."
+  ref: sec-2-1-5
+- q: "¿Qué hace `continue` dentro de un bucle?"
+  o: ["Salta a la siguiente vuelta", "Termina el bucle", "Termina el programa", "Repite la misma vuelta"]
+  e: "continue pasa a la siguiente iteración. Para salir del bucle se usa break."
+  ref: sec-2-2-11
+- q: "¿Cuánto vale `r` tras `r = (4 > 7) ? 1 : 2;`?"
+  o: ["2", "1", "true", "7"]
+  e: "La condición es falsa, así que se toma el valor que va después de los dos puntos."
+  ref: sec-2-1-7
+- q: "¿Dónde se escribe el código que puede fallar cuando usamos excepciones?"
+  o: ["En el bloque try", "En el bloque catch", "Dentro de un if", "Después del catch"]
+  e: "En try se intenta la operación; si falla, el programa salta a catch."
+  ref: sec-2-5
+parejas:
+- ["while", "Repite mientras se cumpla una condición que se mira al principio"]
+- ["switch", "Elige entre varios valores posibles de una expresión"]
+- ["break", "Sale del bucle"]
+- ["||", "Verdadero si se cumple al menos una condición"]
+- ["catch", "Se ejecuta si algo falla en try"]
+- ["for", "Bucle con inicio, condición e incremento en una línea"]
+caza:
+  titulo: "Media de tres notas"
+  lineas:
+  - ["int suma = 0, nota;"]
+  - ["for (int i = 1; i < 3; i++)", "Solo da dos vueltas (1 y 2). Para tres notas hace falta i <= 3."]
+  - ["{"]
+  - ["    Console.Write(\"Nota: \");"]
+  - ["    nota = Convert.ToInt32(Console.ReadLine());"]
+  - ["    suma = nota;", "Pierde las notas anteriores: hay que acumular con suma += nota."]
+  - ["}"]
+  - ["if (suma / 3 >= 5)"]
+  - ["    Console.WriteLine(\"Aprobado\");"]
+  - ["else;", "Ese punto y coma vacía el else: «Suspenso» se escribiría siempre."]
+  - ["    Console.WriteLine(\"Suspenso\");"]

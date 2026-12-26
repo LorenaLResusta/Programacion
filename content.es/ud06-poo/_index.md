@@ -11,6 +11,7 @@ Clases, {{< g "herencia" "herencia" >}}, {{< g "polimorfismo" "polimorfismo" >}}
 |---|---|
 | [Teoría](/ud06-poo/ud06-teoria/) | Apuntes del tema |
 | [Prácticas](/ud06-poo/ud06-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud06-poo/ud06-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 
