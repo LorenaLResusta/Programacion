@@ -1,0 +1,52 @@
+quiz:
+- q: "¿Qué relación hay entre clase y objeto?"
+  o: ["La clase es el molde y el objeto, cada pieza creada con él", "Son lo mismo", "El objeto es el molde de la clase", "Una clase solo puede tener un objeto"]
+  e: "De una clase Coche se pueden crear muchos coches con new."
+  ref: sec-6-2
+- q: "¿Quién puede acceder a un atributo `private`?"
+  o: ["Solo la propia clase", "La clase y sus hijas", "Todo el proyecto", "Nadie"]
+  e: "Si también lo necesitan las clases hijas, se usa protected."
+  ref: sec-6-5
+- q: "¿Cuándo se ejecuta un constructor?"
+  o: ["Al crear el objeto con new", "Al terminar el programa", "Al llamarlo por su nombre", "Al compilar"]
+  e: "Sirve para dar los valores iniciales al objeto. Se llama igual que la clase y no lleva void."
+  ref: sec-6-6
+- q: "`class Perro : Animal` significa que..."
+  o: ["Perro hereda de Animal", "Animal hereda de Perro", "Perro contiene un Animal", "Son la misma clase"]
+  e: "Un perro es un animal: tiene lo de Animal y puede añadir más."
+  ref: sec-6-4
+- q: "¿Qué palabras se usan para que una clase hija cambie un método del padre?"
+  o: ["virtual en el padre y override en la hija", "static en las dos", "private y public", "base y this"]
+  e: "Así, aunque la variable sea de tipo Animal, se ejecuta el método del objeto real."
+  ref: sec-6-12
+- q: "¿Se puede hacer `new` de una clase abstracta?"
+  o: ["No", "Sí", "Solo desde Main", "Solo si tiene constructor"]
+  e: "Una clase abstracta sirve de base para otras; se crean objetos de sus hijas."
+  ref: sec-6-18
+- q: "¿A qué pertenece un método `static`?"
+  o: ["A la clase, no a cada objeto", "Al objeto más reciente", "A la clase padre", "Al sistema operativo"]
+  e: "Por eso se llama con el nombre de la clase, como Math.Sqrt o Console.WriteLine."
+  ref: sec-6-10
+parejas:
+- ["this", "El objeto actual"]
+- ["base", "La clase padre"]
+- ["Propiedad", "Acceso controlado a un atributo con get y set"]
+- ["Interfaz", "Lista de métodos que una clase se compromete a tener"]
+- ["Sobrecarga", "Varios métodos con el mismo nombre y distintos parámetros"]
+- ["ToString", "Texto que representa a un objeto"]
+caza:
+  titulo: "Clase Cuenta"
+  lineas:
+  - ["class Cuenta"]
+  - ["{"]
+  - ["    public double saldo;", "Cualquiera podría cambiar el saldo desde fuera. Debe ser private, con métodos o una propiedad."]
+  - ["    public void Cuenta(double inicial)", "Un constructor no lleva tipo de retorno: sobra void."]
+  - ["    {"]
+  - ["        saldo = inicial;"]
+  - ["    }"]
+  - ["    public void Ingresar(double cantidad)"]
+  - ["    {"]
+  - ["        saldo += cantidad;"]
+  - ["    }"]
+  - ["}"]
+  - ["Cuenta c = Cuenta(100);", "Falta new para crear el objeto: new Cuenta(100)."]

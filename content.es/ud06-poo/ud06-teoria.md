@@ -572,6 +572,9 @@ pasos:
     viaje: [{de: animal, a: perro, t: "Comer()", c: 2}, {de: animal, a: gato, t: "Comer()", c: 2}]
 {{< /animacion >}}
 
+> [!TIP]
+> **La prueba de «es un».** Hereda solo si la frase tiene sentido: un perro **es un** animal, correcto. Un coche **es un** motor, no: un coche **tiene un** motor, y eso es una asociación.
+
 {{< practicasec "ud06-poo" "p-6-4" >}}
 
 ## 6.5. Visibilidad {#sec-6-5}
@@ -849,6 +852,7 @@ Al igual que existen los «constructores», en C# también existe la sintaxis de
   }
 ```
 
+> [!NOTE]
 > **Nota importante en .NET moderno:** a diferencia de C++, en C# la memoria se libera automáticamente mediante el *Garbage Collector* (recolector de basura) y no se puede saber con exactitud cuándo se ejecutará un finalizador `~Clase()`. Por ello, **casi nunca se deben definir destructores/finalizadores**. Para cerrar ficheros o conexiones a bases de datos de forma segura y determinista, en C# se implementa la interfaz `IDisposable` y se utiliza el bloque `using` (como veremos en los temas de Ficheros y Bases de Datos).
 
 {{< practicasec "ud06-poo" "p-6-6" >}}
@@ -1502,6 +1506,9 @@ El resultado de este programa ya sí es el que posiblemente deseábamos: tenemos
 Guau! Miauuu Estoy comunicándome... Guau! Miauuu Estoy comunicándome...
 
 **Nota:** Esto que nos acaba de ocurrir va a ser frecuente. Si el compilador nos avisa de que deberíamos añadir la palabra "new" porque estamos redefiniendo algo... es habitual que realmente lo que necesitemos sea "virtual" en la clase base y "override" en las clases derivadas, especialmente si no se trata de un programa trivial, sino que vamos a tener objetos de varias clases coexistiendo en el programa, y especialmente si todos esos objetos van a ser parte de un único array o de alguna estructura similar (como las "listas", que veremos más adelante).
+
+> [!WARNING]
+> **Error típico:** olvidar `virtual` en el padre u `override` en la hija. El compilador solo avisa con una advertencia, pero al recorrer un array de `Animal` se ejecuta el método del padre.
 
 {{< practicasec "ud06-poo" "p-6-12" >}}
 
@@ -2532,3 +2539,6 @@ En la práctica, existen algunas clases selladas que utilizamos habitualmente. P
 La mejor forma de aplicar todos los conocimientos sobre {{< g "clase" "clases" >}} y de ponerlos a prueba es crear algún proyecto de una cierta complejidad, que incluya diferentes clases, {{< g "herencia" "herencia" >}}, {{< g "array" "arrays" >}} de objetos, comunicación entre dichos objetos, etc. Aquí tienes unos cuantos ejercicios propuestos, sin solución (y para los que además no existirá una solución única):
 
 {{< practicasec "ud06-poo" "p-6-19" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD06](/ud06-poo/ud06-juego/): quiz, parejas y caza de errores.

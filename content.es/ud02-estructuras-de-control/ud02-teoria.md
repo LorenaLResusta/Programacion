@@ -63,6 +63,9 @@ if (numero > 0)
 
 Un poco más adelante hablaremos del tamaño recomendado para esas tabulaciones.
 
+> [!WARNING]
+> **Error típico:** poner un punto y coma detrás del paréntesis: `if (numero > 0);`. El `if` se acaba ahí y la línea siguiente se ejecuta siempre. Pasa lo mismo con `for` y `while`.
+
 ### 2.1.2. if y sentencias compuestas {#sec-2-1-2}
 
 Nuestro primer ejemplo de la orden `if` ejecutaba una única sentencia cuando se cumplía la condición. En un programa real, más complejo, es muy habitual que haya que dar varios pasos, no sólo uno. La forma de hacerlo es agrupar todos esos pasos entre llaves (`{` y `}`), formando lo que se conoce como una **sentencia compuesta**:
@@ -412,7 +415,8 @@ class Ejemplo_02_01_06a
 }
 ```
 
-> **Nota:** en lenguajes como C y C++, en los que sí existe este riesgo de asignar un valor en vez de comparar, hay autores que recomiendan plantear la comparación al revés, colocando el número en el lado izquierdo (`if (0 == numero) ...`), de modo que si olvidamos el doble signo de `=`, obtendríamos una asignación no válida y el programa no compilaría. Aun así, la mayoría de entornos de desarrollo modernos en C y C++ detectan las asignaciones dentro de un `if` y muestran un mensaje de aviso (pero no un «error fatal»: la compilación continúa y se crea un ejecutable; por eso, en estos lenguajes es vital prestar atención a los mensajes de aviso, no sólo a los errores).
+> [!NOTE]
+> En lenguajes como C y C++, en los que sí existe este riesgo de asignar un valor en vez de comparar, hay autores que recomiendan plantear la comparación al revés, colocando el número en el lado izquierdo (`if (0 == numero) ...`), de modo que si olvidamos el doble signo de `=`, obtendríamos una asignación no válida y el programa no compilaría. Aun así, la mayoría de entornos de desarrollo modernos en C y C++ detectan las asignaciones dentro de un `if` y muestran un mensaje de aviso (pero no un «error fatal»: la compilación continúa y se crea un ejecutable; por eso, en estos lenguajes es vital prestar atención a los mensajes de aviso, no sólo a los errores).
 
 ### 2.1.7. Operador condicional: ? {#sec-2-1-7}
 
@@ -1054,6 +1058,7 @@ class Ejemplo_02_02_03a
 }
 ```
 
+> [!NOTE]
 > **Nota sobre incrementos y decrementos abreviados:** como veremos con más detalle en el próximo tema, existe una notación abreviada para incrementar en varias unidades el valor de una variable: `i = i + 5` se puede escribir como `i += 5` (sin separación entre `+` y `=`), y lo mismo para decrementar: `i = i - 4` se puede escribir como `i -= 4`. Así, se pueden mostrar los números pares del 2 al 10 con:
 >
 > **Incremento de 2 en 2**
@@ -1062,6 +1067,9 @@ class Ejemplo_02_02_03a
 > for (i=2; i<=10; i+=2)
 >     ...
 > ```
+
+> [!TIP]
+> **Truco para no fallar por una vuelta:** haz una tabla en papel con el valor de `i` en cada paso y comprueba solo la primera y la última vuelta. Casi todos los errores de bucles están en los extremos.
 
 ### 2.2.4. Bucles sin fin {#sec-2-2-4}
 
@@ -1904,7 +1912,8 @@ i vale 4 y j vale 9
 i vale 5 y j vale 11
 ```
 
-> **Nota:** en el lenguaje C se puede «rizar el rizo» todavía un poco más: la condición de terminación también podría tener una coma (`for (i=0, j=1; i<=5, j<=30; i++, j+=2)`). Esto **no es válido en C#**, ya que la condición debe ser un booleano (algo que tenga como resultado «verdadero» o «falso»), y la coma no es un operador válido para operaciones booleanas.
+> [!NOTE]
+> En el lenguaje C se puede «rizar el rizo» todavía un poco más: la condición de terminación también podría tener una coma (`for (i=0, j=1; i<=5, j<=30; i++, j+=2)`). Esto **no es válido en C#**, ya que la condición debe ser un booleano (algo que tenga como resultado «verdadero» o «falso»), y la coma no es un operador válido para operaciones booleanas.
 
 {{< animacion titulo="Un bucle for paso a paso" alto="250" >}}
 nodos:
@@ -2152,7 +2161,7 @@ Como se ve en este ejemplo, si no vamos a usar detalles adicionales del error qu
 
 > **Buenas prácticas en C# moderno (`TryParse` y `finally`):**
 >
-> - Las excepciones están pensadas para **situaciones realmente excepcionales** (un fichero borrado, un fallo de red, un disco lleno), no para validar habitualmente lo que teclea el usuario. Para validar conversiones numéricas sin lanzar excepciones, en C# se prefiere `int.TryParse` (ver [apartado 5.7.4 del Tema 5](https://lorenalresusta.github.io/Programacion/ud05/apuntes/#sec-5-7-4)):
+> - Las excepciones están pensadas para **situaciones realmente excepcionales** (un fichero borrado, un fallo de red, un disco lleno), no para validar habitualmente lo que teclea el usuario. Para validar conversiones numéricas sin lanzar excepciones, en C# se prefiere `int.TryParse` (ver [apartado 5.7.4 del Tema 5](/ud05-funciones/ud05-teoria/#sec-5-7-4)):
 >
 > **Validación limpia con int.TryParse (sin try-catch)**
 >
@@ -2263,3 +2272,6 @@ Y en ciertas versiones de Visual Studio es posible que se nos muestre también e
 | F11         | Paso a paso por instrucciones (*Step Into*)   | Avanzar una instrucción y **entrar dentro** de la función llamada si la línea invoca un método propio.                               |
 | Mayús + F11 | Salir de procedimiento (*Step Out*)           | Terminar de ejecutar la función actual y volver a la línea desde la que se llamó.                                                    |
 | Mayús + F5  | Detener depuración                            | Finalizar la sesión de depuración inmediatamente (muy útil si caemos en un bucle infinito).                                          |
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD02](/ud02-estructuras-de-control/ud02-juego/): quiz, parejas y caza de errores.

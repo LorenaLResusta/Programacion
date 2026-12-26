@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué da `DateTime.Now`?"
+  o: ["La fecha y la hora actuales", "Solo la fecha", "Los segundos desde 1970", "La hora de Greenwich"]
+  e: "Si solo te interesa el día, usa DateTime.Today o las propiedades Day, Month y Year."
+  ref: sec-9-1
+- q: "¿Qué valores puede dar `azar.Next(1, 7)`?"
+  o: ["Del 1 al 6", "Del 1 al 7", "Del 0 al 6", "Del 0 al 7"]
+  e: "El límite superior no se incluye. Por eso es justo lo que necesita un dado."
+  ref: sec-9-3
+- q: "¿Qué obtienes al restar dos `DateTime`?"
+  o: ["Un TimeSpan", "Otro DateTime", "Un int", "Un string"]
+  e: "Un TimeSpan es una duración: tiene propiedades como Days o TotalSeconds."
+  ref: sec-9-1
+- q: "¿Qué instrucción coloca el cursor en una posición de la consola?"
+  o: ["Console.SetCursorPosition", "Console.Move", "Console.GoTo", "Console.Clear"]
+  e: "Recibe primero la columna (X) y después la fila (Y)."
+  ref: sec-9-2
+- q: "En una expresión regular, ¿qué significa `[0-9]+`?"
+  o: ["Una o más cifras", "Exactamente una cifra", "Cero o más cifras", "Un signo más"]
+  e: "+ es «una o más veces» y * es «cero o más veces»."
+  ref: sec-9-7
+- q: "¿Qué clase da la lista de ficheros de una carpeta?"
+  o: ["Directory", "Console", "Random", "Environment"]
+  e: "Directory.GetFiles devuelve un array con los nombres."
+  ref: sec-9-4
+- q: "¿Qué hace `Thread.Sleep(2000)`?"
+  o: ["Espera 2 segundos", "Espera 2000 segundos", "Apaga el programa", "Repite 2000 veces"]
+  e: "El tiempo se indica en milisegundos."
+  ref: sec-9-1
+parejas:
+- ["TimeSpan", "Duración entre dos fechas"]
+- ["Random", "Números al azar"]
+- ["Directory", "Carpetas y su contenido"]
+- ["Regex", "Comprueba si un texto sigue un patrón"]
+- ["Process.Start", "Lanza otro programa"]
+- ["Environment", "Datos del sistema y del usuario"]
+caza:
+  titulo: "Adivina el número (del 1 al 10)"
+  lineas:
+  - ["Random azar = new Random();"]
+  - ["int secreto = azar.Next(1, 10);", "El 10 no saldría nunca: el límite superior no se incluye. Debe ser Next(1, 11)."]
+  - ["int intento;"]
+  - ["do"]
+  - ["{"]
+  - ["    Console.Write(\"Tu número: \");"]
+  - ["    intento = Convert.ToInt32(Console.ReadLine());"]
+  - ["    if (intento < secreto) Console.WriteLine(\"Es menor\");", "El mensaje está al revés: si el intento es menor, el secreto es mayor."]
+  - ["} while (intento == secreto);", "Debe repetirse mientras NO acierte: intento != secreto."]
+  - ["Console.WriteLine(\"¡Acertaste!\");"]

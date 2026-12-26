@@ -1,0 +1,54 @@
+# Misión de la unidad (shortcode mision). En cada pregunta, la PRIMERA opción es la correcta: el juego las baraja.
+# ref = ancla del apartado de teoría que se recomienda repasar si se falla.
+quiz:
+- q: "¿Qué hace un compilador?"
+  o: ["Traduce todo el programa a un código que el ordenador puede ejecutar", "Traduce y ejecuta línea a línea cada vez", "Corrige los errores de lógica", "Guarda el programa en la nube"]
+  e: "El compilador traduce el programa completo antes de ejecutarlo. El que va línea a línea es el intérprete."
+  ref: sec-1-1
+- q: "¿Qué escribe `Console.WriteLine(7 / 2);`?"
+  o: ["3", "3.5", "4", "Da un error"]
+  e: "Al dividir dos enteros, C# hace una división entera y descarta los decimales. El resto se obtiene con %."
+  ref: sec-1-6
+- q: "¿Cuánto vale `17 % 5`?"
+  o: ["2", "3", "3.4", "12"]
+  e: "El operador % da el resto: 17 = 5 × 3 + 2."
+  ref: sec-1-6
+- q: "¿Qué muestra `Console.WriteLine(\"2 + 3\");`?"
+  o: ["2 + 3", "5", "23", "Da un error"]
+  e: "Entre comillas es un texto y se escribe tal cual. Sin comillas se calcularía la operación."
+  ref: sec-1-5
+- q: "¿Cuál de estos nombres de variable es válido?"
+  o: ["edadAlumno", "2edad", "edad alumno", "edad-alumno"]
+  e: "Un identificador no puede empezar por número ni llevar espacios o guiones."
+  ref: sec-1-8
+- q: "¿Qué devuelve `Console.ReadLine()`?"
+  o: ["Un texto", "Un número entero", "Un carácter", "Nada"]
+  e: "Siempre devuelve texto. Si necesitas un número, conviértelo, por ejemplo con Convert.ToInt32."
+  ref: sec-1-10
+- q: "¿En qué se diferencian `Write` y `WriteLine`?"
+  o: ["WriteLine salta de línea al terminar y Write no", "Write es más rápido", "Write solo sirve para números", "No hay diferencia"]
+  e: "Write deja el cursor en la misma línea: es útil para que el usuario escriba al lado de la pregunta."
+  ref: sec-1-12
+parejas:
+- ["int", "Tipo para números enteros"]
+- ["//", "Comentario de una línea"]
+- ["%", "Resto de la división"]
+- [";", "Final de una sentencia"]
+- ["using System;", "Permite escribir Console sin poner System delante"]
+- ["Main", "Punto donde empieza el programa"]
+caza:
+  titulo: "Suma de dos números"
+  lineas:
+  - ["using System;"]
+  - ["class Suma"]
+  - ["{"]
+  - ["    static void Main()"]
+  - ["    {"]
+  - ["        int primero, segundo;"]
+  - ["        Console.Write(\"Primer número: \")", "Falta el punto y coma al final de la sentencia."]
+  - ["        primero = Console.ReadLine();", "ReadLine devuelve texto y primero es int: hay que usar Convert.ToInt32."]
+  - ["        Console.Write(\"Segundo número: \");"]
+  - ["        segundo = Convert.ToInt32(Console.ReadLine());"]
+  - ["        console.WriteLine(primero + segundo);", "C# distingue mayúsculas y minúsculas: es Console, no console."]
+  - ["    }"]
+  - ["}"]

@@ -11,6 +11,7 @@ Ficheros de texto y control de errores en C#.
 |---|---|
 | [Teoría](/ud08-ficheros/ud08-teoria/) | Apuntes del tema |
 | [Prácticas](/ud08-ficheros/ud08-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud08-ficheros/ud08-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

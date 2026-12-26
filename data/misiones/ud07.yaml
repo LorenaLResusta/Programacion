@@ -1,0 +1,45 @@
+quiz:
+- q: "¿Qué ventaja tiene una `List<T>` frente a un array?"
+  o: ["Crece y mengua mientras el programa se ejecuta", "Está siempre ordenada", "No usa memoria", "Guarda tipos mezclados"]
+  e: "Un array tiene un tamaño fijo desde que se crea."
+  ref: sec-7-1
+- q: "Metes 1, 2 y 3 en una pila. ¿Qué devuelve el primer `Pop()`?"
+  o: ["3", "1", "2", "Las tres cifras"]
+  e: "Pila = LIFO: el último en entrar es el primero en salir."
+  ref: sec-7-2
+- q: "Metes 1, 2 y 3 en una cola. ¿Qué devuelve el primer `Dequeue()`?"
+  o: ["1", "3", "2", "Un error"]
+  e: "Cola = FIFO: el primero en entrar es el primero en salir, como en el supermercado."
+  ref: sec-7-3
+- q: "¿Qué estructura elegirías para buscar un teléfono a partir de un nombre?"
+  o: ["Dictionary", "Stack", "Queue", "Un array de enteros"]
+  e: "Un diccionario asocia una clave (el nombre) con un valor (el teléfono) y la búsqueda es muy rápida."
+  ref: sec-7-6
+- q: "¿Qué pasa si añades un elemento repetido a un `HashSet`?"
+  o: ["No se añade", "Se guarda dos veces", "Se borra el primero", "Salta una excepción"]
+  e: "Un conjunto no admite repetidos: Add devuelve false y no cambia nada."
+  ref: sec-7-8
+- q: "¿Cómo se sabe cuántos elementos tiene una lista?"
+  o: ["lista.Count", "lista.Length", "lista.Size", "lista.Capacity"]
+  e: "En los arrays es Length y en las colecciones, Count."
+  ref: sec-7-4
+- q: "¿Qué hace `Peek()` en una pila?"
+  o: ["Mira el elemento de arriba sin sacarlo", "Saca el elemento de arriba", "Vacía la pila", "Ordena la pila"]
+  e: "Para sacarlo se usa Pop."
+  ref: sec-7-2
+parejas:
+- ["Stack", "Último en entrar, primero en salir"]
+- ["Queue", "Primero en entrar, primero en salir"]
+- ["Dictionary", "Parejas de clave y valor"]
+- ["HashSet", "Colección sin repetidos"]
+- ["SortedList", "Parejas ordenadas por clave"]
+- ["Push", "Añade un elemento a la pila"]
+caza:
+  titulo: "Agenda con diccionario"
+  lineas:
+  - ["Dictionary<string, string> agenda = new Dictionary<string, string>();"]
+  - ["agenda.Add(\"Ana\", \"600111222\");"]
+  - ["agenda.Add(\"Ana\", \"600333444\");", "La clave «Ana» ya existe y Add lanza una excepción. Para cambiarla: agenda[\"Ana\"] = ..."]
+  - ["agenda[\"Luis\"] = \"600555666\";"]
+  - ["Console.WriteLine(agenda[\"Marta\"]);", "Marta no está y salta KeyNotFoundException: comprueba antes con ContainsKey."]
+  - ["Console.WriteLine(agenda.Length);", "Las colecciones usan Count, no Length."]

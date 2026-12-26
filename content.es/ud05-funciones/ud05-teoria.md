@@ -117,6 +117,9 @@ do
 } while (opcion != 0);
 ```
 
+> [!TIP]
+> **Un nombre que se explica solo.** Si para nombrar una función necesitas una «y» (`LeerYCalcular`), seguramente son dos funciones. Una función, una tarea.
+
 {{< practicasec "ud05-funciones" "p-5-2" >}}
 
 ## 5.3. Parámetros de una función {#sec-5-3}
@@ -931,6 +934,9 @@ class Ejemplo_05_09a
 
 La recursividad resulta muy natural para recorrer estructuras jerárquicas (árboles, carpetas y subcarpetas), {{< g "algoritmo" "algoritmos" >}} de «divide y vencerás» (como Quicksort) o búsqueda de jugadas en juegos por turnos.
 
+> [!WARNING]
+> **Error típico:** olvidar el caso base o no acercarse a él. El programa acaba con `StackOverflowException`. Antes de escribir la llamada recursiva, responde: ¿cuándo para?, ¿cada llamada está más cerca de parar?
+
 {{< practicasec "ud05-funciones" "p-5-9" >}}
 
 ## 5.10. Parámetros y valor de retorno de Main {#sec-5-10}
@@ -1183,3 +1189,6 @@ class Ejemplo_05_12d
 > **Para profundizar:** las expresiones lambda, los tipos `Action` / `Func` / `Predicate` y las consultas {{< g "linq" "LINQ" >}} se estudian en detalle en el complemento del Tema 7: [Programación funcional en C# (Expresiones Lambda y LINQ)](/ud07-memoria-y-funcional/ud07-complemento/).
 
 {{< practicasec "ud05-funciones" "p-5-12" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD05](/ud05-funciones/ud05-juego/): quiz, parejas y caza de errores.

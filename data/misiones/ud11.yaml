@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Para qué sirve el conector o driver de MySQL?"
+  o: ["Para que el programa en C# pueda hablar con la base de datos", "Para crear las tablas", "Para hacer copias de seguridad", "Para dibujar los formularios"]
+  e: "La forma recomendada de instalarlo es con un paquete NuGet."
+  ref: sec-1-2
+- q: "¿Qué capa debe contener las consultas SQL?"
+  o: ["La capa de datos", "La capa de presentación", "Los formularios", "Ninguna"]
+  e: "Así, si cambia la base de datos, solo hay que tocar esa capa."
+  ref: sec-2-2-3
+- q: "¿Qué capa ve y maneja el usuario?"
+  o: ["Presentación", "Negocio", "Datos", "Conexión"]
+  e: "Son las ventanas o formularios de la aplicación."
+  ref: sec-2-2-1
+- q: "¿Cuál es la forma segura de meter en una consulta lo que escribe el usuario?"
+  o: ["Con parámetros, como @dni", "Uniendo textos con +", "En mayúsculas", "Dentro de un comentario"]
+  e: "Los parámetros evitan la inyección SQL: lo que escribe el usuario nunca se ejecuta como código."
+  ref: sec-2-3-1
+- q: "Un alumno puede estar en varios cursos y un curso tiene varios alumnos. ¿Qué tabla une las dos?"
+  o: ["matriculas", "alumnos", "cursos", "Ninguna, no hace falta"]
+  e: "Una relación de muchos a muchos se convierte en una tabla con las dos claves."
+  ref: sec-2-1-2
+- q: "¿Por qué hay que cerrar siempre la conexión?"
+  o: ["Porque el servidor admite un número limitado", "Porque se borran los datos", "Porque cambia la contraseña", "No hace falta"]
+  e: "Las conexiones abiertas se acumulan y acaban bloqueando a otros usuarios. using las cierra solas."
+  ref: sec-2-3-1
+- q: "¿Por qué se empieza a programar por la clase `BaseDatos`?"
+  o: ["Porque las demás capas dependen de ella", "Porque es la más corta", "Porque la ve el usuario", "Por orden alfabético"]
+  e: "Primero lo que no depende de nadie, y encima lo que lo usa."
+  ref: sec-2-3
+parejas:
+- ["Capa de presentación", "Formularios"]
+- ["Capa de negocio", "Clases Alumno y Curso"]
+- ["Capa de datos", "Clase que habla con MySQL"]
+- ["Clave ajena", "Apunta a la clave principal de otra tabla"]
+- ["NuGet", "Gestor de paquetes de .NET"]
+- ["phpMyAdmin", "Administra MySQL desde el navegador"]
+caza:
+  titulo: "Buscar un alumno por DNI"
+  lineas:
+  - ["string dni = txtDni.Text;"]
+  - ["MySqlConnection con = new MySqlConnection(cadenaConexion);"]
+  - ["string sql = \"SELECT nombre FROM alumnos WHERE dni = '\" + dni + \"'\";", "Permite inyección SQL. Usa WHERE dni = @dni y añade el parámetro."]
+  - ["MySqlCommand cmd = new MySqlCommand(sql, con);"]
+  - ["MySqlDataReader lector = cmd.ExecuteReader();", "La conexión no se ha abierto: falta con.Open() antes de ejecutar la consulta."]
+  - ["Console.WriteLine(lector[\"nombre\"]);", "Antes de leer un dato hay que avanzar con lector.Read() y comprobar que hay resultado."]
+  - ["lector.Close();"]
+  - ["con.Close();"]

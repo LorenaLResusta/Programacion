@@ -10,6 +10,7 @@ Acceso a Bases de Datos (MySQL).
 | Página | Contenido |
 |---|---|
 | [Teoría](/ud11-bases-de-datos/ud11-teoria/) | Apuntes del tema |
+| [Juego](/ud11-bases-de-datos/ud11-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

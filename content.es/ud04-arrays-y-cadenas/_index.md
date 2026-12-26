@@ -11,6 +11,7 @@ Arrays unidimensionales y {{< g "matriz" "bidimensionales" >}}, registros ({{< g
 |---|---|
 | [Teoría](/ud04-arrays-y-cadenas/ud04-teoria/) | Apuntes del tema |
 | [Prácticas](/ud04-arrays-y-cadenas/ud04-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud04-arrays-y-cadenas/ud04-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

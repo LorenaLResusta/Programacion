@@ -11,6 +11,7 @@ Conceptos básicos, {{< g "compilador" "compiladores" >}} y entornos, salida por
 |---|---|
 | [Teoría](/ud01-toma-de-contacto/ud01-teoria/) | Apuntes del tema |
 | [Prácticas](/ud01-toma-de-contacto/ud01-practicas/) | Ejercicios propuestos, enlazados con la teoría |
+| [Juego](/ud01-toma-de-contacto/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 

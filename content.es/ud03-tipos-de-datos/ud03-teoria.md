@@ -366,6 +366,7 @@ class Ejemplo_03_02_03a
 }
 ```
 
+> [!WARNING]
 > **Cuidado con el separador decimal:** en el código fuente C# los decimales se escriben siempre con **punto** (`123.456`). Sin embargo, al ejecutar el programa y pedir datos al usuario, `Convert` usa la configuración regional del sistema operativo: en un sistema en español, el separador decimal es la **coma** y el punto se interpreta como separador de millares (o se ignora):
 
 Introduce el primer número 23,6 Introduce el segundo número 34.2 La suma de 23,6 y 342 es 365,6
@@ -563,6 +564,9 @@ class Ejemplo_03_02_07a
 }
 ```
 
+> [!TIP]
+> **¿Qué tipo con decimales elijo?** Para dinero, `decimal`. Para medidas y cálculos científicos, `double`. `float`, solo si una biblioteca lo pide o necesitas ahorrar memoria.
+
 {{< practicasec "ud03-tipos-de-datos" "p-3-2" >}}
 
 ## 3.3. Tipo de datos carácter {#sec-3-3}
@@ -685,7 +689,7 @@ class Ejemplo_03_04a
 }
 ```
 
-Sobre las cadenas se pueden realizar muchas más operaciones (cambiar a mayúsculas/minúsculas, eliminar espacios, buscar o reemplazar subcadenas, dividir en trozos, etc.), que veremos en profundidad en el [Tema 4 (Cadenas de caracteres)](https://lorenalresusta.github.io/Programacion/ud04/apuntes/#sec-4-4).
+Sobre las cadenas se pueden realizar muchas más operaciones (cambiar a mayúsculas/minúsculas, eliminar espacios, buscar o reemplazar subcadenas, dividir en trozos, etc.), que veremos en profundidad en el [Tema 4 (Cadenas de caracteres)](/ud04-arrays-y-cadenas/ud04-teoria/#sec-4-4).
 
 {{< practicasec "ud03-tipos-de-datos" "p-3-4" >}}
 
@@ -748,6 +752,9 @@ class Ejemplo_03_05a
     }
 }
 ```
+
+> [!TIP]
+> **Sobra el `== true`.** Si `encontrado` es un `bool`, escribe `if (encontrado)` y, para lo contrario, `if (!encontrado)`. Se lee como una frase.
 
 {{< practicasec "ud03-tipos-de-datos" "p-3-5" >}}
 
@@ -869,6 +876,10 @@ class UsoVar
 
 Como se aprecia en el ejemplo, si en algún momento necesitamos conocer el tipo exacto inferido para una variable, podemos consultarlo mediante `GetType()`.
 
+> [!NOTE]
 > **Nota importante:** aunque es útil conocer `var`, su uso no estará permitido en la mayoría de ejercicios de clase, ya que saber elegir el tipo exacto de cada variable forma parte del aprendizaje. Solo debe emplearse cuando se indique de forma explícita.
 
 {{< practicasec "ud03-tipos-de-datos" "p-3-7" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD03](/ud03-tipos-de-datos/ud03-juego/): quiz, parejas y caza de errores.

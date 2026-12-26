@@ -32,6 +32,9 @@ La serialización manual implica convertir los datos de un objeto en una represe
 
 En este método, se usa un formato de texto para escribir y leer objetos desde un archivo. Cada objeto se convierte en una cadena con valores separados por punto y coma, permitiendo que el programa almacene y recupere la información sin necesidad de bibliotecas externas.
 
+> [!WARNING]
+> **Error típico:** separar los datos con `;` y que un usuario escriba un `;` en su nombre. Al leer el fichero salen campos de más. Es una buena razón para pasar a JSON o XML.
+
 ### 10.4 Serializar a un fichero XML utilizando System.Xml.Serialization
 
 #### 10.4.1 Serializar sin clases derivadas {#sec-10-4-1}
@@ -56,7 +59,8 @@ Para deserializar utilizamos el método `serializer.Deserialize()` pasándole el
 List<Persona> personas = (List<Persona>)serializer.Deserialize(stream);
 ```
 
-> **IMPORTANTE:** Todas las clases deben ser públicas (`public`) y tener un constructor vacío. Además, al usar rutas relativas como `"personas.xml"`, el fichero se creará en el directorio de ejecución (`bin/Debug/net8.0/` en Visual Studio, o la carpeta actual si ejecutas con `dotnet run`).
+> [!IMPORTANT]
+> Todas las clases deben ser públicas (`public`) y tener un constructor vacío. Además, al usar rutas relativas como `"personas.xml"`, el fichero se creará en el directorio de ejecución (`bin/Debug/net8.0/` en Visual Studio, o la carpeta actual si ejecutas con `dotnet run`).
 
 **Ejemplo completo — XML sin clases derivadas (C#)**
 
@@ -332,6 +336,9 @@ public class Persona
 }
 ```
 
+> [!TIP]
+> **Mira el fichero que has creado.** Ábrelo con el editor antes de programar la lectura: si faltan datos, casi siempre es porque son campos en lugar de propiedades públicas.
+
 #### 10.5.3 Serialización con clases derivadas {#sec-10-5-3}
 
 Para trabajar con polimorfismo en JSON (.NET 7 o superior), debemos añadir `using System.Text.Json.Serialization;` y usar el atributo `[JsonDerivedType]` en la **clase base** (incluyendo la propia clase base si no es `abstract` y se van a instanciar objetos suyos):
@@ -484,6 +491,7 @@ class Program
 }
 ```
 
+> [!NOTE]
 > **Nota sobre tildes en JSON:** por defecto, `System.Text.Json` escapa caracteres no ASCII como `"Pérez"` a `"P\u00E9rez"` (es JSON 100 % válido y al deserializar se recupera la tilde exacta). Si prefieres ver las tildes literales en el fichero, añade `Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping` (en `System.Text.Encodings.Web`) dentro de `JsonSerializerOptions`.
 
 #### Resumen comparativo: Texto manual vs. XML vs. JSON
@@ -496,3 +504,6 @@ class Program
 | Cuándo usarlo           | Ejercicios didácticos o exportación sencilla a hojas de cálculo | Integración con sistemas empresariales, facturas o estándares XML    | Opción recomendada por defecto en .NET moderno y servicios REST                 |
 
 {{< practicasec "ud10-serializacion" "p-10" >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego de la UD10](/ud10-serializacion/ud10-juego/): quiz, parejas y caza de errores.

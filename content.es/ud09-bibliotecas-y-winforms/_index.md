@@ -12,6 +12,7 @@ Fechas y temporización, consola avanzada, números aleatorios, directorios, pro
 | [Teoría](/ud09-bibliotecas-y-winforms/ud09-teoria/) | Apuntes del tema |
 | [Prácticas](/ud09-bibliotecas-y-winforms/ud09-practicas/) | Ejercicios propuestos, enlazados con la teoría |
 | [Complemento](/ud09-bibliotecas-y-winforms/ud09-complemento/) | Apuntes ampliados del tema |
+| [Juego](/ud09-bibliotecas-y-winforms/ud09-juego/) | Quiz, parejas y caza de errores para ganar la medalla de la unidad |
 
 ## Material del tema
 
