@@ -306,6 +306,8 @@ Los 16 colores disponibles en `ConsoleColor` son: `Black`, `DarkBlue`, `DarkGree
 
 > **De la consola a las ventanas gráficas:** cuando quieras dar el salto a aplicaciones de escritorio con botones, formularios y eventos en Visual Studio, continúa con el complemento de este tema: [Windows Forms — Tutorial introductorio](/ud09-bibliotecas-y-winforms/ud09-complemento/).
 
+{{< ilustra id="ud09-consola" alt="La consola como una rejilla de 80 columnas por 25 filas. El origen, 0, 0, está arriba a la izquierda. SetCursorPosition(20, 5) va a la columna 20 y a la fila 5." pie="La Y crece hacia abajo, al revés que en matemáticas." >}}
+
 {{< practicasec "ud09-bibliotecas-y-winforms" "p-9-2" >}}
 
 ## 9.3. Números aleatorios {#sec-9-3}

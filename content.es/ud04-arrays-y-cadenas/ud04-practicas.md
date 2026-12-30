@@ -53,6 +53,8 @@ bookToc: true
 - (4.2.6) *(Álgebra matricial)* Comprueba si las filas de una matriz 4×4 son linealmente dependientes.
 - (4.2.7) *(Álgebra matricial)* Resuelve un sistema de 3 ecuaciones lineales con 3 incógnitas mediante el método de Gauss.
 
+{{< ilustra id="ud04-bidimensional" alt="Un array rectangular de 3 filas y 5 columnas. La casilla datos[1, 3] está en la fila 1 y la columna 3. A la derecha, un array de arrays con filas de distinto tamaño." pie="Primero la fila y después la columna, y las dos empiezan en 0." >}}
+
 ## Práctica 4.3 · Estructuras o registros ( struct ) {#p-4-3}
 
 {{< teoriapro "/ud04-arrays-y-cadenas/ud04-teoria#sec-4-3" >}}

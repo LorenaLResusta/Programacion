@@ -213,6 +213,8 @@ Podemos indicar lo que queremos que ocurra en caso de que no se cumpla la condic
 
 **Ejemplo_02_01_04a.cs**
 
+{{< ilustra id="ud02-if-else" alt="Diagrama de un if-else: se comprueba la condición; si es verdadera se ejecuta el bloque del if y si es falsa el del else. Después, los dos caminos se juntan." pie="Siempre se pasa por uno de los dos caminos, nunca por los dos." >}}
+
 ```csharp
 // Ejemplo_02_01_04a.cs
 // Condiciones con if (4): caso contrario ("else")
@@ -1006,6 +1008,8 @@ class Ejemplo_02_02_02b
 }
 ```
 
+{{< ilustra id="ud02-while-dowhile" alt="A la izquierda, while: primero se pregunta la condición y, si es verdadera, se ejecuta el bloque y se vuelve a preguntar. A la derecha, do-while: primero se ejecuta el bloque y después se pregunta." pie="Fíjate en qué va primero: con do-while el bloque se ejecuta al menos una vez." >}}
+
 ### 2.2.3. for {#sec-2-2-3}
 
 Ésta es la orden que usaremos habitualmente para crear partes del programa que **se repitan un cierto número de veces**. El formato de `for` es:
@@ -1131,6 +1135,8 @@ class Ejemplo_02_02_05a
 ```
 
 Es decir: tenemos varias tablas, del 1 al 5, y para cada tabla queremos ver el resultado que se obtiene al multiplicar por los números del 1 al 10.
+
+{{< ilustra id="ud02-anidados" alt="Una rejilla de 5 filas y 10 columnas. El bucle de fuera, tabla, avanza una fila; el de dentro, numero, recorre las diez columnas de cada fila. En total, 50 vueltas." pie="Por cada vuelta del bucle de fuera, el de dentro da todas las suyas: 5 × 10 = 50." >}}
 
 ### 2.2.6. Repetir sentencias compuestas {#sec-2-2-6}
 
@@ -1554,6 +1560,8 @@ class Ejemplo_02_02_11b
     }
 }
 ```
+
+{{< ilustra id="ud02-break-continue" alt="Los números del 1 al 10 recorridos con un for. Con continue en el 5, se muestran todos menos el 5. Con break en el 5, se muestran del 1 al 4 y el bucle termina." pie="La misma condición, contador == 5, con dos órdenes distintas." >}}
 
 ### 2.2.12. Equivalencia entre «for» y «while» {#sec-2-2-12}
 
@@ -2176,6 +2184,8 @@ Como se ve en este ejemplo, si no vamos a usar detalles adicionales del error qu
 > - Además de `try` y `catch`, existe un bloque opcional **`finally`** cuyas instrucciones se ejecutan **siempre** al salir, tanto si se produjo un error como si no (muy útil para cerrar recursos como ficheros o conexiones).
 >
 > **Nota 1ª Evaluación (Geany):** declarar `out int numero` dentro de la llamada requiere C# 7+ (Visual Studio / .NET moderno). En Geany clásico, declara antes `int numero;` y escribe `int.TryParse(Console.ReadLine(), out numero)`.
+
+{{< ilustra id="ud02-try-catch" alt="Dentro del try hay tres órdenes. Si la segunda falla, la tercera no se ejecuta y se salta al catch. Si nada falla, el catch se ignora. En los dos casos el programa continúa." pie="Cuando algo falla, lo que queda dentro del try no se ejecuta." >}}
 
 {{< practicasec "ud02-estructuras-de-control" "p-2-5" >}}
 

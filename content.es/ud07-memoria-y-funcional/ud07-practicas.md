@@ -21,6 +21,8 @@ bookToc: true
 - (7.3.1) Crea un programa que pida al usuario 5 {{< g "real" "números reales" >}} de doble precisión, los guarde en una cola y luego los muestre en pantalla.
 - (7.3.2) Crea un programa que pida frases al usuario, hasta que introduzca una frase vacía. En ese momento, mostrará todas las frases que se habían introducido.
 
+{{< ilustra id="ud07-cola" alt="Una cola de personas: la primera que llegó es la primera en salir y las nuevas se ponen al final." pie="Antes de programar, decide qué lado es la entrada y cuál la salida." >}}
+
 ## Práctica 7.4 · Listas en C#: List\<T\> {#p-7-4}
 
 {{< teoriapro "/ud07-memoria-y-funcional/ud07-teoria#sec-7-4" >}}

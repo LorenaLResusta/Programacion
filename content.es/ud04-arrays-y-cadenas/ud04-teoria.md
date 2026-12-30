@@ -14,6 +14,8 @@ Un **{{< g "array" "array" >}}** (tabla o vector) es un conjunto de elementos de
 
 **Declaración y acceso a elementos de un array**
 
+{{< ilustra id="ud04-array" alt="Un array de cuatro enteros dibujado como cuatro casillas seguidas, con los índices 0, 1, 2 y 3. Pedir el índice 4 da error porque no existe." pie="El primer índice es 0, así que el último es siempre el tamaño menos uno." >}}
+
 ```csharp
 int[] ejemplo;              // Declaración del array
 ejemplo = new int[4];       // Reserva de espacio para 4 enteros
@@ -328,6 +330,8 @@ class Ejemplo_04_01_04c
     }
 }
 ```
+
+{{< ilustra id="ud04-insertar-borrar" alt="Insertar el valor 7 en la posición 1 de un array sobredimensionado: los elementos de la derecha se mueven un hueco, empezando por el último. Borrar la posición 1: los de la derecha se mueven a la izquierda, empezando por el primero." pie="Fíjate en el orden de los números rojos: si empiezas por el otro lado, machacas datos." >}}
 
 ### 4.1.5. Constantes y tamaño del array (.Length ) {#sec-4-1-5}
 
@@ -796,6 +800,8 @@ class Ejemplo_04_04_05a
     }
 }
 ```
+
+{{< ilustra id="ud04-substring" alt="La cadena Programar con las letras numeradas del 0 al 8. Substring(3, 4) empieza en la posición 3 y toma 4 letras: gram." pie="El segundo número es cuántas letras se toman, no dónde se acaba." >}}
 
 ### 4.4.6, 4.4.7 y 4.4.8. Manipulación, Split / Join y comparación {#sec-4-4-6}
 
@@ -1379,6 +1385,8 @@ class Ejemplo_04_07c
 ```
 
 > **Ordenar un array sobredimensionado con `Array.Sort`:** si tu array tiene capacidad 100 pero solo `cantidad` posiciones ocupadas, usa la sobrecarga `Array.Sort(datos, 0, cantidad)`; si llamaras a `Array.Sort(datos)` sin indicar el rango, movería los ceros vacíos del final al principio del array.
+
+{{< ilustra id="ud04-binaria" alt="Búsqueda binaria del 31 en un array ordenado de 11 números. Primero se compara con el del centro, 23, y se descarta la mitad izquierda. Luego con 47, y se descarta la derecha. Al tercer intento se encuentra el 31." pie="En cada paso se tira la mitad. Solo funciona si el array está ordenado." >}}
 
 {{< practicasec "ud04-arrays-y-cadenas" "p-4-7" >}}
 

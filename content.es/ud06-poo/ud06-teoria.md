@@ -338,6 +338,8 @@ class Ejemplo_06_02b
 
 Como ya hemos anticipado, puede desconcertar que en "Main" aparezca la palabra "**static**", mientras que no lo hace en los métodos de la clase "Puerta". Veremos el motivo un poco más adelante, pero de momento deberemos perder la costumbre de escribir "static" antes de cada función: si estamos creando objetos, **sólo Main será "static"**.
 
+{{< ilustra id="ud06-clase-objeto" alt="La clase Puerta es el plano: atributos ancho, alto y color, y métodos Abrir y Cerrar. De ella salen dos objetos con sus propios valores: una puerta de 80 por 200 marrón y otra de 90 por 210 blanca." pie="Una sola clase y tantos objetos como new escribas, cada uno con sus valores." >}}
+
 {{< practicasec "ud06-poo" "p-6-2" >}}
 
 ## 6.3. Proyectos a partir de varios fuentes {#sec-6-3}
@@ -723,6 +725,8 @@ class Porton : Puerta
 }
 ```
 
+{{< ilustra id="ud06-visibilidad" alt="Tres círculos concéntricos. En el centro, private: solo la propia clase. En medio, protected: también las clases hijas. Fuera, public: cualquier clase." pie="Empieza siempre por el círculo más pequeño y ábrelo solo si hace falta." >}}
+
 {{< practicasec "ud06-poo" "p-6-5" >}}
 
 ## 6.6. Constructores y destructores {#sec-6-6}
@@ -942,6 +946,8 @@ class GatoSiames: Gato
 El resultado de este programa es:
 
 Ha nacido un animal Ha nacido un animal Ha nacido un gato Ha nacido un gato siamés Ha nacido un animal Ha nacido un perro Ha nacido un animal Ha nacido un gato
+
+{{< ilustra id="ud06-constructores" alt="Al escribir new GatoSiames() se ejecutan por orden los constructores de Animal, Gato y GatoSiames." pie="Como una casa: primero los cimientos, el más general, y al final el tejado." >}}
 
 {{< practicasec "ud06-poo" "p-6-8" >}}
 
@@ -1509,6 +1515,8 @@ Guau! Miauuu Estoy comunicándome... Guau! Miauuu Estoy comunicándome...
 
 > [!WARNING]
 > **Error típico:** olvidar `virtual` en el padre u `override` en la hija. El compilador solo avisa con una advertencia, pero al recorrer un array de `Animal` se ejecuta el método del padre.
+
+{{< ilustra id="ud06-polimorfismo" alt="Un array de Animal con un perro, un gato y un pájaro. La misma llamada, Hablar(), hace que cada uno responda a su manera: guau, miau y pío, porque Hablar es virtual y cada clase la redefine con override." pie="Una sola orden y tres respuestas: decide el tipo real del objeto, no el del array." >}}
 
 {{< practicasec "ud06-poo" "p-6-12" >}}
 

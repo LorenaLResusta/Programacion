@@ -334,6 +334,8 @@ class Ejemplo_03_02_02b
 
 Introduce el radio 5 La longitud de la circunferencia (float) es 31,41593 La longitud de la circunferencia (double) es 31,4159265358979
 
+{{< ilustra id="ud03-precision" alt="Cifras significativas que guarda cada tipo: float unas 7, double unas 15 o 16 y decimal unas 28 o 29." pie="La barra es el número de cifras de las que te puedes fiar." >}}
+
 ### 3.2.3. Pedir números reales al usuario {#sec-3-2-3}
 
 Para convertir el texto leído con `Console.ReadLine()` a un tipo real utilizamos `Convert.ToSingle` (para `float`), `Convert.ToDouble` (para `double`) o `Convert.ToDecimal` (para `decimal`):
@@ -415,6 +417,8 @@ class Ejemplo_03_02_04a
 ```
 
 Introduce el radio 2,3456789 La longitud de la circunferencia es 14,7383356099727 Y con simple precisión 14,73834 Y como número entero 14
+
+{{< ilustra id="ud03-conversion" alt="Una recta entre 3 y 4 con el valor 3,9 marcado. El typecast (int) corta los decimales y da 3. Convert.ToInt32 redondea y da 4." pie="Con el mismo 3,9, el typecast corta y Convert redondea." >}}
 
 ### 3.2.5. Formatear números {#sec-3-2-5}
 
@@ -523,6 +527,8 @@ int n6 = 0b10011101;
 int cincoMillones = 5_000_000;
 int combinado = 0b1001_1101;
 ```
+
+{{< ilustra id="ud03-bases" alt="El número 247 en binario es 11110111: suma 128, 64, 32, 16, 4, 2 y 1. Agrupado de cuatro en cuatro bits, 1111 es F y 0111 es 7, así que en hexadecimal es F7." pie="Cuatro bits son siempre una cifra hexadecimal." >}}
 
 ### 3.2.7. Funciones matemáticas {#sec-3-2-7}
 

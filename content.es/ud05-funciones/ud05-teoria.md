@@ -278,6 +278,8 @@ static string Inalcanzable()
 }
 ```
 
+{{< ilustra id="ud05-funcion" alt="Una función dibujada como una máquina: entra el 5 como parámetro, dentro se calcula n por n y con return sale el 25." pie="Por un lado entran los parámetros y por el otro sale un único resultado." >}}
+
 {{< practicasec "ud05-funciones" "p-5-4" >}}
 
 ## 5.5. Variables locales y variables globales {#sec-5-5}
@@ -324,6 +326,8 @@ class Ejemplo_05_05a
 ```
 
 En este ejemplo, `temporal` e `i` son locales a `Potencia` (no existen en `Main`), mientras que `num1` y `num2` son locales a `Main` (no existen en `Potencia`). Observa que el parámetro se llama `nBase` porque `base` es una palabra reservada de C#.
+
+{{< ilustra id="ud05-ambito" alt="Dentro de la clase hay una variable global, total, que ven Main y Sumar. Main tiene su variable local a y Sumar tiene la suya, b. Desde Main no se ve b y desde Sumar no se ve a." pie="Cada función es una habitación: desde dentro se ve el pasillo, pero no la habitación de al lado." >}}
 
 ### Descomposición de un programa completo: con y sin variables globales
 
@@ -707,6 +711,8 @@ static void Intercambiar(ref int x, ref int y)
 > - (5.7.2.2) Crea una función `Iniciales` que reciba una cadena como `"Nacho Cabanes"` y devuelva las letras `'N'` y `'C'` (primera letra y letra situada tras el primer espacio) usando parámetros `ref`. Pruébala desde `Main`.
 > - (5.7.2.3) Crea una función `MaxMinArray` que reciba un array de `double` y devuelva el mayor y el menor valor del array mediante parámetros `ref`.
 
+{{< ilustra id="ud05-valor-referencia" alt="Paso por valor: la función recibe una copia del 5 y la duplica a 10, pero la variable original sigue valiendo 5. Paso por referencia: la función trabaja con la misma caja y la variable original pasa a valer 10." pie="Por valor se entrega una fotocopia. Con ref se entrega el original." >}}
+
 ### 5.7.3. Parámetros de salida ( out ) {#sec-5-7-3}
 
 Con `ref`, las variables pasadas deben estar inicializadas antes de la llamada. Cuando un parámetro solo se utiliza para **devolver un valor** (no para leer un valor previo), C# ofrece los **parámetros de salida (`out`)**: no exigen inicialización previa, pero la función está obligada a asignarles un valor antes de terminar:
@@ -936,6 +942,8 @@ La recursividad resulta muy natural para recorrer estructuras jerárquicas (árb
 
 > [!WARNING]
 > **Error típico:** olvidar el caso base o no acercarse a él. El programa acaba con `StackOverflowException`. Antes de escribir la llamada recursiva, responde: ¿cuándo para?, ¿cada llamada está más cerca de parar?
+
+{{< ilustra id="ud05-recursividad" alt="Cálculo recursivo del factorial de 4. Las llamadas bajan: F(4), F(3), F(2) y F(1), que es el caso base y devuelve 1. Los resultados suben: 2 por 1 es 2, 3 por 2 es 6 y 4 por 6 es 24." pie="Primero se baja hasta el caso base y después se sube multiplicando." >}}
 
 {{< practicasec "ud05-funciones" "p-5-9" >}}
 

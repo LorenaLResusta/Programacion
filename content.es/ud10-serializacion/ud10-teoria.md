@@ -26,6 +26,8 @@ La serialización es un mecanismo ampliamente usado para:
 - Hacer persistente un objeto en un archivo o base de datos.
 - Distribuir objetos idénticos a varias aplicaciones o localizaciones.
 
+{{< ilustra id="ud10-serializar" alt="Un objeto Persona en memoria se convierte en texto JSON y se guarda en un fichero: es serializar. El camino contrario, del fichero al objeto, es deserializar." pie="El objeto desaparece al cerrar el programa. El fichero se queda." >}}
+
 ### 10.3 Serializar a un fichero de texto de forma «manual» {#sec-10-3}
 
 La serialización manual implica convertir los datos de un objeto en una representación de texto que pueda ser almacenada o transmitida y posteriormente reconstruida en su estado original.

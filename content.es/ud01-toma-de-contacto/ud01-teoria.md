@@ -600,6 +600,8 @@ class Ejemplo_01_06_02a
 > - (1.6.2.3) Calcula el resultado de `15 + -5*6 / 10`.
 > - (1.6.2.4) Calcula el resultado de `2 + 10 / 5 * 2 - 7 % 1`.
 
+{{< ilustra id="ud01-prioridad" alt="La cuenta 2 + 3 * 4 resuelta en dos pasos: primero 3 por 4, que da 12, y después 2 más 12, que da 14. Con paréntesis, (2 + 3) * 4, primero la suma, 5, y después 5 por 4, que da 20." pie="Los mismos números y resultados distintos: lo decide el orden." >}}
+
 ### 1.6.3. Introducción a los problemas de desbordamiento {#sec-1-6-3}
 
 El espacio disponible para almacenar números es limitado. Si el resultado de una operación es «demasiado grande» para el tipo de dato empleado, obtendremos un error o un resultado incorrecto. Por eso en los primeros ejemplos usaremos valores moderados; más adelante veremos los límites exactos y cómo evitar el {{< g "desbordamiento" "desbordamiento" >}}. Como anticipo, el siguiente programa ni siquiera compila porque el compilador detecta que el producto excede el rango permitido:
@@ -615,6 +617,8 @@ class Ejemplo_01_06_03a
     }
 }
 ```
+
+{{< ilustra id="ud01-desbordamiento" alt="Una recta con los valores que caben en un int, de menos 2147483648 a 2147483647. Al sumar 1 al valor más alto, el resultado salta al más bajo." pie="Como el cuentakilómetros de un coche: al pasar del último valor, vuelve al primero." >}}
 
 {{< practicasec "ud01-toma-de-contacto" "p-1-6" >}}
 
