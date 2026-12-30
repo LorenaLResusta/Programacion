@@ -30,6 +30,8 @@ Y existen otras estructuras dinámicas más complejas y que nosotros no tratarem
 
 Todas estas estructuras tienen en común que, si se programan correctamente, pueden ir creciendo o decreciendo según haga falta, al contrario que un array, que tiene su tamaño (máximo) prefijado. Además, ciertas operaciones, como las inserciones en posiciones intermedias o los borrados, pueden ser más rápidas que en un array, porque no será necesario mover todos los datos que estaban almacenados a partir de esa posición.
 
+{{< ilustra id="ud07-estructuras" alt="Cuatro estructuras. Pila: se pone y se quita por arriba. Cola: se entra por detrás y se sale por delante. Lista: se accede por posición y crece. Diccionario: cada clave lleva a su valor." pie="Elige según cómo vas a sacar los datos, no según cómo los guardas." >}}
+
 > [!TIP]
 > **Cómo elegir:** ¿buscas por una clave? `Dictionary`. ¿No quieres repetidos? `HashSet`. ¿Deshacer lo último? `Stack`. ¿Atender por orden de llegada? `Queue`. ¿Nada de eso? `List`.
 
@@ -629,6 +631,8 @@ Si conocemos de antemano el tamaño aproximado del diccionario, podemos indicar 
 Dictionary<string, string> miDiccio = new Dictionary<string, string>(500);
 ```
 
+{{< ilustra id="ud07-hash" alt="La clave casa pasa por la función hash, que da el número 2, y se va directamente a la casilla 2 de la tabla, donde está su valor, sin mirar las demás." pie="No se busca: la función calcula en qué casilla está." >}}
+
 {{< practicasec "ud07-memoria-y-funcional" "p-7-6" >}}
 
 ## 7.7. Recorrido y enumeradores (ampliación) {#sec-7-7}
@@ -737,6 +741,8 @@ class Ejemplo_7_08a
 ```
 
 Además, los conjuntos incorporan operaciones matemáticas directas entre dos conjuntos: `UnionWith(otro)` (unión), `IntersectWith(otro)` (intersección) y `ExceptWith(otro)` (diferencia).
+
+{{< ilustra id="ud07-conjunto" alt="Se intenta añadir a un conjunto los valores 5, 8, 5 y 3. El segundo 5 se rechaza porque ya está. El conjunto queda con 5, 8 y 3." pie="Añadir un repetido no da error: simplemente no entra." >}}
 
 > [!NOTE]
 > **Nota con {{< g "clase" "clases" >}} propias:** con tipos básicos y `string`, `HashSet<T>` detecta duplicados por valor automáticamente. Si almacenas objetos de una clase propia (por ejemplo `HashSet<Alumno>`), por defecto comparará por *referencia en memoria* (dos `new Alumno(...)` con los mismos datos se considerarían distintos) salvo que sobrescribas `Equals` y `GetHashCode` (o uses un `record` en C# 9+).

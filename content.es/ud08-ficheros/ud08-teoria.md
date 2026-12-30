@@ -263,6 +263,8 @@ class Ejemplo_08_03b
 
 Por supuesto, en la práctica es recomendable envolver el `StreamReader` en un bloque `using` para asegurar que el fichero se cierre automáticamente al terminar.
 
+{{< ilustra id="ud08-leer" alt="Un fichero con tres líneas. Cada ReadLine lee una y avanza: Hola, Qué tal y Adiós. El cuarto ReadLine devuelve null y el bucle termina." pie="null no es una línea vacía: significa que ya no queda nada que leer." >}}
+
 > [!TIP]
 > **¿No encuentras tu fichero?** Con una ruta relativa, el programa lo busca en la carpeta desde la que se ejecuta, por ejemplo `bin/Debug/...`. Escribe `Console.WriteLine(Path.GetFullPath("datos.txt"));` y verás la ruta exacta.
 
@@ -328,6 +330,8 @@ class Ejemplo_08_04b
 
 > [!WARNING]
 > **Cuidado:** `File.CreateText` sobre un fichero que ya existe **borra su contenido** sin preguntar. Si quieres conservarlo, usa `File.AppendText`.
+
+{{< ilustra id="ud08-crear-anadir" alt="Un fichero con las líneas uno y dos. Con CreateText se vacía y solo queda la línea nueva. Con AppendText se conservan las dos y la nueva va al final." pie="Si abres con CreateText un fichero que ya existe, pierdes lo que tenía." >}}
 
 {{< practicasec "ud08-ficheros" "p-8-4" >}}
 
